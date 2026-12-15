@@ -5,7 +5,9 @@ import {
 	Chip,
 	CircularProgress,
 	CssBaseline,
+	FormControlLabel,
 	Snackbar,
+	Switch,
 	Tab,
 	Tabs,
 	ThemeProvider,
@@ -57,14 +59,20 @@ function FoodApp({data}: {data: ValheimFoodData}) {
 	const [tab, setTab] = useState<TabName>('foods')
 	const [limitWarningOpen, setLimitWarningOpen] = useState(false)
 	const [excludedResources, setExcludedResources] = useState<Set<string>>(() => new Set())
+	const [showMead, setShowMead] = useState(false)
+	const [showFeast, setShowFeast] = useState(false)
 
-	// Foods that need none of the unticked resources. The grid drops the others, which also unselects them.
+	// Foods of the switched-on types that need none of the unticked resources.
+	// The grid drops the others, which also unselects them.
 	const foods = useMemo(
 		() =>
-			Object.values(data.food).filter((food) =>
-				Object.keys(food.resources).every((resource) => !excludedResources.has(resource)),
+			Object.values(data.food).filter(
+				(food) =>
+					(showMead || food.type !== 'mead') &&
+					(showFeast || food.type !== 'feast') &&
+					Object.keys(food.resources).every((resource) => !excludedResources.has(resource)),
 			),
-		[data, excludedResources],
+		[data, excludedResources, showMead, showFeast],
 	)
 
 	return (
@@ -94,6 +102,26 @@ function FoodApp({data}: {data: ValheimFoodData}) {
 							<Tab value="graph"
 								 label="Graph" />
 						</Tabs>
+						<FormControlLabel
+							label="Mead"
+							control={
+								<Switch
+									color="secondary"
+									checked={showMead}
+									onChange={(e) => setShowMead(e.target.checked)}
+								/>
+							}
+						/>
+						<FormControlLabel
+							label="Feast"
+							control={
+								<Switch
+									color="secondary"
+									checked={showFeast}
+									onChange={(e) => setShowFeast(e.target.checked)}
+								/>
+							}
+						/>
 						<Chip
 							label={`${selected.length} of ${MAX_SELECTED_FOODS} selected`}
 							color="secondary"
