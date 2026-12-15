@@ -1,0 +1,28 @@
+clicking x / 3 selected should deselect them after confirmation
+
+calculate a score as a column, sum(hp+sta+eitr)*duration in seconds
+
+this doesn't use a star when boolean is true
+			{
+				field: 'starred',
+				width: 110,
+				valueFormatter: (p) => (p.value ? `★` : ''),
+			},
+			
+can you simplify the column filter of tier, to exact / lower&equal of a fixed option list (values found for that column)?
+
+simplify the hp/sec colum filter to equal or more number value from 1-7, so combo of 7 options
+
+simplify the duration colum filter to equal or more 5/10/... minutes
+			
+simplify the type column filter to a multiselect of the values found for that column
+
+sort the data initially before creating the grid, by tier asc, type alphabetically, name alphabetically case insensitive
+
+add a tooltip to the foon name: all colum values, one line per value, text representation
+
+the graph tab; result table, last row should be a header row; can you also use a prettier UI table instead of this bare table
+
+does the UI components lib and datagrid table have a dark mode and can you add a light/dark mode toggle top right , right of x/x selected
+
+in the graph tab, add all stations needed (they are seperated by , and sometimes end with a number, keep the highest number, sort alphabetically), below the resources overview
