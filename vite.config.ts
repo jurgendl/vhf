@@ -47,6 +47,17 @@ export default defineConfig({
       output: {
         entryFileNames: `assets/${PREFIX}[name]-[hash].js`,
         chunkFileNames: `assets/${PREFIX}[name]-[hash].js`,
+        // The libraries go into their own files, apart from the app's code. Their hash only changes
+        // when that library's version changes, so browsers keep them cached across app updates.
+        // A module goes to the matching group with the highest priority; `vendor` takes the rest.
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 40 },
+            { name: 'vendor-ag-grid', test: /node_modules[\\/](ag-grid-[^\\/]+|ag-stack)[\\/]/, priority: 30 },
+            { name: 'vendor-charts', test: /node_modules[\\/](@mui[\\/]x-[^\\/]+|d3-[^\\/]+)[\\/]/, priority: 20 },
+            { name: 'vendor', test: /node_modules[\\/]/, priority: 10 },
+          ],
+        },
         // Images and the JSON keep their source name and folder (assets/images/<name>.png and
         // assets/valheim-food.json, no hash) so the deployed server can reuse or replace them;
         // only the CSS bundle gets the prefix.
