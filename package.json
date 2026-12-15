@@ -1,0 +1,38 @@
+{
+  "name": "valheim-food",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "clean": "node scripts/clean.cjs",
+    "csv2json": "node scripts/vhdata-csv2json.cts",
+    "images2css": "node scripts/images-to-css.cts"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.6.0",
+    "@mui/system": "^9.6.0",
+    "@mui/x-charts": "^9.19.0",
+    "ag-grid-community": "^37.0.0",
+    "ag-grid-react": "^37.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "css-loader": "^7.1.2",
+    "csv-parser": "^3.0.0",
+    "oxlint": "^1.97.0",
+    "sass-embedded": "^1.109.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
+  }
+}

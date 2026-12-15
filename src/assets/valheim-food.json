@@ -1,0 +1,1558 @@
+{
+  "tiers": [
+    "meadows",
+    "black forest",
+    "swamp",
+    "mountain",
+    "plains",
+    "mistlands",
+    "ashlands",
+    "deep north"
+  ],
+  "resourceTiers": [
+    [
+      "raspberries",
+      "honey",
+      "neck tail",
+      "boar meat",
+      "deer meat",
+      "fish",
+      "greydwarf eye",
+      "mushroom",
+      "dandelion",
+      "coal",
+      "feathers",
+      "perch"
+    ],
+    [
+      "bear meat",
+      "blueberries",
+      "carrot",
+      "yellow mushroom",
+      "thistle",
+      "trollfish"
+    ],
+    [
+      "turnip",
+      "ooze",
+      "entrails",
+      "bloodbag",
+      "serpent meat",
+      "toadstool",
+      "cured squirrel hamstring",
+      "fresh seaweed",
+      "powdered dragon eggshells",
+      "pungent pebbles",
+      "fragrant bundle",
+      "fiery spice powder",
+      "herbs of the hidden hills",
+      "grasslands herbalist harvest",
+      "mountain peak pepper",
+      "seafarer's herbs",
+      "woodland herb blend"
+    ],
+    [
+      "onion",
+      "wolf meat",
+      "freeze gland"
+    ],
+    [
+      "cloudberries",
+      "lox meat",
+      "barley",
+      "grouper"
+    ],
+    [
+      "egg",
+      "chicken meat",
+      "magecap",
+      "jotun puffs",
+      "seeker meat",
+      "hare meat",
+      "blood clot",
+      "sap",
+      "royal jelly",
+      "anglerfish",
+      "scale hide"
+    ],
+    [
+      "fiddlehead",
+      "smoke puff",
+      "vineberry cluster",
+      "volture egg",
+      "volture meat",
+      "asksvin tail",
+      "bonemaw meat"
+    ],
+    [
+      "moose meat",
+      "lingonberries",
+      "poteitr",
+      "kale",
+      "oats",
+      "oat flour",
+      "oat milk",
+      "seal blubber",
+      "ice"
+    ]
+  ],
+  "food": {
+    "raspberries": {
+      "name": "raspberries",
+      "tier": 1,
+      "starred": false,
+      "hp": 7,
+      "stamina": 20,
+      "type": "yellow",
+      "hpPerSecond": 1,
+      "durationInMinutes": 10,
+      "resources": {
+        "raspberries": 1
+      }
+    },
+    "honey": {
+      "name": "honey",
+      "tier": 1,
+      "starred": false,
+      "hp": 8,
+      "stamina": 35,
+      "type": "yellow",
+      "hpPerSecond": 1,
+      "durationInMinutes": 15,
+      "resources": {
+        "honey": 1
+      }
+    },
+    "grilled neck tail": {
+      "name": "grilled neck tail",
+      "tier": 1,
+      "starred": false,
+      "hp": 25,
+      "stamina": 8,
+      "type": "red",
+      "hpPerSecond": 2,
+      "durationInMinutes": 20,
+      "resources": {
+        "neck tail": 1
+      }
+    },
+    "cooked boar meat": {
+      "name": "cooked boar meat",
+      "tier": 1,
+      "starred": false,
+      "hp": 30,
+      "stamina": 10,
+      "type": "red",
+      "hpPerSecond": 2,
+      "durationInMinutes": 20,
+      "resources": {
+        "boar meat": 1
+      }
+    },
+    "cooked deer meat": {
+      "name": "cooked deer meat",
+      "tier": 1,
+      "starred": false,
+      "hp": 35,
+      "stamina": 12,
+      "type": "red",
+      "hpPerSecond": 2,
+      "durationInMinutes": 20,
+      "resources": {
+        "deer meat": 1
+      }
+    },
+    "boar jerky": {
+      "name": "boar jerky",
+      "tier": 1,
+      "starred": false,
+      "hp": 23,
+      "stamina": 23,
+      "type": "white",
+      "hpPerSecond": 2,
+      "durationInMinutes": 30,
+      "resources": {
+        "honey": 0.5,
+        "boar meat": 0.5
+      }
+    },
+    "cooked fish": {
+      "name": "cooked fish",
+      "tier": 1,
+      "starred": false,
+      "hp": 45,
+      "stamina": 15,
+      "type": "red",
+      "hpPerSecond": 2,
+      "durationInMinutes": 20,
+      "resources": {
+        "fish": 1
+      }
+    },
+    "mushroom": {
+      "name": "mushroom",
+      "tier": 1,
+      "starred": false,
+      "hp": 15,
+      "stamina": 15,
+      "type": "white",
+      "hpPerSecond": 1,
+      "durationInMinutes": 15,
+      "resources": {
+        "mushroom": 1
+      }
+    },
+    "blueberries": {
+      "name": "blueberries",
+      "tier": 2,
+      "starred": false,
+      "hp": 8,
+      "stamina": 25,
+      "type": "yellow",
+      "hpPerSecond": 1,
+      "durationInMinutes": 10,
+      "resources": {
+        "blueberries": 1
+      }
+    },
+    "carrot": {
+      "name": "carrot",
+      "tier": 2,
+      "starred": false,
+      "hp": 10,
+      "stamina": 32,
+      "type": "yellow",
+      "hpPerSecond": 1,
+      "durationInMinutes": 15,
+      "resources": {
+        "carrot": 1
+      }
+    },
+    "carrot soup": {
+      "name": "carrot soup",
+      "tier": 2,
+      "starred": false,
+      "hp": 15,
+      "stamina": 45,
+      "type": "yellow",
+      "hpPerSecond": 2,
+      "durationInMinutes": 25,
+      "resources": {
+        "mushroom": 1,
+        "carrot": 3
+      }
+    },
+    "queens jam": {
+      "name": "queens jam",
+      "tier": 2,
+      "starred": false,
+      "hp": 14,
+      "stamina": 40,
+      "type": "yellow",
+      "hpPerSecond": 2,
+      "durationInMinutes": 20,
+      "resources": {
+        "raspberries": 2,
+        "blueberries": 1.5
+      }
+    },
+    "deer stew": {
+      "name": "deer stew",
+      "tier": 2,
+      "starred": false,
+      "hp": 45,
+      "stamina": 15,
+      "type": "red",
+      "hpPerSecond": 3,
+      "durationInMinutes": 25,
+      "resources": {
+        "deer meat": 1,
+        "blueberries": 1,
+        "carrot": 1
+      }
+    },
+    "minced meat sauce": {
+      "name": "minced meat sauce",
+      "tier": 2,
+      "starred": false,
+      "hp": 40,
+      "stamina": 13,
+      "type": "red",
+      "hpPerSecond": 3,
+      "durationInMinutes": 25,
+      "resources": {
+        "neck tail": 1,
+        "boar meat": 1,
+        "carrot": 1
+      }
+    },
+    "cooked bear meat": {
+      "name": "cooked bear meat",
+      "tier": 2,
+      "starred": false,
+      "hp": 40,
+      "stamina": 30,
+      "type": "red",
+      "hpPerSecond": 2,
+      "durationInMinutes": 20,
+      "resources": {
+        "bear meat": 1
+      }
+    },
+    "pulled bear": {
+      "name": "pulled bear",
+      "tier": 2,
+      "starred": false,
+      "hp": 37,
+      "stamina": 16,
+      "type": "red",
+      "hpPerSecond": 3,
+      "durationInMinutes": 30,
+      "resources": {
+        "bear meat": 1,
+        "blueberries": 1,
+        "carrot": 2
+      }
+    },
+    "minor healing": {
+      "name": "minor healing",
+      "tier": 2,
+      "starred": false,
+      "type": "mead",
+      "hpPerSecond": 5,
+      "durationInMinutes": 0.17,
+      "resources": {
+        "raspberries": 10,
+        "honey": 10,
+        "dandelion": 1,
+        "blueberries": 5
+      }
+    },
+    "minor stamina": {
+      "name": "minor stamina",
+      "tier": 2,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 0.03,
+      "resources": {
+        "raspberries": 10,
+        "honey": 10,
+        "yellow mushroom": 10
+      }
+    },
+    "poison resistance": {
+      "name": "poison resistance",
+      "tier": 2,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 10,
+      "resources": {
+        "honey": 10,
+        "neck tail": 1,
+        "coal": 10,
+        "thistle": 5
+      }
+    },
+    "tasty": {
+      "name": "tasty",
+      "tier": 2,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 0.17,
+      "resources": {
+        "raspberries": 10,
+        "honey": 10,
+        "blueberries": 5
+      }
+    },
+    "black forest buffet platter": {
+      "name": "black forest buffet platter",
+      "tier": 3,
+      "starred": false,
+      "hp": 35,
+      "stamina": 35,
+      "type": "feast",
+      "hpPerSecond": 3,
+      "durationInMinutes": 50,
+      "resources": {
+        "raspberries": 0.8,
+        "deer meat": 0.3,
+        "blueberries": 0.9,
+        "carrot": 0.3,
+        "thistle": 0.5,
+        "woodland herb blend": 0.1
+      }
+    },
+    "turnip stew": {
+      "name": "turnip stew",
+      "tier": 3,
+      "starred": false,
+      "hp": 18,
+      "stamina": 55,
+      "type": "yellow",
+      "hpPerSecond": 2,
+      "durationInMinutes": 25,
+      "resources": {
+        "boar meat": 1,
+        "turnip": 1
+      }
+    },
+    "yellow mushroom": {
+      "name": "yellow mushroom",
+      "tier": 3,
+      "starred": false,
+      "hp": 10,
+      "stamina": 30,
+      "type": "yellow",
+      "hpPerSecond": 1,
+      "durationInMinutes": 10,
+      "resources": {
+        "yellow mushroom": 1
+      }
+    },
+    "muckshake": {
+      "name": "muckshake",
+      "tier": 3,
+      "starred": false,
+      "hp": 16,
+      "stamina": 50,
+      "type": "yellow",
+      "hpPerSecond": 1,
+      "durationInMinutes": 20,
+      "resources": {
+        "raspberries": 2,
+        "blueberries": 2,
+        "ooze": 1
+      }
+    },
+    "sausages": {
+      "name": "sausages",
+      "tier": 3,
+      "starred": false,
+      "hp": 55,
+      "stamina": 18,
+      "type": "red",
+      "hpPerSecond": 3,
+      "durationInMinutes": 25,
+      "resources": {
+        "boar meat": 0.25,
+        "thistle": 0.25,
+        "entrails": 1
+      }
+    },
+    "black soup": {
+      "name": "black soup",
+      "tier": 3,
+      "starred": false,
+      "hp": 50,
+      "stamina": 17,
+      "type": "red",
+      "hpPerSecond": 3,
+      "durationInMinutes": 20,
+      "resources": {
+        "honey": 1,
+        "turnip": 1,
+        "bloodbag": 1
+      }
+    },
+    "cooked serpent meat": {
+      "name": "cooked serpent meat",
+      "tier": 3,
+      "starred": false,
+      "hp": 70,
+      "stamina": 23,
+      "type": "red",
+      "hpPerSecond": 3,
+      "durationInMinutes": 25,
+      "resources": {
+        "serpent meat": 1
+      }
+    },
+    "serpent stew": {
+      "name": "serpent stew",
+      "tier": 3,
+      "starred": false,
+      "hp": 80,
+      "stamina": 26,
+      "type": "red",
+      "hpPerSecond": 4,
+      "durationInMinutes": 30,
+      "resources": {
+        "honey": 2,
+        "mushroom": 1,
+        "serpent meat": 1
+      }
+    },
+    "whole roasted meadow boar": {
+      "name": "whole roasted meadow boar",
+      "tier": 3,
+      "starred": false,
+      "hp": 35,
+      "stamina": 35,
+      "type": "feast",
+      "hpPerSecond": 2,
+      "durationInMinutes": 50,
+      "resources": {
+        "deer meat": 0.7,
+        "dandelion": 0.4,
+        "woodland herb blend": 0.1
+      }
+    },
+    "swamp dweller's delight": {
+      "name": "swamp dweller's delight",
+      "tier": 3,
+      "starred": false,
+      "hp": 35,
+      "stamina": 35,
+      "type": "feast",
+      "hpPerSecond": 3,
+      "durationInMinutes": 50,
+      "resources": {
+        "boar meat": 0.4,
+        "thistle": 0.2,
+        "turnip": 0.6,
+        "entrails": 0.8,
+        "bloodbag": 0.4,
+        "woodland herb blend": 0.1
+      }
+    },
+    "sailor's bounty": {
+      "name": "sailor's bounty",
+      "tier": 3,
+      "starred": false,
+      "hp": 45,
+      "stamina": 45,
+      "type": "feast",
+      "hpPerSecond": 3,
+      "durationInMinutes": 50,
+      "resources": {
+        "fish": 0.5,
+        "thistle": 0.4,
+        "serpent meat": 0.2,
+        "seafarer's herbs": 0.1
+      }
+    },
+    "frost resistance": {
+      "name": "frost resistance",
+      "tier": 3,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 10,
+      "resources": {
+        "honey": 10,
+        "greydwarf eye": 1,
+        "thistle": 5,
+        "bloodbag": 2
+      }
+    },
+    "medium healing": {
+      "name": "medium healing",
+      "tier": 3,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 0.17,
+      "resources": {
+        "raspberries": 10,
+        "honey": 10,
+        "dandelion": 1,
+        "bloodbag": 4
+      }
+    },
+    "berserkir": {
+      "name": "berserkir",
+      "tier": 3,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 0.333,
+      "resources": {
+        "mushroom": 10,
+        "yellow mushroom": 10,
+        "toadstool": 1
+      }
+    },
+    "tonic of ratatosk": {
+      "name": "tonic of ratatosk",
+      "tier": 3,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 10,
+      "resources": {
+        "honey": 1.66,
+        "blueberries": 1.66,
+        "cured squirrel hamstring": 0.16
+      }
+    },
+    "draught of vananidir": {
+      "name": "draught of vananidir",
+      "tier": 3,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 5,
+      "resources": {
+        "dandelion": 1.66,
+        "perch": 0.33,
+        "fresh seaweed": 0.16
+      }
+    },
+    "troll endurance": {
+      "name": "troll endurance",
+      "tier": 3,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 5,
+      "resources": {
+        "honey": 1.66,
+        "trollfish": 0.33,
+        "powdered dragon eggshells": 0.16
+      }
+    },
+    "onion": {
+      "name": "onion",
+      "tier": 4,
+      "starred": false,
+      "hp": 15,
+      "stamina": 40,
+      "type": "yellow",
+      "hpPerSecond": 1,
+      "durationInMinutes": 15,
+      "resources": {
+        "onion": 1
+      }
+    },
+    "onion soup": {
+      "name": "onion soup",
+      "tier": 4,
+      "starred": false,
+      "hp": 20,
+      "stamina": 60,
+      "type": "yellow",
+      "hpPerSecond": 1,
+      "durationInMinutes": 20,
+      "resources": {
+        "onion": 3
+      }
+    },
+    "cooked wolf meat": {
+      "name": "cooked wolf meat",
+      "tier": 4,
+      "starred": false,
+      "hp": 45,
+      "stamina": 15,
+      "type": "red",
+      "hpPerSecond": 3,
+      "durationInMinutes": 20,
+      "resources": {
+        "wolf meat": 1
+      }
+    },
+    "wolf jerky": {
+      "name": "wolf jerky",
+      "tier": 4,
+      "starred": false,
+      "hp": 33,
+      "stamina": 33,
+      "type": "white",
+      "hpPerSecond": 3,
+      "durationInMinutes": 30,
+      "resources": {
+        "honey": 0.5,
+        "wolf meat": 0.5
+      }
+    },
+    "wolf skewer": {
+      "name": "wolf skewer",
+      "tier": 4,
+      "starred": false,
+      "hp": 65,
+      "stamina": 21,
+      "type": "red",
+      "hpPerSecond": 3,
+      "durationInMinutes": 25,
+      "resources": {
+        "mushroom": 2,
+        "onion": 1,
+        "wolf meat": 1
+      }
+    },
+    "eyescream": {
+      "name": "eyescream",
+      "tier": 4,
+      "starred": false,
+      "hp": 21,
+      "stamina": 65,
+      "type": "yellow",
+      "hpPerSecond": 1,
+      "durationInMinutes": 25,
+      "resources": {
+        "greydwarf eye": 3,
+        "freeze gland": 1
+      }
+    },
+    "hearty mountain logger's stew": {
+      "name": "hearty mountain logger's stew",
+      "tier": 4,
+      "starred": false,
+      "hp": 45,
+      "stamina": 45,
+      "type": "feast",
+      "hpPerSecond": 3,
+      "durationInMinutes": 50,
+      "resources": {
+        "mushroom": 0.4,
+        "carrot": 0.4,
+        "mountain peak pepper": 0.1,
+        "onion": 1.4,
+        "wolf meat": 0.2
+      }
+    },
+    "brew of animal whispers": {
+      "name": "brew of animal whispers",
+      "tier": 4,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 10,
+      "resources": {
+        "carrot": 1.66,
+        "pungent pebbles": 0.16,
+        "onion": 0.83
+      }
+    },
+    "cloudberries": {
+      "name": "cloudberries",
+      "tier": 5,
+      "starred": false,
+      "hp": 13,
+      "stamina": 40,
+      "type": "yellow",
+      "hpPerSecond": 1,
+      "durationInMinutes": 15,
+      "resources": {
+        "cloudberries": 1
+      }
+    },
+    "cooked lox meat": {
+      "name": "cooked lox meat",
+      "tier": 5,
+      "starred": false,
+      "hp": 50,
+      "stamina": 16,
+      "type": "red",
+      "hpPerSecond": 4,
+      "durationInMinutes": 20,
+      "resources": {
+        "lox meat": 1
+      }
+    },
+    "fish wraps": {
+      "name": "fish wraps",
+      "tier": 5,
+      "starred": false,
+      "hp": 70,
+      "stamina": 23,
+      "type": "red",
+      "hpPerSecond": 4,
+      "durationInMinutes": 25,
+      "resources": {
+        "fish": 2,
+        "barley": 4
+      }
+    },
+    "lox meat pie": {
+      "name": "lox meat pie",
+      "tier": 5,
+      "starred": false,
+      "hp": 75,
+      "stamina": 24,
+      "type": "red",
+      "hpPerSecond": 4,
+      "durationInMinutes": 30,
+      "resources": {
+        "cloudberries": 2,
+        "lox meat": 2,
+        "barley": 4
+      }
+    },
+    "blood pudding": {
+      "name": "blood pudding",
+      "tier": 5,
+      "starred": false,
+      "hp": 25,
+      "stamina": 75,
+      "type": "yellow",
+      "hpPerSecond": 2,
+      "durationInMinutes": 30,
+      "resources": {
+        "thistle": 2,
+        "bloodbag": 2,
+        "barley": 4
+      }
+    },
+    "bread": {
+      "name": "bread",
+      "tier": 5,
+      "starred": false,
+      "hp": 23,
+      "stamina": 70,
+      "type": "yellow",
+      "hpPerSecond": 2,
+      "durationInMinutes": 25,
+      "resources": {
+        "barley": 5
+      }
+    },
+    "plains pie picnic": {
+      "name": "plains pie picnic",
+      "tier": 5,
+      "starred": false,
+      "hp": 55,
+      "stamina": 55,
+      "type": "feast",
+      "hpPerSecond": 4,
+      "durationInMinutes": 50,
+      "resources": {
+        "grasslands herbalist harvest": 0.1,
+        "cloudberries": 0.9,
+        "lox meat": 0.4,
+        "barley": 2.3
+      }
+    },
+    "barley wine": {
+      "name": "barley wine",
+      "tier": 5,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 10,
+      "resources": {
+        "cloudberries": 10,
+        "barley": 10
+      }
+    },
+    "medium stamina": {
+      "name": "medium stamina",
+      "tier": 5,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 0.03,
+      "resources": {
+        "raspberries": 10,
+        "yellow mushroom": 10,
+        "cloudberries": 10
+      }
+    },
+    "anti-sting concoction": {
+      "name": "anti-sting concoction",
+      "tier": 5,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 10,
+      "resources": {
+        "fragrant bundle": 0.16,
+        "cloudberries": 1.66,
+        "grouper": 0.5
+      }
+    },
+    "cooked egg": {
+      "name": "cooked egg",
+      "tier": 6,
+      "starred": false,
+      "hp": 35,
+      "stamina": 12,
+      "type": "red",
+      "hpPerSecond": 1,
+      "durationInMinutes": 20,
+      "resources": {
+        "egg": 1
+      }
+    },
+    "cooked chicken meat": {
+      "name": "cooked chicken meat",
+      "tier": 6,
+      "starred": false,
+      "hp": 60,
+      "stamina": 20,
+      "type": "red",
+      "hpPerSecond": 5,
+      "durationInMinutes": 20,
+      "resources": {
+        "chicken meat": 1
+      }
+    },
+    "magecap": {
+      "name": "magecap",
+      "tier": 6,
+      "starred": false,
+      "hp": 25,
+      "stamina": 25,
+      "eitr": 25,
+      "type": "blue",
+      "hpPerSecond": 1,
+      "durationInMinutes": 15,
+      "resources": {
+        "magecap": 1
+      }
+    },
+    "jotun puffs": {
+      "name": "jotun puffs",
+      "tier": 6,
+      "starred": false,
+      "hp": 23,
+      "stamina": 25,
+      "type": "white",
+      "hpPerSecond": 1,
+      "durationInMinutes": 15,
+      "resources": {
+        "jotun puffs": 1
+      }
+    },
+    "royal jelly": {
+      "name": "royal jelly",
+      "tier": 6,
+      "starred": false,
+      "hp": 15,
+      "stamina": 15,
+      "type": "white",
+      "hpPerSecond": 1,
+      "durationInMinutes": 15,
+      "resources": {
+        "royal jelly": 1
+      }
+    },
+    "cooked seeker meat": {
+      "name": "cooked seeker meat",
+      "tier": 6,
+      "starred": false,
+      "hp": 60,
+      "stamina": 20,
+      "type": "red",
+      "hpPerSecond": 5,
+      "durationInMinutes": 20,
+      "resources": {
+        "seeker meat": 1
+      }
+    },
+    "cooked hare meat": {
+      "name": "cooked hare meat",
+      "tier": 6,
+      "starred": false,
+      "hp": 60,
+      "stamina": 20,
+      "type": "red",
+      "hpPerSecond": 5,
+      "durationInMinutes": 20,
+      "resources": {
+        "hare meat": 1
+      }
+    },
+    "meat platter": {
+      "name": "meat platter",
+      "tier": 6,
+      "starred": false,
+      "hp": 80,
+      "stamina": 26,
+      "type": "red",
+      "hpPerSecond": 5,
+      "durationInMinutes": 30,
+      "resources": {
+        "lox meat": 1,
+        "seeker meat": 1,
+        "hare meat": 1
+      }
+    },
+    "honey glazed chicken": {
+      "name": "honey glazed chicken",
+      "tier": 6,
+      "starred": false,
+      "hp": 80,
+      "stamina": 26,
+      "type": "red",
+      "hpPerSecond": 5,
+      "durationInMinutes": 30,
+      "resources": {
+        "honey": 3,
+        "chicken meat": 1,
+        "jotun puffs": 1
+      }
+    },
+    "misthare supreme": {
+      "name": "misthare supreme",
+      "tier": 6,
+      "starred": false,
+      "hp": 85,
+      "stamina": 28,
+      "type": "red",
+      "hpPerSecond": 5,
+      "durationInMinutes": 25,
+      "resources": {
+        "carrot": 2,
+        "jotun puffs": 3,
+        "hare meat": 1
+      }
+    },
+    "salad": {
+      "name": "salad",
+      "tier": 6,
+      "starred": false,
+      "hp": 26,
+      "stamina": 80,
+      "type": "yellow",
+      "hpPerSecond": 3,
+      "durationInMinutes": 25,
+      "resources": {
+        "onion": 1,
+        "cloudberries": 1,
+        "jotun puffs": 1
+      }
+    },
+    "mushroom omelette": {
+      "name": "mushroom omelette",
+      "tier": 6,
+      "starred": false,
+      "hp": 28,
+      "stamina": 85,
+      "type": "yellow",
+      "hpPerSecond": 3,
+      "durationInMinutes": 25,
+      "resources": {
+        "egg": 3,
+        "jotun puffs": 3
+      }
+    },
+    "fish and bread": {
+      "name": "fish and bread",
+      "tier": 6,
+      "starred": false,
+      "hp": 30,
+      "stamina": 90,
+      "type": "yellow",
+      "hpPerSecond": 3,
+      "durationInMinutes": 30,
+      "resources": {
+        "barley": 10,
+        "anglerfish": 1
+      }
+    },
+    "stuffed mushroom": {
+      "name": "stuffed mushroom",
+      "tier": 6,
+      "starred": false,
+      "hp": 25,
+      "stamina": 12,
+      "eitr": 75,
+      "type": "blue",
+      "hpPerSecond": 3,
+      "durationInMinutes": 25,
+      "resources": {
+        "turnip": 2,
+        "magecap": 3,
+        "blood clot": 1
+      }
+    },
+    "yggdrasil porridge": {
+      "name": "yggdrasil porridge",
+      "tier": 6,
+      "starred": false,
+      "hp": 27,
+      "stamina": 13,
+      "eitr": 80,
+      "type": "blue",
+      "hpPerSecond": 3,
+      "durationInMinutes": 25,
+      "resources": {
+        "barley": 3,
+        "sap": 4,
+        "royal jelly": 2
+      }
+    },
+    "seeker aspic": {
+      "name": "seeker aspic",
+      "tier": 6,
+      "starred": false,
+      "hp": 28,
+      "stamina": 14,
+      "eitr": 85,
+      "type": "blue",
+      "hpPerSecond": 3,
+      "durationInMinutes": 30,
+      "resources": {
+        "magecap": 1,
+        "seeker meat": 1,
+        "royal jelly": 1
+      }
+    },
+    "mushrooms galore à la mistlands": {
+      "name": "mushrooms galore à la mistlands",
+      "tier": 6,
+      "starred": false,
+      "hp": 65,
+      "stamina": 65,
+      "eitr": 35,
+      "type": "blue",
+      "hpPerSecond": 5,
+      "durationInMinutes": 50,
+      "resources": {
+        "carrot": 0.2,
+        "herbs of the hidden hills": 0.1,
+        "barley": 0.3,
+        "jotun puffs": 0.3,
+        "seeker meat": 0.3,
+        "hare meat": 0.1,
+        "sap": 0.4,
+        "royal jelly": 0.2
+      }
+    },
+    "lingering stamina": {
+      "name": "lingering stamina",
+      "tier": 6,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 5,
+      "resources": {
+        "cloudberries": 10,
+        "jotun puffs": 10,
+        "blood clot": 10
+      }
+    },
+    "major healing": {
+      "name": "major healing",
+      "tier": 6,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 0.17,
+      "resources": {
+        "honey": 10,
+        "blood clot": 4,
+        "royal jelly": 5
+      }
+    },
+    "minor eitr": {
+      "name": "minor eitr",
+      "tier": 6,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 0.17,
+      "resources": {
+        "honey": 10,
+        "magecap": 5,
+        "jotun puffs": 2,
+        "sap": 5
+      }
+    },
+    "lightfoot": {
+      "name": "lightfoot",
+      "tier": 6,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 10,
+      "resources": {
+        "feathers": 0.83,
+        "magecap": 0.83,
+        "scale hide": 0.33
+      }
+    },
+    "fiddlehead": {
+      "name": "fiddlehead",
+      "tier": 7,
+      "starred": false,
+      "hp": 30,
+      "stamina": 30,
+      "type": "white",
+      "hpPerSecond": 1,
+      "durationInMinutes": 15,
+      "resources": {
+        "fiddlehead": 1
+      }
+    },
+    "smoke puff": {
+      "name": "smoke puff",
+      "tier": 7,
+      "starred": false,
+      "hp": 15,
+      "stamina": 15,
+      "type": "white",
+      "hpPerSecond": 1,
+      "durationInMinutes": 15,
+      "resources": {
+        "smoke puff": 1
+      }
+    },
+    "vineberry cluster": {
+      "name": "vineberry cluster",
+      "tier": 7,
+      "starred": false,
+      "hp": 30,
+      "stamina": 30,
+      "eitr": 30,
+      "type": "blue",
+      "hpPerSecond": 1,
+      "durationInMinutes": 15,
+      "resources": {
+        "vineberry cluster": 1
+      }
+    },
+    "cooked asksvin tail": {
+      "name": "cooked asksvin tail",
+      "tier": 7,
+      "starred": false,
+      "hp": 70,
+      "stamina": 24,
+      "type": "red",
+      "hpPerSecond": 6,
+      "durationInMinutes": 20,
+      "resources": {
+        "asksvin tail": 1
+      }
+    },
+    "cooked volture meat": {
+      "name": "cooked volture meat",
+      "tier": 7,
+      "starred": false,
+      "hp": 70,
+      "stamina": 24,
+      "type": "red",
+      "hpPerSecond": 6,
+      "durationInMinutes": 20,
+      "resources": {
+        "volture meat": 1
+      }
+    },
+    "cooked bonemaw meat": {
+      "name": "cooked bonemaw meat",
+      "tier": 7,
+      "starred": false,
+      "hp": 90,
+      "stamina": 30,
+      "type": "red",
+      "hpPerSecond": 6,
+      "durationInMinutes": 25,
+      "resources": {
+        "bonemaw meat": 1
+      }
+    },
+    "fiery svinstew": {
+      "name": "fiery svinstew",
+      "tier": 7,
+      "starred": false,
+      "hp": 95,
+      "stamina": 32,
+      "type": "red",
+      "hpPerSecond": 6,
+      "durationInMinutes": 25,
+      "resources": {
+        "smoke puff": 1,
+        "vineberry cluster": 2,
+        "asksvin tail": 1
+      }
+    },
+    "mashed meat": {
+      "name": "mashed meat",
+      "tier": 7,
+      "starred": false,
+      "hp": 100,
+      "stamina": 34,
+      "type": "red",
+      "hpPerSecond": 6,
+      "durationInMinutes": 25,
+      "resources": {
+        "fiddlehead": 1,
+        "volture meat": 1,
+        "asksvin tail": 1
+      }
+    },
+    "piquant pie": {
+      "name": "piquant pie",
+      "tier": 7,
+      "starred": false,
+      "hp": 105,
+      "stamina": 35,
+      "type": "red",
+      "hpPerSecond": 6,
+      "durationInMinutes": 30,
+      "resources": {
+        "barley": 4,
+        "vineberry cluster": 2,
+        "asksvin tail": 2
+      }
+    },
+    "spicy marmalade": {
+      "name": "spicy marmalade",
+      "tier": 7,
+      "starred": false,
+      "hp": 30,
+      "stamina": 90,
+      "type": "yellow",
+      "hpPerSecond": 4,
+      "durationInMinutes": 25,
+      "resources": {
+        "honey": 1,
+        "fiddlehead": 1,
+        "vineberry cluster": 3
+      }
+    },
+    "scorching medley": {
+      "name": "scorching medley",
+      "tier": 7,
+      "starred": false,
+      "hp": 32,
+      "stamina": 95,
+      "type": "yellow",
+      "hpPerSecond": 4,
+      "durationInMinutes": 25,
+      "resources": {
+        "onion": 3,
+        "jotun puffs": 3,
+        "fiddlehead": 3
+      }
+    },
+    "roasted crust pie": {
+      "name": "roasted crust pie",
+      "tier": 7,
+      "starred": false,
+      "hp": 34,
+      "stamina": 100,
+      "type": "yellow",
+      "hpPerSecond": 4,
+      "durationInMinutes": 30,
+      "resources": {
+        "barley": 4,
+        "vineberry cluster": 2,
+        "volture egg": 1
+      }
+    },
+    "sizzling berry broth": {
+      "name": "sizzling berry broth",
+      "tier": 7,
+      "starred": false,
+      "hp": 28,
+      "stamina": 14,
+      "eitr": 85,
+      "type": "blue",
+      "hpPerSecond": 4,
+      "durationInMinutes": 25,
+      "resources": {
+        "sap": 3,
+        "fiddlehead": 2,
+        "vineberry cluster": 2
+      }
+    },
+    "sparkling shroomshake": {
+      "name": "sparkling shroomshake",
+      "tier": 7,
+      "starred": false,
+      "hp": 30,
+      "stamina": 15,
+      "eitr": 90,
+      "type": "blue",
+      "hpPerSecond": 4,
+      "durationInMinutes": 25,
+      "resources": {
+        "magecap": 2,
+        "sap": 4,
+        "smoke puff": 2,
+        "vineberry cluster": 2
+      }
+    },
+    "marinated greens": {
+      "name": "marinated greens",
+      "tier": 7,
+      "starred": false,
+      "hp": 32,
+      "stamina": 16,
+      "eitr": 95,
+      "type": "blue",
+      "hpPerSecond": 4,
+      "durationInMinutes": 30,
+      "resources": {
+        "magecap": 2,
+        "sap": 3,
+        "fiddlehead": 2,
+        "smoke puff": 2
+      }
+    },
+    "ashlands gourmet bowl": {
+      "name": "ashlands gourmet bowl",
+      "tier": 7,
+      "starred": false,
+      "hp": 75,
+      "stamina": 75,
+      "eitr": 38,
+      "type": "feast",
+      "hpPerSecond": 6,
+      "durationInMinutes": 50,
+      "resources": {
+        "fiery spice powder": 0.1,
+        "onion": 0.6,
+        "jotun puffs": 0.6,
+        "fiddlehead": 0.6,
+        "vineberry cluster": 0.5,
+        "asksvin tail": 0.3
+      }
+    },
+    "lingering eitr": {
+      "name": "lingering eitr",
+      "tier": 7,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 5,
+      "resources": {
+        "magecap": 10,
+        "sap": 10,
+        "vineberry cluster": 10
+      }
+    },
+    "lingering healing": {
+      "name": "lingering healing",
+      "tier": 7,
+      "starred": false,
+      "type": "mead",
+      "durationInMinutes": 5,
+      "resources": {
+        "sap": 10,
+        "smoke puff": 10,
+        "vineberry cluster": 10
+      }
+    },
+    "meatballs and poteitr": {
+      "name": "meatballs and poteitr",
+      "tier": 8,
+      "starred": false,
+      "hp": 35,
+      "stamina": 18,
+      "eitr": 105,
+      "type": "blue",
+      "hpPerSecond": 5,
+      "durationInMinutes": 25,
+      "resources": {
+        "moose meat": 1,
+        "lingonberries": 2,
+        "poteitr": 2
+      }
+    },
+    "meat in bread": {
+      "name": "meat in bread",
+      "tier": 8,
+      "starred": false,
+      "hp": 110,
+      "stamina": 37,
+      "type": "red",
+      "hpPerSecond": 7,
+      "durationInMinutes": 30,
+      "resources": {
+        "moose meat": 1,
+        "lingonberries": 2,
+        "kale": 2,
+        "oat flour": 1
+      }
+    },
+    "oatmeal": {
+      "name": "oatmeal",
+      "tier": 8,
+      "starred": false,
+      "hp": 39,
+      "stamina": 115,
+      "eitr": 85,
+      "type": "blue",
+      "hpPerSecond": 5,
+      "durationInMinutes": 30,
+      "resources": {
+        "lingonberries": 2,
+        "oats": 2,
+        "oat milk": 1
+      }
+    },
+    "pancakes": {
+      "name": "pancakes",
+      "tier": 8,
+      "starred": false,
+      "hp": 39,
+      "stamina": 115,
+      "type": "yellow",
+      "hpPerSecond": 5,
+      "durationInMinutes": 30,
+      "resources": {
+        "blueberries": 2,
+        "egg": 2,
+        "oat flour": 2,
+        "oat milk": 1
+      }
+    },
+    "seal meat soup": {
+      "name": "seal meat soup",
+      "tier": 8,
+      "starred": false,
+      "hp": 110,
+      "stamina": 37,
+      "type": "red",
+      "hpPerSecond": 7,
+      "durationInMinutes": 30,
+      "resources": {
+        "kale": 2,
+        "seal blubber": 2,
+        "ice": 2
+      }
+    },
+    "smoked fish": {
+      "name": "smoked fish",
+      "tier": 8,
+      "starred": false,
+      "hp": 30,
+      "stamina": 16,
+      "eitr": 95,
+      "type": "blue",
+      "hpPerSecond": 5,
+      "durationInMinutes": 25,
+      "resources": {
+        "fish": 1,
+        "poteitr": 1,
+        "kale": 1
+      }
+    },
+    "smoked moose meat": {
+      "name": "smoked moose meat",
+      "tier": 8,
+      "starred": false,
+      "hp": 105,
+      "stamina": 35,
+      "type": "red",
+      "hpPerSecond": 7,
+      "durationInMinutes": 25,
+      "resources": {
+        "moose meat": 1,
+        "kale": 2
+      }
+    },
+    "baked poteitr": {
+      "name": "baked poteitr",
+      "tier": 8,
+      "starred": false,
+      "hp": 34,
+      "stamina": 17,
+      "eitr": 100,
+      "type": "blue",
+      "hpPerSecond": 5,
+      "durationInMinutes": 25,
+      "resources": {
+        "poteitr": 1,
+        "kale": 2,
+        "oat flour": 2,
+        "seal blubber": 1
+      }
+    },
+    "oven pancake": {
+      "name": "oven pancake",
+      "tier": 8,
+      "starred": false,
+      "hp": 37,
+      "stamina": 18,
+      "eitr": 105,
+      "type": "blue",
+      "hpPerSecond": 5,
+      "durationInMinutes": 30,
+      "resources": {
+        "moose meat": 1,
+        "lingonberries": 2,
+        "poteitr": 2,
+        "oat flour": 2
+      }
+    }
+  }
+}

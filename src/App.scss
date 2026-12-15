@@ -1,0 +1,100 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app-grid {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+}
+
+.app-graph {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 24px 32px;
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+.summary-total td {
+  font-weight: 700;
+}
+
+.summary-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.summary-resource {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 6px;
+}
+
+.food-name {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.item-image {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.name-cell,
+.resources-cell,
+.resource {
+  display: inline-flex;
+  align-items: center;
+}
+
+.name-cell {
+  gap: 12px;
+  max-width: 100%;
+}
+
+// Cuts off with "…" instead of wrapping when the column is narrowed.
+.name-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resources-cell {
+  gap: 12px;
+}
+
+.resource {
+  gap: 2px;
+}
+
+// Food type cells, coloured per type (classes set by `foodTypeClassRules` in FoodGrid.tsx).
+// Keys are quoted: unquoted `red`, `blue`, … are Sass colour values, not strings.
+$food-type-colors: (
+  'red': #fde2e1,
+  'yellow': #fff4c2,
+  'white': #f1f1f1,
+  'blue': #dbe9ff,
+  'mead': #f3e1ff,
+  'feast': #dff5e1,
+);
+
+@each $type, $color in $food-type-colors {
+  .food-type-#{$type} {
+    background-color: $color;
+    font-weight: 500;
+  }
+}
+
+.has-eitr {
+  color: #1565c0;
+  font-weight: 600;
+}
