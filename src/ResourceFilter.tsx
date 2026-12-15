@@ -1,27 +1,33 @@
 import {Box, Button, Checkbox, FormControlLabel, Paper, Typography} from '@mui/material'
 import {useMemo} from 'react'
 import {ItemImage} from './ItemImage.tsx'
-import type {ValheimFoodData} from './types/valheim-food.ts'
+import type {Food, ValheimFoodData} from './types/valheim-food.ts'
 
 interface ResourceFilterProps {
 	data: ValheimFoodData
+	/** Foods of the switched-on types (Mead/Feast); the counts per resource are taken from these. */
+	foods: readonly Food[]
 	/** Resources that are unticked: foods needing any of them are hidden. */
 	excluded: ReadonlySet<string>
 	onExcludedChange: (excluded: Set<string>) => void
 }
 
 /** A checkbox per resource, grouped per biome in `resourceTiers` order. */
-export function ResourceFilter({data, excluded, onExcludedChange}: ResourceFilterProps) {
-	/** How many foods use each resource. */
-	const usage = useMemo(() => {
+export function ResourceFilter({data, foods, excluded, onExcludedChange}: ResourceFilterProps) {
+	/** How many foods use each resource, over `foods`. */
+	const countUsage = (list: readonly Food[]) => {
 		const counts = new Map<string, number>()
-		for (const food of Object.values(data.food)) {
+		for (const food of list) {
 			for (const resource of Object.keys(food.resources)) {
 				counts.set(resource, (counts.get(resource) ?? 0) + 1)
 			}
 		}
 		return counts
-	}, [data])
+	}
+	// Every resource any food uses stays listed (with 0 when only switched-off types use it),
+	// so the list doesn't jump around when Mead/Feast is switched.
+	const usage = useMemo(() => countUsage(Object.values(data.food)), [data])
+	const shownUsage = useMemo(() => countUsage(foods), [foods])
 
 	/** Ticks (`included`) or unticks every resource in `resources`. */
 	const toggle = (resources: readonly string[], included: boolean) => {
@@ -86,7 +92,7 @@ export function ResourceFilter({data, excluded, onExcludedChange}: ResourceFilte
 						  color="text.secondary"
 						  sx={{whiteSpace: 'nowrap'}}
 					  >
-                        ({usage.get(resource)} {usage.get(resource) === 1 ? 'food' : 'foods'})
+                        ({shownUsage.get(resource) ?? 0} {shownUsage.get(resource) === 1 ? 'food' : 'foods'})
                       </Typography>
                     </span>
 									}

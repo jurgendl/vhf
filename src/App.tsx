@@ -64,15 +64,19 @@ function FoodApp({data}: {data: ValheimFoodData}) {
 
 	// Foods of the switched-on types that need none of the unticked resources.
 	// The grid drops the others, which also unselects them.
-	const foods = useMemo(
+	const typeFoods = useMemo(
 		() =>
 			Object.values(data.food).filter(
-				(food) =>
-					(showMead || food.type !== 'mead') &&
-					(showFeast || food.type !== 'feast') &&
-					Object.keys(food.resources).every((resource) => !excludedResources.has(resource)),
+				(food) => (showMead || food.type !== 'mead') && (showFeast || food.type !== 'feast'),
 			),
-		[data, excludedResources, showMead, showFeast],
+		[data, showMead, showFeast],
+	)
+	const foods = useMemo(
+		() =>
+			typeFoods.filter((food) =>
+				Object.keys(food.resources).every((resource) => !excludedResources.has(resource)),
+			),
+		[typeFoods, excludedResources],
 	)
 
 	return (
@@ -159,6 +163,7 @@ function FoodApp({data}: {data: ValheimFoodData}) {
 					<Box className="app-page">
 						<ResourceFilter
 							data={data}
+							foods={typeFoods}
 							excluded={excludedResources}
 							onExcludedChange={setExcludedResources}
 						/>
