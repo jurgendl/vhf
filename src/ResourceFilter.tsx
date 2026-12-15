@@ -84,17 +84,17 @@ export function ResourceFilter({data, foods, excluded, onExcludedChange}: Resour
 									}
 									label={
 										<span className="resource-option">
-                      <ItemImage name={resource} />
-                      <span className="food-name">{resource}</span>
-                      <Typography
-						  component="span"
-						  variant="body2"
-						  color="text.secondary"
-						  sx={{whiteSpace: 'nowrap'}}
-					  >
-                        ({shownUsage.get(resource) ?? 0} {shownUsage.get(resource) === 1 ? 'food' : 'foods'})
-                      </Typography>
-                    </span>
+                                            <ItemImage name={resource}/>
+											<span className="food-name">{resource}</span>
+												<Typography
+												component="span"
+												variant="body2"
+												color="text.secondary"
+												sx={{whiteSpace: 'nowrap'}}
+											>
+												({shownUsage.get(resource) ?? 0} {shownUsage.get(resource) === 1 ? 'food' : 'foods'})
+											</Typography>
+										</span>
 									}
 								/>
 							))}

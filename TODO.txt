@@ -1,28 +1,15 @@
-clicking x / 3 selected should deselect them after confirmation
+the column filter for duration should be >= 5,10,15,20,25,30,35,40,45,50 m
 
-calculate a score as a column, sum(hp+sta+eitr)*duration in seconds
+can you save the filter selection of the table and the resources tab and the two switches top righ in the browser and restore when opening, also add a reset which removes these settings and the selected food
 
-this doesn't use a star when boolean is true
-			{
-				field: 'starred',
-				width: 110,
-				valueFormatter: (p) => (p.value ? `★` : ''),
-			},
-			
-can you simplify the column filter of tier, to exact / lower&equal of a fixed option list (values found for that column)?
+give the hp column values red text, and stamina, yellow (same as type color)
 
-simplify the hp/sec colum filter to equal or more number value from 1-7, so combo of 7 options
+the calculated score should be divided by 100
 
-simplify the duration colum filter to equal or more 5/10/... minutes
-			
-simplify the type column filter to a multiselect of the values found for that column
+can you style the type colum value just like the graph tab, a pill in the color
 
-sort the data initially before creating the grid, by tier asc, type alphabetically, name alphabetically case insensitive
+also style the hp/sta/eitr in the graph overview table in the same color as the main tab
 
-add a tooltip to the foon name: all colum values, one line per value, text representation
+in the overview, also add the max tier of the selected foods
 
-the graph tab; result table, last row should be a header row; can you also use a prettier UI table instead of this bare table
-
-does the UI components lib and datagrid table have a dark mode and can you add a light/dark mode toggle top right , right of x/x selected
-
-in the graph tab, add all stations needed (they are seperated by , and sometimes end with a number, keep the highest number, sort alphabetically), below the resources overview
+style the resources in that tab like they are styled in the graph tab in "Resources"

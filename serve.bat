@@ -1,3 +1,4 @@
+call yarn install
 call yarn run clean
 call yarn run build
 cd dist
