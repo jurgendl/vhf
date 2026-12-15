@@ -31,8 +31,38 @@
   gap: 8px;
 }
 
-.summary-total td {
-  font-weight: 700;
+.summary-table {
+  // Header and total row look alike: tinted background and bold text (works in light and dark mode).
+  thead th,
+  tfoot th {
+    background-color: rgba(25, 118, 210, 0.08);
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: inherit;
+  }
+
+  thead th {
+    border-bottom-width: 2px;
+  }
+
+  tfoot th {
+    border-top: 2px solid rgba(128, 128, 128, 0.4);
+    border-bottom: 0;
+  }
+
+  td,
+  th {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Food type as a small coloured label in the Graph tab's stats table.
+.food-type-chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.8125rem;
+  text-transform: capitalize;
 }
 
 .summary-resources {
@@ -98,6 +128,16 @@ $food-type-colors: (
   'feast': #dff5e1,
 );
 
+// Darker versions for dark mode, so the light text stays readable.
+$food-type-colors-dark: (
+  'red': #5c2b2b,
+  'yellow': #574a1c,
+  'white': #444444,
+  'blue': #233b5e,
+  'mead': #4a2e5c,
+  'feast': #2b4a30,
+);
+
 @each $type, $color in $food-type-colors {
   .food-type-#{$type} {
     background-color: $color;
@@ -105,7 +145,23 @@ $food-type-colors: (
   }
 }
 
+// App.tsx sets data-ag-theme-mode on <body> from the light/dark toggle.
+@each $type, $color in $food-type-colors-dark {
+  [data-ag-theme-mode='dark'] .food-type-#{$type} {
+    background-color: $color;
+  }
+}
+
 .has-eitr {
   color: #1565c0;
   font-weight: 600;
+}
+
+[data-ag-theme-mode='dark'] .has-eitr {
+  color: #90caf9;
+}
+
+// Keeps the line breaks in tooltips, e.g. one line per column in the food name's tooltip (FoodGrid.tsx).
+.ag-tooltip {
+  white-space: pre-line;
 }

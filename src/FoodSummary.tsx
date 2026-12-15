@@ -1,15 +1,17 @@
 import {
 	Box,
+	Chip,
 	Paper,
 	Table,
 	TableBody,
 	TableCell,
 	TableContainer,
+	TableFooter,
 	TableHead,
 	TableRow,
 	Typography,
 } from '@mui/material'
-import {formatNumber, totalResources, totalStats} from './foodStats.ts'
+import {foodScore, formatNumber, requiredStations, totalResources, totalStats} from './foodStats.ts'
 import {ItemImage} from './ItemImage.tsx'
 import type {Food} from './types/valheim-food.ts'
 
@@ -28,10 +30,17 @@ function durationRange(foods: readonly Food[]): string {
 	return min === max ? String(min) : `${min}–${max}`
 }
 
-/** Stats per food with their total, and the summed resources needed to cook them all. */
+/** Sum of the foods' scores (see `foodScore`), or '' if none has one. */
+function totalScore(foods: readonly Food[]): string {
+	const scores = foods.map(foodScore).filter((s) => s != null)
+	return scores.length === 0 ? '' : scores.reduce((a, b) => a + b, 0).toLocaleString()
+}
+
+/** Stats per food with their total, and the summed resources and the stations needed to cook them all. */
 export function FoodSummary({foods}: { foods: readonly Food[] }) {
 	const total = totalStats(foods)
 	const resources = totalResources(foods)
+	const stations = requiredStations(foods)
 
 	return (
 		<Box sx={{display: 'grid', gap: 3}}>
@@ -39,27 +48,32 @@ export function FoodSummary({foods}: { foods: readonly Food[] }) {
 				<Typography variant="h6" component="h2" gutterBottom>
 					Stats
 				</Typography>
-				<TableContainer component={Paper} variant="outlined">
+				<TableContainer component={Paper} variant="outlined" className="summary-table">
 					<Table size="small">
 						<TableHead>
 							<TableRow>
 								<TableCell>Food</TableCell>
+								<TableCell>Type</TableCell>
 								{statColumns.map((c) => (
 									<TableCell key={c.key} align="right">
 										{c.label}
 									</TableCell>
 								))}
 								<TableCell align="right">Duration (min)</TableCell>
+								<TableCell align="right">Score</TableCell>
 							</TableRow>
 						</TableHead>
 						<TableBody>
 							{foods.map((food) => (
-								<TableRow key={food.name}>
+								<TableRow key={food.name} hover>
 									<TableCell>
                     <span className="name-cell food-name">
                       <ItemImage name={food.name} />
 						{food.name}
                     </span>
+									</TableCell>
+									<TableCell>
+										<span className={`food-type-chip food-type-${food.type}`}>{food.type}</span>
 									</TableCell>
 									{statColumns.map((c) => (
 										<TableCell key={c.key} align="right">
@@ -67,19 +81,24 @@ export function FoodSummary({foods}: { foods: readonly Food[] }) {
 										</TableCell>
 									))}
 									<TableCell align="right">{food.durationInMinutes}</TableCell>
+									<TableCell align="right">{foodScore(food)?.toLocaleString() ?? ''}</TableCell>
 								</TableRow>
 							))}
-							<TableRow className="summary-total">
-								<TableCell>Total</TableCell>
+						</TableBody>
+						{/* The total row is styled like the header (see .summary-table in App.scss). */}
+						<TableFooter>
+							<TableRow>
+								<TableCell component="th" scope="row" colSpan={2}>Total</TableCell>
 								{statColumns.map((c) => (
-									<TableCell key={c.key} align="right">
+									<TableCell key={c.key} component="th" align="right">
 										{formatNumber(total[c.key])}
 									</TableCell>
 								))}
 								{/* Stats only add up while every food lasts; after that the shorter ones have worn off. */}
-								<TableCell align="right">{durationRange(foods)}</TableCell>
+								<TableCell component="th" align="right">{durationRange(foods)}</TableCell>
+								<TableCell component="th" align="right">{totalScore(foods)}</TableCell>
 							</TableRow>
-						</TableBody>
+						</TableFooter>
 					</Table>
 				</TableContainer>
 			</section>
@@ -97,6 +116,21 @@ export function FoodSummary({foods}: { foods: readonly Food[] }) {
 						</Paper>
 					))}
 				</Box>
+			</section>
+
+			<section>
+				<Typography variant="h6" component="h2" gutterBottom>
+					Stations
+				</Typography>
+				{stations.length === 0 ? (
+					<Typography color="text.secondary">No station needed: these are all gathered.</Typography>
+				) : (
+					<Box className="summary-resources">
+						{stations.map((station) => (
+							<Chip key={station} label={station} variant="outlined" className="food-name" />
+						))}
+					</Box>
+				)}
 			</section>
 		</Box>
 	)

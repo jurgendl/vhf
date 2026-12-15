@@ -2,9 +2,15 @@ import {
 	Alert,
 	AppBar,
 	Box,
+	Button,
 	Chip,
 	CircularProgress,
 	CssBaseline,
+	Dialog,
+	DialogActions,
+	DialogContent,
+	DialogContentText,
+	DialogTitle,
 	FormControlLabel,
 	Snackbar,
 	Switch,
@@ -15,34 +21,52 @@ import {
 	Typography,
 	createTheme,
 } from '@mui/material'
-import {useEffect, useMemo, useState} from 'react'
+import type {AgGridReact} from 'ag-grid-react'
+import {useEffect, useMemo, useRef, useState} from 'react'
 import './App.scss'
 import {FoodChart} from './FoodChart.tsx'
 import {loadFoodData} from './foodData.ts'
 import {FoodGrid} from './FoodGrid.tsx'
-import {MAX_SELECTED_FOODS} from './foodStats.ts'
+import {MAX_SELECTED_FOODS, sortFoods} from './foodStats.ts'
 import {FoodSummary} from './FoodSummary.tsx'
 import {ResourceFilter} from './ResourceFilter.tsx'
+import {ThemeModeToggle, type ThemeMode} from './ThemeModeToggle.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
 
-const theme = createTheme()
-
 type TabName = 'foods' | 'graph' | 'resources'
+
+/** localStorage key that remembers the light/dark choice. */
+const THEME_MODE_KEY = 'vhf-theme-mode'
+
+/** The remembered light/dark choice, or else the operating system's preference. */
+function initialThemeMode(): ThemeMode {
+	const saved = localStorage.getItem(THEME_MODE_KEY)
+	if (saved === 'light' || saved === 'dark') return saved
+	return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
 
 /** Loads valheim-food.json, showing a spinner meanwhile or an error if it fails, then shows the app. */
 function App() {
 	const [data, setData] = useState<ValheimFoodData>()
 	const [error, setError] = useState<string>()
+	const [themeMode, setThemeMode] = useState(initialThemeMode)
+	const theme = useMemo(() => createTheme({palette: {mode: themeMode}}), [themeMode])
 
 	useEffect(() => {
 		loadFoodData().then(setData, (e: unknown) => setError(String(e)))
 	}, [])
 
+	useEffect(() => {
+		localStorage.setItem(THEME_MODE_KEY, themeMode)
+		// Switches AG Grid's colours (see FoodGrid.tsx) and the dark variants in App.scss.
+		document.body.dataset.agThemeMode = themeMode
+	}, [themeMode])
+
 	return (
 		<ThemeProvider theme={theme}>
 			<CssBaseline />
 			{data ? (
-				<FoodApp data={data} />
+				<FoodApp data={data} themeMode={themeMode} onThemeModeChange={setThemeMode} />
 			) : error ? (
 				<Alert severity="error" sx={{m: 2}}>{error}</Alert>
 			) : (
@@ -54,22 +78,33 @@ function App() {
 	)
 }
 
-function FoodApp({data}: {data: ValheimFoodData}) {
+interface FoodAppProps {
+	data: ValheimFoodData
+	themeMode: ThemeMode
+	onThemeModeChange: (mode: ThemeMode) => void
+}
+
+function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 	const [selected, setSelected] = useState<Food[]>([])
 	const [tab, setTab] = useState<TabName>('foods')
 	const [limitWarningOpen, setLimitWarningOpen] = useState(false)
+	const [deselectConfirmOpen, setDeselectConfirmOpen] = useState(false)
 	const [excludedResources, setExcludedResources] = useState<Set<string>>(() => new Set())
 	const [showMead, setShowMead] = useState(false)
 	const [showFeast, setShowFeast] = useState(false)
+	const gridRef = useRef<AgGridReact<Food>>(null)
+
+	/** All foods in their initial order: by tier, then type, then name. */
+	const sortedFoods = useMemo(() => sortFoods(Object.values(data.food)), [data])
 
 	// Foods of the switched-on types that need none of the unticked resources.
 	// The grid drops the others, which also unselects them.
 	const typeFoods = useMemo(
 		() =>
-			Object.values(data.food).filter(
+			sortedFoods.filter(
 				(food) => (showMead || food.type !== 'mead') && (showFeast || food.type !== 'feast'),
 			),
-		[data, showMead, showFeast],
+		[sortedFoods, showMead, showFeast],
 	)
 	const foods = useMemo(
 		() =>
@@ -130,7 +165,11 @@ function FoodApp({data}: {data: ValheimFoodData}) {
 							label={`${selected.length} of ${MAX_SELECTED_FOODS} selected`}
 							color="secondary"
 							size="small"
+							// Clicking asks to unselect all foods; only when some are selected.
+							onClick={selected.length > 0 ? () => setDeselectConfirmOpen(true) : undefined}
+							title={selected.length > 0 ? 'Deselect all foods' : undefined}
 						/>
+						<ThemeModeToggle mode={themeMode} onChange={onThemeModeChange} />
 					</Toolbar>
 				</AppBar>
 
@@ -141,6 +180,7 @@ function FoodApp({data}: {data: ValheimFoodData}) {
 						foods={foods}
 						onSelectionChange={setSelected}
 						onSelectionLimitReached={() => setLimitWarningOpen(true)}
+						gridRef={gridRef}
 					/>
 				</Box>
 
@@ -181,6 +221,28 @@ function FoodApp({data}: {data: ValheimFoodData}) {
 					You can select up to {MAX_SELECTED_FOODS} foods. Untick one first.
 				</Alert>
 			</Snackbar>
+
+			<Dialog open={deselectConfirmOpen} onClose={() => setDeselectConfirmOpen(false)}>
+				<DialogTitle>Deselect all foods?</DialogTitle>
+				<DialogContent>
+					<DialogContentText sx={{textTransform: 'capitalize'}}>
+						{selected.map((food) => food.name).join(', ')}
+					</DialogContentText>
+				</DialogContent>
+				<DialogActions>
+					<Button onClick={() => setDeselectConfirmOpen(false)}>Cancel</Button>
+					<Button
+						variant="contained"
+						autoFocus
+						onClick={() => {
+							gridRef.current?.api.deselectAll()
+							setDeselectConfirmOpen(false)
+						}}
+					>
+						Deselect
+					</Button>
+				</DialogActions>
+			</Dialog>
 		</>
 	)
 }

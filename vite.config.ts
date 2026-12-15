@@ -40,6 +40,9 @@ function prefixIndexHtml(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), prefixIndexHtml()],
+  // Relative paths (./assets/…) in the built page and JS instead of /assets/…, so the app also
+  // works when deployed in a subfolder instead of at the root of the server.
+  base: './',
   build: {
     // Every image and the JSON become files in dist, even small ones, which Vite would otherwise embed in the JS.
     assetsInlineLimit: (filePath) => (isReplaceable(filePath) ? false : undefined),

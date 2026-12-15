@@ -88,3 +88,48 @@ export function totalResources(foods: readonly Food[]): [resource: string, amoun
 export function formatNumber(value: number): string {
 	return String(Math.round(value * 100) / 100)
 }
+
+/**
+ * How much a food gives over its whole duration: (HP + stamina + eitr) × duration in seconds, rounded.
+ * `null` for foods without any of those stats (most meads).
+ */
+export function foodScore(food: Food): number | null {
+	if (food.hp == null && food.stamina == null && food.eitr == null) return null
+	const stats = (food.hp ?? 0) + (food.stamina ?? 0) + (food.eitr ?? 0)
+	return Math.round(stats * food.durationInMinutes * 60)
+}
+
+/** Compares names alphabetically, ignoring case (and accents). */
+function compareText(a: string, b: string): number {
+	return a.localeCompare(b, undefined, {sensitivity: 'base'})
+}
+
+/** The foods sorted by tier (low to high), then type, then name (both alphabetically, ignoring case). */
+export function sortFoods(foods: readonly Food[]): Food[] {
+	return [...foods].sort((a, b) => a.tier - b.tier || compareText(a.type, b.type) || compareText(a.name, b.name))
+}
+
+/**
+ * The crafting stations the foods need, alphabetically. A food's `stations` lists them separated by "&" or ",".
+ * Of a station that ends in a level number (e.g. "cauldron lvl 2"), only the highest level is kept.
+ * "gather" is not a station (the food is picked up as is), so it's left out.
+ */
+export function requiredStations(foods: readonly Food[]): string[] {
+	const highestLevel = new Map<string, number | null>()
+	for (const food of foods) {
+		for (const part of (food.stations ?? '').split(/[&,]/)) {
+			const station = part.trim().toLowerCase()
+			if (station === '' || station === 'gather') continue
+			const match = /^(.*?)\s*(\d+)$/.exec(station)
+			const base = match ? match[1] : station
+			const level = match ? Number(match[2]) : null
+			const known = highestLevel.get(base)
+			if (!highestLevel.has(base) || (level != null && (known == null || level > known))) {
+				highestLevel.set(base, level)
+			}
+		}
+	}
+	return [...highestLevel]
+		.map(([base, level]) => (level == null ? base : `${base} ${level}`))
+		.sort(compareText)
+}
