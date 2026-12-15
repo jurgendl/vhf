@@ -12,6 +12,7 @@ const { Readable } = require('stream');
 class Food {
 	name: string | undefined;
 	tier: number | undefined;
+	stations: string | undefined;
 	starred: boolean | undefined;
 	hp: number | undefined;
 	stamina: number | undefined;
@@ -82,6 +83,8 @@ class VHData {
 				data.food[food.name!] = food;
 
 				food.tier = parseInt(row.T);
+
+				if(row.stations) food.stations = row.stations;
 
 				food.starred = row['*'] === '*';
 

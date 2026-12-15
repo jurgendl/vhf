@@ -51,10 +51,10 @@ function NameCell({data}: CustomCellRendererProps<Food>) {
 	if (!data) return null
 	return (
 		<span className="name-cell">
-      <ItemImage name={data.name} />
+      <ItemImage name={data.name}/>
       <span className="name-text">
         {data.starred && '★ '}
-		  {data.name}
+	      {data.name}
       </span>
     </span>
 	)
@@ -66,10 +66,10 @@ function ResourcesCell({data}: CustomCellRendererProps<Food>) {
 	return (
 		<span className="resources-cell">
       {Object.entries(data.resources).map(([resource, amount]) => (
-		  <span key={resource} className="resource">
-          <ItemImage name={resource} />×{amount}
+	      <span key={resource} className="resource">
+          <ItemImage name={resource}/>×{amount}
         </span>
-	  ))}
+      ))}
     </span>
 	)
 }
@@ -102,13 +102,43 @@ export function FoodGrid({data, foods, onSelectionChange, onSelectionLimitReache
 				filter: 'agNumberColumnFilter',
 				valueFormatter: (p) => (p.value ? `${p.value} · ${data.tiers[p.value - 1]}` : ''),
 			},
-			{field: 'type', width: 120, cellClassRules: foodTypeClassRules},
-			{field: 'starred', width: 110},
-			{field: 'hp', headerName: 'HP', width: 100},
-			{field: 'stamina', width: 110},
-			{field: 'eitr', width: 100, cellClassRules: {'has-eitr': (p) => p.value != null}},
-			{field: 'hpPerSecond', headerName: 'HP / sec', width: 110},
-			{field: 'durationInMinutes', headerName: 'Duration (min)', width: 140},
+			{
+				field: 'stations',
+				width: 330
+			},
+			{
+				field: 'type',
+				width: 120,
+				cellClassRules: foodTypeClassRules
+			},
+			{
+				field: 'starred',
+				width: 110,
+				valueFormatter: (p) => (p.value ? `★` : ''),
+			},
+			{
+				field: 'hp', headerName: 'HP',
+				width: 100
+			},
+			{
+				field: 'stamina',
+				width: 110
+			},
+			{
+				field: 'eitr',
+				width: 100,
+				cellClassRules: {
+					'has-eitr': (p) => p.value != null
+				}
+			},
+			{
+				field: 'hpPerSecond',
+				headerName: 'HP / sec', width: 110
+			},
+			{
+				field: 'durationInMinutes',
+				headerName: 'Duration (min)', width: 140
+			},
 			{
 				colId: 'resources',
 				headerName: 'Resources',

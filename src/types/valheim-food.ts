@@ -31,6 +31,7 @@ export interface Food {
   name: string;
   /** 1-based biome tier, i.e. `tiers[tier - 1]`. */
   tier: TierNumber;
+  stations?: string,
   starred: boolean;
   type: FoodType;
   /** Missing for meads. */

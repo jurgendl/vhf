@@ -100,6 +100,7 @@
     "raspberries": {
       "name": "raspberries",
       "tier": 1,
+      "stations": "gather",
       "starred": false,
       "hp": 7,
       "stamina": 20,
@@ -113,7 +114,8 @@
     "honey": {
       "name": "honey",
       "tier": 1,
-      "starred": false,
+      "stations": "gather",
+      "starred": true,
       "hp": 8,
       "stamina": 35,
       "type": "yellow",
@@ -126,6 +128,7 @@
     "grilled neck tail": {
       "name": "grilled neck tail",
       "tier": 1,
+      "stations": "cooking station",
       "starred": false,
       "hp": 25,
       "stamina": 8,
@@ -139,6 +142,7 @@
     "cooked boar meat": {
       "name": "cooked boar meat",
       "tier": 1,
+      "stations": "cooking station",
       "starred": false,
       "hp": 30,
       "stamina": 10,
@@ -152,7 +156,8 @@
     "cooked deer meat": {
       "name": "cooked deer meat",
       "tier": 1,
-      "starred": false,
+      "stations": "cooking station",
+      "starred": true,
       "hp": 35,
       "stamina": 12,
       "type": "red",
@@ -162,36 +167,10 @@
         "deer meat": 1
       }
     },
-    "boar jerky": {
-      "name": "boar jerky",
-      "tier": 1,
-      "starred": false,
-      "hp": 23,
-      "stamina": 23,
-      "type": "white",
-      "hpPerSecond": 2,
-      "durationInMinutes": 30,
-      "resources": {
-        "honey": 0.5,
-        "boar meat": 0.5
-      }
-    },
-    "cooked fish": {
-      "name": "cooked fish",
-      "tier": 1,
-      "starred": false,
-      "hp": 45,
-      "stamina": 15,
-      "type": "red",
-      "hpPerSecond": 2,
-      "durationInMinutes": 20,
-      "resources": {
-        "fish": 1
-      }
-    },
     "mushroom": {
       "name": "mushroom",
       "tier": 1,
+      "stations": "gather",
       "starred": false,
       "hp": 15,
       "stamina": 15,
@@ -202,9 +181,24 @@
         "mushroom": 1
       }
     },
+    "yellow mushroom": {
+      "name": "yellow mushroom",
+      "tier": 2,
+      "stations": "gather",
+      "starred": false,
+      "hp": 10,
+      "stamina": 30,
+      "type": "yellow",
+      "hpPerSecond": 1,
+      "durationInMinutes": 10,
+      "resources": {
+        "yellow mushroom": 1
+      }
+    },
     "blueberries": {
       "name": "blueberries",
       "tier": 2,
+      "stations": "gather",
       "starred": false,
       "hp": 8,
       "stamina": 25,
@@ -218,6 +212,7 @@
     "carrot": {
       "name": "carrot",
       "tier": 2,
+      "stations": "gather",
       "starred": false,
       "hp": 10,
       "stamina": 32,
@@ -228,9 +223,25 @@
         "carrot": 1
       }
     },
+    "boar jerky": {
+      "name": "boar jerky",
+      "tier": 2,
+      "stations": "cauldron lvl 1",
+      "starred": false,
+      "hp": 23,
+      "stamina": 23,
+      "type": "white",
+      "hpPerSecond": 2,
+      "durationInMinutes": 30,
+      "resources": {
+        "honey": 0.5,
+        "boar meat": 0.5
+      }
+    },
     "carrot soup": {
       "name": "carrot soup",
       "tier": 2,
+      "stations": "cauldron lvl 1",
       "starred": false,
       "hp": 15,
       "stamina": 45,
@@ -245,6 +256,7 @@
     "queens jam": {
       "name": "queens jam",
       "tier": 2,
+      "stations": "cauldron lvl 1",
       "starred": false,
       "hp": 14,
       "stamina": 40,
@@ -259,6 +271,7 @@
     "deer stew": {
       "name": "deer stew",
       "tier": 2,
+      "stations": "cauldron lvl 1",
       "starred": false,
       "hp": 45,
       "stamina": 15,
@@ -274,6 +287,7 @@
     "minced meat sauce": {
       "name": "minced meat sauce",
       "tier": 2,
+      "stations": "cauldron lvl 1",
       "starred": false,
       "hp": 40,
       "stamina": 13,
@@ -289,6 +303,7 @@
     "cooked bear meat": {
       "name": "cooked bear meat",
       "tier": 2,
+      "stations": "cooking station",
       "starred": false,
       "hp": 40,
       "stamina": 30,
@@ -297,21 +312,6 @@
       "durationInMinutes": 20,
       "resources": {
         "bear meat": 1
-      }
-    },
-    "pulled bear": {
-      "name": "pulled bear",
-      "tier": 2,
-      "starred": false,
-      "hp": 37,
-      "stamina": 16,
-      "type": "red",
-      "hpPerSecond": 3,
-      "durationInMinutes": 30,
-      "resources": {
-        "bear meat": 1,
-        "blueberries": 1,
-        "carrot": 2
       }
     },
     "minor healing": {
@@ -365,9 +365,40 @@
         "blueberries": 5
       }
     },
+    "pulled bear": {
+      "name": "pulled bear",
+      "tier": 3,
+      "stations": "cauldron lvl 2",
+      "starred": false,
+      "hp": 37,
+      "stamina": 16,
+      "type": "red",
+      "hpPerSecond": 3,
+      "durationInMinutes": 30,
+      "resources": {
+        "bear meat": 1,
+        "blueberries": 1,
+        "carrot": 2
+      }
+    },
+    "cooked fish": {
+      "name": "cooked fish",
+      "tier": 3,
+      "stations": "food preparation table & cooking station",
+      "starred": false,
+      "hp": 45,
+      "stamina": 15,
+      "type": "red",
+      "hpPerSecond": 2,
+      "durationInMinutes": 20,
+      "resources": {
+        "fish": 1
+      }
+    },
     "black forest buffet platter": {
       "name": "black forest buffet platter",
       "tier": 3,
+      "stations": "food preparation table & serving tray",
       "starred": false,
       "hp": 35,
       "stamina": 35,
@@ -386,6 +417,7 @@
     "turnip stew": {
       "name": "turnip stew",
       "tier": 3,
+      "stations": "cauldron lvl 2",
       "starred": false,
       "hp": 18,
       "stamina": 55,
@@ -397,22 +429,10 @@
         "turnip": 1
       }
     },
-    "yellow mushroom": {
-      "name": "yellow mushroom",
-      "tier": 3,
-      "starred": false,
-      "hp": 10,
-      "stamina": 30,
-      "type": "yellow",
-      "hpPerSecond": 1,
-      "durationInMinutes": 10,
-      "resources": {
-        "yellow mushroom": 1
-      }
-    },
     "muckshake": {
       "name": "muckshake",
       "tier": 3,
+      "stations": "cauldron lvl 2",
       "starred": false,
       "hp": 16,
       "stamina": 50,
@@ -428,6 +448,7 @@
     "sausages": {
       "name": "sausages",
       "tier": 3,
+      "stations": "cauldron lvl 2",
       "starred": false,
       "hp": 55,
       "stamina": 18,
@@ -443,6 +464,7 @@
     "black soup": {
       "name": "black soup",
       "tier": 3,
+      "stations": "cauldron lvl 2",
       "starred": false,
       "hp": 50,
       "stamina": 17,
@@ -458,6 +480,7 @@
     "cooked serpent meat": {
       "name": "cooked serpent meat",
       "tier": 3,
+      "stations": "food preparation table & iron cooking station",
       "starred": false,
       "hp": 70,
       "stamina": 23,
@@ -471,6 +494,7 @@
     "serpent stew": {
       "name": "serpent stew",
       "tier": 3,
+      "stations": "cauldron lvl 2",
       "starred": false,
       "hp": 80,
       "stamina": 26,
@@ -486,6 +510,7 @@
     "whole roasted meadow boar": {
       "name": "whole roasted meadow boar",
       "tier": 3,
+      "stations": "food preparation table & serving tray",
       "starred": false,
       "hp": 35,
       "stamina": 35,
@@ -501,6 +526,7 @@
     "swamp dweller's delight": {
       "name": "swamp dweller's delight",
       "tier": 3,
+      "stations": "food preparation table & serving tray",
       "starred": false,
       "hp": 35,
       "stamina": 35,
@@ -519,6 +545,7 @@
     "sailor's bounty": {
       "name": "sailor's bounty",
       "tier": 3,
+      "stations": "food preparation table & serving tray",
       "starred": false,
       "hp": 45,
       "stamina": 45,
@@ -609,6 +636,7 @@
     "onion": {
       "name": "onion",
       "tier": 4,
+      "stations": "gather",
       "starred": false,
       "hp": 15,
       "stamina": 40,
@@ -622,6 +650,7 @@
     "onion soup": {
       "name": "onion soup",
       "tier": 4,
+      "stations": "cauldron lvl 2",
       "starred": false,
       "hp": 20,
       "stamina": 60,
@@ -635,6 +664,7 @@
     "cooked wolf meat": {
       "name": "cooked wolf meat",
       "tier": 4,
+      "stations": "cooking station",
       "starred": false,
       "hp": 45,
       "stamina": 15,
@@ -648,6 +678,7 @@
     "wolf jerky": {
       "name": "wolf jerky",
       "tier": 4,
+      "stations": "cauldron lvl 3",
       "starred": false,
       "hp": 33,
       "stamina": 33,
@@ -662,6 +693,7 @@
     "wolf skewer": {
       "name": "wolf skewer",
       "tier": 4,
+      "stations": "cauldron lvl 3",
       "starred": false,
       "hp": 65,
       "stamina": 21,
@@ -677,6 +709,7 @@
     "eyescream": {
       "name": "eyescream",
       "tier": 4,
+      "stations": "cauldron lvl 3",
       "starred": false,
       "hp": 21,
       "stamina": 65,
@@ -691,6 +724,7 @@
     "hearty mountain logger's stew": {
       "name": "hearty mountain logger's stew",
       "tier": 4,
+      "stations": "cauldron lvl 2 & food preparation table & serving tray",
       "starred": false,
       "hp": 45,
       "stamina": 45,
@@ -720,6 +754,7 @@
     "cloudberries": {
       "name": "cloudberries",
       "tier": 5,
+      "stations": "gather",
       "starred": false,
       "hp": 13,
       "stamina": 40,
@@ -733,6 +768,7 @@
     "cooked lox meat": {
       "name": "cooked lox meat",
       "tier": 5,
+      "stations": "iron cooking station",
       "starred": false,
       "hp": 50,
       "stamina": 16,
@@ -746,6 +782,7 @@
     "fish wraps": {
       "name": "fish wraps",
       "tier": 5,
+      "stations": "cauldron lvl 4",
       "starred": false,
       "hp": 70,
       "stamina": 23,
@@ -760,6 +797,7 @@
     "lox meat pie": {
       "name": "lox meat pie",
       "tier": 5,
+      "stations": "food preparation table & stone oven",
       "starred": false,
       "hp": 75,
       "stamina": 24,
@@ -775,6 +813,7 @@
     "blood pudding": {
       "name": "blood pudding",
       "tier": 5,
+      "stations": "cauldron lvl 4",
       "starred": false,
       "hp": 25,
       "stamina": 75,
@@ -790,6 +829,7 @@
     "bread": {
       "name": "bread",
       "tier": 5,
+      "stations": "windmilll & food preparation table & stone oven",
       "starred": false,
       "hp": 23,
       "stamina": 70,
@@ -803,6 +843,7 @@
     "plains pie picnic": {
       "name": "plains pie picnic",
       "tier": 5,
+      "stations": "food preparation table & serving tray",
       "starred": false,
       "hp": 55,
       "stamina": 55,
@@ -854,6 +895,7 @@
     "cooked egg": {
       "name": "cooked egg",
       "tier": 6,
+      "stations": "cauldron lvl 1",
       "starred": false,
       "hp": 35,
       "stamina": 12,
@@ -867,6 +909,7 @@
     "cooked chicken meat": {
       "name": "cooked chicken meat",
       "tier": 6,
+      "stations": "cooking station",
       "starred": false,
       "hp": 60,
       "stamina": 20,
@@ -880,6 +923,7 @@
     "magecap": {
       "name": "magecap",
       "tier": 6,
+      "stations": "gather",
       "starred": false,
       "hp": 25,
       "stamina": 25,
@@ -894,6 +938,7 @@
     "jotun puffs": {
       "name": "jotun puffs",
       "tier": 6,
+      "stations": "gather",
       "starred": false,
       "hp": 23,
       "stamina": 25,
@@ -907,6 +952,7 @@
     "royal jelly": {
       "name": "royal jelly",
       "tier": 6,
+      "stations": "gather",
       "starred": false,
       "hp": 15,
       "stamina": 15,
@@ -920,6 +966,7 @@
     "cooked seeker meat": {
       "name": "cooked seeker meat",
       "tier": 6,
+      "stations": "iron cooking station",
       "starred": false,
       "hp": 60,
       "stamina": 20,
@@ -933,6 +980,7 @@
     "cooked hare meat": {
       "name": "cooked hare meat",
       "tier": 6,
+      "stations": "cooking station",
       "starred": false,
       "hp": 60,
       "stamina": 20,
@@ -946,6 +994,7 @@
     "meat platter": {
       "name": "meat platter",
       "tier": 6,
+      "stations": "food preparation table & stone oven",
       "starred": false,
       "hp": 80,
       "stamina": 26,
@@ -961,6 +1010,7 @@
     "honey glazed chicken": {
       "name": "honey glazed chicken",
       "tier": 6,
+      "stations": "food preparation table & stone oven",
       "starred": false,
       "hp": 80,
       "stamina": 26,
@@ -976,6 +1026,7 @@
     "misthare supreme": {
       "name": "misthare supreme",
       "tier": 6,
+      "stations": "food preparation table & stone oven",
       "starred": false,
       "hp": 85,
       "stamina": 28,
@@ -991,6 +1042,7 @@
     "salad": {
       "name": "salad",
       "tier": 6,
+      "stations": "cauldron lvl 5",
       "starred": false,
       "hp": 26,
       "stamina": 80,
@@ -1006,6 +1058,7 @@
     "mushroom omelette": {
       "name": "mushroom omelette",
       "tier": 6,
+      "stations": "cauldron lvl 5",
       "starred": false,
       "hp": 28,
       "stamina": 85,
@@ -1020,6 +1073,7 @@
     "fish and bread": {
       "name": "fish and bread",
       "tier": 6,
+      "stations": "food preparation table & stone oven",
       "starred": false,
       "hp": 30,
       "stamina": 90,
@@ -1034,6 +1088,7 @@
     "stuffed mushroom": {
       "name": "stuffed mushroom",
       "tier": 6,
+      "stations": "food preparation table & stone oven",
       "starred": false,
       "hp": 25,
       "stamina": 12,
@@ -1050,6 +1105,7 @@
     "yggdrasil porridge": {
       "name": "yggdrasil porridge",
       "tier": 6,
+      "stations": "cauldron lvl 5",
       "starred": false,
       "hp": 27,
       "stamina": 13,
@@ -1066,6 +1122,7 @@
     "seeker aspic": {
       "name": "seeker aspic",
       "tier": 6,
+      "stations": "cauldron lvl 5",
       "starred": false,
       "hp": 28,
       "stamina": 14,
@@ -1082,11 +1139,12 @@
     "mushrooms galore à la mistlands": {
       "name": "mushrooms galore à la mistlands",
       "tier": 6,
+      "stations": "food preparation table & serving tray",
       "starred": false,
       "hp": 65,
       "stamina": 65,
       "eitr": 35,
-      "type": "blue",
+      "type": "feast",
       "hpPerSecond": 5,
       "durationInMinutes": 50,
       "resources": {
@@ -1152,6 +1210,7 @@
     "fiddlehead": {
       "name": "fiddlehead",
       "tier": 7,
+      "stations": "gather",
       "starred": false,
       "hp": 30,
       "stamina": 30,
@@ -1165,6 +1224,7 @@
     "smoke puff": {
       "name": "smoke puff",
       "tier": 7,
+      "stations": "gather",
       "starred": false,
       "hp": 15,
       "stamina": 15,
@@ -1178,6 +1238,7 @@
     "vineberry cluster": {
       "name": "vineberry cluster",
       "tier": 7,
+      "stations": "gather",
       "starred": false,
       "hp": 30,
       "stamina": 30,
@@ -1192,6 +1253,7 @@
     "cooked asksvin tail": {
       "name": "cooked asksvin tail",
       "tier": 7,
+      "stations": "iron cooking station",
       "starred": false,
       "hp": 70,
       "stamina": 24,
@@ -1205,6 +1267,7 @@
     "cooked volture meat": {
       "name": "cooked volture meat",
       "tier": 7,
+      "stations": "iron cooking station",
       "starred": false,
       "hp": 70,
       "stamina": 24,
@@ -1218,6 +1281,7 @@
     "cooked bonemaw meat": {
       "name": "cooked bonemaw meat",
       "tier": 7,
+      "stations": "iron cooking station",
       "starred": false,
       "hp": 90,
       "stamina": 30,
@@ -1231,6 +1295,7 @@
     "fiery svinstew": {
       "name": "fiery svinstew",
       "tier": 7,
+      "stations": "cauldron lvl 5",
       "starred": false,
       "hp": 95,
       "stamina": 32,
@@ -1246,6 +1311,7 @@
     "mashed meat": {
       "name": "mashed meat",
       "tier": 7,
+      "stations": "cauldron lvl 6",
       "starred": false,
       "hp": 100,
       "stamina": 34,
@@ -1261,6 +1327,7 @@
     "piquant pie": {
       "name": "piquant pie",
       "tier": 7,
+      "stations": "food preparation table & stone oven",
       "starred": false,
       "hp": 105,
       "stamina": 35,
@@ -1276,6 +1343,7 @@
     "spicy marmalade": {
       "name": "spicy marmalade",
       "tier": 7,
+      "stations": "cauldron lvl 5",
       "starred": false,
       "hp": 30,
       "stamina": 90,
@@ -1291,6 +1359,7 @@
     "scorching medley": {
       "name": "scorching medley",
       "tier": 7,
+      "stations": "cauldron lvl 6",
       "starred": false,
       "hp": 32,
       "stamina": 95,
@@ -1306,6 +1375,7 @@
     "roasted crust pie": {
       "name": "roasted crust pie",
       "tier": 7,
+      "stations": "food preparation table & stone oven",
       "starred": false,
       "hp": 34,
       "stamina": 100,
@@ -1321,6 +1391,7 @@
     "sizzling berry broth": {
       "name": "sizzling berry broth",
       "tier": 7,
+      "stations": "cauldron lvl 5",
       "starred": false,
       "hp": 28,
       "stamina": 14,
@@ -1337,6 +1408,7 @@
     "sparkling shroomshake": {
       "name": "sparkling shroomshake",
       "tier": 7,
+      "stations": "cauldron lvl 6",
       "starred": false,
       "hp": 30,
       "stamina": 15,
@@ -1354,6 +1426,7 @@
     "marinated greens": {
       "name": "marinated greens",
       "tier": 7,
+      "stations": "cauldron lvl 6",
       "starred": false,
       "hp": 32,
       "stamina": 16,
@@ -1371,6 +1444,7 @@
     "ashlands gourmet bowl": {
       "name": "ashlands gourmet bowl",
       "tier": 7,
+      "stations": "food preparation table & serving tray",
       "starred": false,
       "hp": 75,
       "stamina": 75,
@@ -1414,6 +1488,7 @@
     "meatballs and poteitr": {
       "name": "meatballs and poteitr",
       "tier": 8,
+      "stations": "cauldron lvl 7",
       "starred": false,
       "hp": 35,
       "stamina": 18,
@@ -1430,6 +1505,7 @@
     "meat in bread": {
       "name": "meat in bread",
       "tier": 8,
+      "stations": "windmill & cauldron lvl 7",
       "starred": false,
       "hp": 110,
       "stamina": 37,
@@ -1446,6 +1522,7 @@
     "oatmeal": {
       "name": "oatmeal",
       "tier": 8,
+      "stations": "cauldron lvl 6 & meat ketill",
       "starred": false,
       "hp": 39,
       "stamina": 115,
@@ -1462,6 +1539,7 @@
     "pancakes": {
       "name": "pancakes",
       "tier": 8,
+      "stations": "windmill & cauldron lvl 6",
       "starred": false,
       "hp": 39,
       "stamina": 115,
@@ -1478,6 +1556,7 @@
     "seal meat soup": {
       "name": "seal meat soup",
       "tier": 8,
+      "stations": "cauldron lvl 7",
       "starred": false,
       "hp": 110,
       "stamina": 37,
@@ -1493,6 +1572,7 @@
     "smoked fish": {
       "name": "smoked fish",
       "tier": 8,
+      "stations": "food preparation table & cauldron lvl 7",
       "starred": false,
       "hp": 30,
       "stamina": 16,
@@ -1509,6 +1589,7 @@
     "smoked moose meat": {
       "name": "smoked moose meat",
       "tier": 8,
+      "stations": "cauldron lvl 7",
       "starred": false,
       "hp": 105,
       "stamina": 35,
@@ -1523,6 +1604,7 @@
     "baked poteitr": {
       "name": "baked poteitr",
       "tier": 8,
+      "stations": "cauldron lvl 7 & stone oven",
       "starred": false,
       "hp": 34,
       "stamina": 17,
@@ -1540,6 +1622,7 @@
     "oven pancake": {
       "name": "oven pancake",
       "tier": 8,
+      "stations": "cauldron lvl 6 & stone oven",
       "starred": false,
       "hp": 37,
       "stamina": 18,
