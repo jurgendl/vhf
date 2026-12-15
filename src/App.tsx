@@ -18,6 +18,7 @@ import {
 	Tabs,
 	ThemeProvider,
 	Toolbar,
+	Tooltip,
 	Typography,
 	createTheme,
 } from '@mui/material'
@@ -30,6 +31,7 @@ import {FoodGrid} from './FoodGrid.tsx'
 import {MAX_SELECTED_FOODS, sortFoods} from './foodStats.ts'
 import {FoodSummary} from './FoodSummary.tsx'
 import {ResourceFilter} from './ResourceFilter.tsx'
+import {clearSettings, loadSettings, saveSettings} from './settings.ts'
 import {ThemeModeToggle, type ThemeMode} from './ThemeModeToggle.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
 
@@ -89,10 +91,28 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 	const [tab, setTab] = useState<TabName>('foods')
 	const [limitWarningOpen, setLimitWarningOpen] = useState(false)
 	const [deselectConfirmOpen, setDeselectConfirmOpen] = useState(false)
-	const [excludedResources, setExcludedResources] = useState<Set<string>>(() => new Set())
-	const [showMead, setShowMead] = useState(false)
-	const [showFeast, setShowFeast] = useState(false)
+	// The filters, resources and switches start as they were left on the previous visit (see settings.ts).
+	const [initialSettings] = useState(loadSettings)
+	const [excludedResources, setExcludedResources] = useState<Set<string>>(
+		() => new Set(initialSettings.excludedResources),
+	)
+	const [showMead, setShowMead] = useState(initialSettings.showMead)
+	const [showFeast, setShowFeast] = useState(initialSettings.showFeast)
 	const gridRef = useRef<AgGridReact<Food>>(null)
+
+	useEffect(() => {
+		saveSettings({excludedResources: [...excludedResources], showMead, showFeast})
+	}, [excludedResources, showMead, showFeast])
+
+	/** Forgets the remembered settings and goes back to the defaults: no filters, every resource, no meads or feasts, nothing selected. */
+	const reset = () => {
+		clearSettings()
+		setExcludedResources(new Set())
+		setShowMead(false)
+		setShowFeast(false)
+		gridRef.current?.api.setFilterModel(null)
+		gridRef.current?.api.deselectAll()
+	}
 
 	/** All foods in their initial order: by tier, then type, then name. */
 	const sortedFoods = useMemo(() => sortFoods(Object.values(data.food)), [data])
@@ -169,6 +189,9 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 							onClick={selected.length > 0 ? () => setDeselectConfirmOpen(true) : undefined}
 							title={selected.length > 0 ? 'Deselect all foods' : undefined}
 						/>
+						<Tooltip title="Clear the filters, tick every resource, switch off Mead and Feast and deselect all foods">
+							<Button color="inherit" onClick={reset}>Reset</Button>
+						</Tooltip>
 						<ThemeModeToggle mode={themeMode} onChange={onThemeModeChange} />
 					</Toolbar>
 				</AppBar>
@@ -181,6 +204,8 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 						onSelectionChange={setSelected}
 						onSelectionLimitReached={() => setLimitWarningOpen(true)}
 						gridRef={gridRef}
+						initialFilterModel={initialSettings.filterModel}
+						onFilterModelChange={(filterModel) => saveSettings({filterModel})}
 					/>
 				</Box>
 
@@ -193,7 +218,7 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 						) : (
 							<>
 								<FoodChart foods={selected} />
-								<FoodSummary foods={selected} />
+								<FoodSummary foods={selected} tiers={data.tiers} />
 							</>
 						)}
 					</Box>

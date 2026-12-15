@@ -4,17 +4,19 @@ import {
 	colorSchemeVariable,
 	themeMaterial,
 	type ColDef,
+	type FilterChangedEvent,
+	type FilterModel,
 	type ITooltipParams,
 	type RowSelectedEvent,
 	type RowSelectionOptions,
 	type SelectionChangedEvent,
 } from 'ag-grid-community'
 import {AgGridReact, type CustomCellRendererProps} from 'ag-grid-react'
-import {useMemo, type Ref} from 'react'
+import {useMemo, useState, type Ref} from 'react'
 import {MAX_SELECTED_FOODS, foodScore, isCombinable} from './foodStats.ts'
 import {choiceFilter, multiChoiceFilter, tierFilter} from './gridFilters.tsx'
 import {ItemImage} from './ItemImage.tsx'
-import type {Food, FoodType, ValheimFoodData} from './types/valheim-food.ts'
+import type {Food, ValheimFoodData} from './types/valheim-food.ts'
 
 // Registers every free (Community) grid feature; swap for individual modules to shrink the bundle.
 ModuleRegistry.registerModules([AllCommunityModule])
@@ -51,12 +53,8 @@ function rowSummaryTooltip({api, node}: ITooltipParams<Food>): string | undefine
 		.join('\n')
 }
 
-const foodTypes: readonly FoodType[] = ['red', 'yellow', 'white', 'blue', 'mead', 'feast']
-
-/** Adds the class `food-type-<type>` to a cell, so App.scss can colour it per food type. */
-const foodTypeClassRules = Object.fromEntries(
-	foodTypes.map((type) => [`food-type-${type}`, (p: { data?: Food }) => p.data?.type === type]),
-)
+/** Duration filter options in minutes: ≥ 5, ≥ 10, … ≥ 50. */
+const durationSteps = Array.from({length: 10}, (_, i) => (i + 1) * 5)
 
 // Meads can't be combined into a meal, so they get no checkbox; no "select all" either, as at most 3 rows may be selected.
 const rowSelection: RowSelectionOptions<Food> = {
@@ -90,6 +88,12 @@ function NameCell({data}: CustomCellRendererProps<Food>) {
 	)
 }
 
+/** The food type as a coloured pill, the same as in the Graph tab (`.food-type-chip` in App.scss). */
+function TypeCell({data}: CustomCellRendererProps<Food>) {
+	if (!data) return null
+	return <span className={`food-type-chip food-type-${data.type}`}>{data.type}</span>
+}
+
 /** One image plus amount per resource; the names are in the cell's tooltip. */
 function ResourcesCell({data}: CustomCellRendererProps<Food>) {
 	if (!data) return null
@@ -113,9 +117,24 @@ interface FoodGridProps {
 	onSelectionLimitReached?: () => void
 	/** Gives access to the grid's API, e.g. to unselect all rows. */
 	gridRef?: Ref<AgGridReact<Food>>
+	/** Column filters to start with; only read when the grid is created. */
+	initialFilterModel?: FilterModel | null
+	/** Called with the column filters each time they change. */
+	onFilterModelChange?: (filterModel: FilterModel) => void
 }
 
-export function FoodGrid({data, foods, onSelectionChange, onSelectionLimitReached, gridRef}: FoodGridProps) {
+export function FoodGrid({
+	data,
+	foods,
+	onSelectionChange,
+	onSelectionLimitReached,
+	gridRef,
+	initialFilterModel,
+	onFilterModelChange,
+}: FoodGridProps) {
+	// Read once, when the grid is ready: later changes to `initialFilterModel` don't touch the grid's filters.
+	// (The grid's `initialState` ignores the models of the custom filters in gridFilters.tsx.)
+	const [startFilterModel] = useState(initialFilterModel)
 
 	const columnDefs = useMemo<ColDef<Food>[]>(() => {
 		// The filter options are the values found in the data.
@@ -145,7 +164,7 @@ export function FoodGrid({data, foods, onSelectionChange, onSelectionLimitReache
 			{
 				field: 'type',
 				width: 140,
-				cellClassRules: foodTypeClassRules,
+				cellRenderer: TypeCell,
 				...multiChoiceFilter(distinct(allFoods, (f) => f.type), (f) => f.type),
 			},
 			{
@@ -164,18 +183,19 @@ export function FoodGrid({data, foods, onSelectionChange, onSelectionLimitReache
 			},
 			{
 				field: 'hp', headerName: 'HP',
-				width: 100
+				width: 100,
+				// Coloured like the red / yellow / blue food types (`.stat-*` in App.scss).
+				cellClass: 'stat-hp',
 			},
 			{
 				field: 'stamina',
-				width: 110
+				width: 110,
+				cellClass: 'stat-stamina',
 			},
 			{
 				field: 'eitr',
 				width: 100,
-				cellClassRules: {
-					'has-eitr': (p) => p.value != null
-				}
+				cellClass: 'stat-eitr',
 			},
 			{
 				field: 'hpPerSecond',
@@ -189,17 +209,14 @@ export function FoodGrid({data, foods, onSelectionChange, onSelectionLimitReache
 				field: 'durationInMinutes',
 				headerName: 'Duration (min)', width: 150,
 				...choiceFilter(
-					// Whole minutes only: the fractions of a minute (short meads) aren't useful as a lower limit.
-					distinct(allFoods, (f) => f.durationInMinutes)
-						.filter((minutes) => minutes >= 1)
-						.map((minutes) => ({label: `≥ ${minutes} min`, model: minutes})),
+					durationSteps.map((minutes) => ({label: `≥ ${minutes} min`, model: minutes})),
 					(food, min) => food.durationInMinutes >= min,
 				),
 			},
 			{
 				colId: 'score',
 				headerName: 'Score',
-				headerTooltip: '(HP + stamina + eitr) × duration in seconds',
+				headerTooltip: '(HP + stamina + eitr) × duration in seconds / 100',
 				width: 130,
 				cellDataType: 'number',
 				filter: 'agNumberColumnFilter',
@@ -242,6 +259,14 @@ export function FoodGrid({data, foods, onSelectionChange, onSelectionLimitReache
 					e.node.setSelected(false)
 					onSelectionLimitReached?.()
 				}
+			}}
+			onGridReady={(e) => {
+				if (startFilterModel) e.api.setFilterModel(startFilterModel)
+			}}
+			onFilterChanged={(e: FilterChangedEvent<Food>) => {
+				// The grid's own empty start-up filters would overwrite the remembered ones.
+				if (e.source === 'gridInitializing') return
+				onFilterModelChange?.(e.api.getFilterModel())
 			}}
 			onSelectionChanged={(e: SelectionChangedEvent<Food>) =>
 				onSelectionChange?.(e.api.getSelectedRows())

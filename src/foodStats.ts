@@ -90,13 +90,13 @@ export function formatNumber(value: number): string {
 }
 
 /**
- * How much a food gives over its whole duration: (HP + stamina + eitr) × duration in seconds, rounded.
+ * How much a food gives over its whole duration: (HP + stamina + eitr) × duration in seconds / 100, rounded.
  * `null` for foods without any of those stats (most meads).
  */
 export function foodScore(food: Food): number | null {
 	if (food.hp == null && food.stamina == null && food.eitr == null) return null
 	const stats = (food.hp ?? 0) + (food.stamina ?? 0) + (food.eitr ?? 0)
-	return Math.round(stats * food.durationInMinutes * 60)
+	return Math.round((stats * food.durationInMinutes * 60) / 100)
 }
 
 /** Compares names alphabetically, ignoring case (and accents). */

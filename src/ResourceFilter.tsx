@@ -72,32 +72,36 @@ export function ResourceFilter({data, foods, excluded, onExcludedChange}: Resour
 								</Typography>
 							}
 						/>
-						<Box className="resource-options">
-							{resources.map((resource) => (
-								<FormControlLabel
-									key={resource}
-									control={
+						{/* Each resource is an outlined pill like in the Graph tab's resources; unticked ones are dimmed. */}
+						<Box className="summary-resources">
+							{resources.map((resource) => {
+								const count = shownUsage.get(resource) ?? 0
+								const ticked = !excluded.has(resource)
+								return (
+									<Paper
+										key={resource}
+										variant="outlined"
+										component="label"
+										className={`summary-resource resource-option${ticked ? '' : ' resource-option-off'}`}
+									>
 										<Checkbox
-											checked={!excluded.has(resource)}
+											size="small"
+											checked={ticked}
 											onChange={(e) => toggle([resource], e.target.checked)}
 										/>
-									}
-									label={
-										<span className="resource-option">
-                                            <ItemImage name={resource}/>
-											<span className="food-name">{resource}</span>
-												<Typography
-												component="span"
-												variant="body2"
-												color="text.secondary"
-												sx={{whiteSpace: 'nowrap'}}
-											>
-												({shownUsage.get(resource) ?? 0} {shownUsage.get(resource) === 1 ? 'food' : 'foods'})
-											</Typography>
-										</span>
-									}
-								/>
-							))}
+										<ItemImage name={resource}/>
+										<span className="food-name">{resource}</span>
+										<Typography
+											component="span"
+											variant="body2"
+											color="text.secondary"
+											sx={{whiteSpace: 'nowrap'}}
+										>
+											({count} {count === 1 ? 'food' : 'foods'})
+										</Typography>
+									</Paper>
+								)
+							})}
 						</Box>
 					</Paper>
 				)

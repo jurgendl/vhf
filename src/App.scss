@@ -1,3 +1,5 @@
+@use 'sass:list';
+
 .app {
   display: flex;
   flex-direction: column;
@@ -20,15 +22,17 @@
   gap: 24px;
 }
 
-.resource-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+// A resource on the Resources tab: a `.summary-resource` pill with a checkbox in front.
+.resource-option {
+  cursor: pointer;
+  padding-left: 0;
+  gap: 4px;
+  transition: opacity 0.15s;
 }
 
-.resource-option {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+// Unticked resources are dimmed.
+.resource-option-off {
+  opacity: 0.5;
 }
 
 .summary-table {
@@ -56,12 +60,15 @@
   }
 }
 
-// Food type as a small coloured label in the Graph tab's stats table.
+// Food type as a small coloured label, in the Foods grid and the Graph tab's stats table.
 .food-type-chip {
   display: inline-block;
   padding: 2px 10px;
   border-radius: 12px;
   font-size: 0.8125rem;
+  // Its own line height, so in the grid it doesn't take the row's (as tall as the row) line height.
+  line-height: 1.43;
+  vertical-align: middle;
   text-transform: capitalize;
 }
 
@@ -117,7 +124,7 @@
   gap: 2px;
 }
 
-// Food type cells, coloured per type (classes set by `foodTypeClassRules` in FoodGrid.tsx).
+// Food type colours, used by `.food-type-chip` (see `TypeCell` in FoodGrid.tsx and FoodSummary.tsx).
 // Keys are quoted: unquoted `red`, `blue`, … are Sass colour values, not strings.
 $food-type-colors: (
   'red': #fde2e1,
@@ -152,13 +159,26 @@ $food-type-colors-dark: (
   }
 }
 
-.has-eitr {
-  color: #1565c0;
-  font-weight: 600;
-}
+// HP, stamina and eitr values in the colour of the red, yellow and blue food types, a shade darker
+// (or lighter in dark mode) than the pills so the text stays readable.
+$stat-colors: (
+  'hp': (#c62828, #ef9a9a),
+  'stamina': (#a67c00, #ffe082),
+  'eitr': (#1565c0, #90caf9),
+);
 
-[data-ag-theme-mode='dark'] .has-eitr {
-  color: #90caf9;
+@each $stat, $colors in $stat-colors {
+  // The second selector wins over the `color: inherit` of the Graph tab's total row (.summary-table).
+  .stat-#{$stat},
+  .summary-table .stat-#{$stat} {
+    color: list.nth($colors, 1);
+    font-weight: 600;
+  }
+
+  [data-ag-theme-mode='dark'] .stat-#{$stat},
+  [data-ag-theme-mode='dark'] .summary-table .stat-#{$stat} {
+    color: list.nth($colors, 2);
+  }
 }
 
 // Keeps the line breaks in tooltips, e.g. one line per column in the food name's tooltip (FoodGrid.tsx).

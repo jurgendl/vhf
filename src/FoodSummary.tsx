@@ -15,11 +15,12 @@ import {foodScore, formatNumber, requiredStations, totalResources, totalStats} f
 import {ItemImage} from './ItemImage.tsx'
 import type {Food} from './types/valheim-food.ts'
 
+// `className` colours the value like in the Foods grid (`.stat-*` in App.scss).
 const statColumns = [
-	{key: 'hp', label: 'HP'},
-	{key: 'stamina', label: 'Stamina'},
-	{key: 'eitr', label: 'Eitr'},
-	{key: 'hpPerSecond', label: 'HP / sec'},
+	{key: 'hp', label: 'HP', className: 'stat-hp'},
+	{key: 'stamina', label: 'Stamina', className: 'stat-stamina'},
+	{key: 'eitr', label: 'Eitr', className: 'stat-eitr'},
+	{key: 'hpPerSecond', label: 'HP / sec', className: undefined},
 ] as const
 
 /** Shortest to longest duration, e.g. "20–30", or just "30" if they're all the same. */
@@ -36,8 +37,19 @@ function totalScore(foods: readonly Food[]): string {
 	return scores.length === 0 ? '' : scores.reduce((a, b) => a + b, 0).toLocaleString()
 }
 
-/** Stats per food with their total, and the summed resources and the stations needed to cook them all. */
-export function FoodSummary({foods}: { foods: readonly Food[] }) {
+interface FoodSummaryProps {
+	foods: readonly Food[]
+	/** Biome names per tier, `tiers[tier - 1]`. */
+	tiers: readonly string[]
+}
+
+/**
+ * Stats per food with their total, and the summed resources and the stations needed to cook them all.
+ * The total row shows the highest tier: the biome you need to have reached to make them all.
+ */
+export function FoodSummary({foods, tiers}: FoodSummaryProps) {
+	const tierLabel = (tier: number) => `${tier} · ${tiers[tier - 1]}`
+	const maxTier = Math.max(...foods.map((f) => f.tier))
 	const total = totalStats(foods)
 	const resources = totalResources(foods)
 	const stations = requiredStations(foods)
@@ -54,6 +66,7 @@ export function FoodSummary({foods}: { foods: readonly Food[] }) {
 							<TableRow>
 								<TableCell>Food</TableCell>
 								<TableCell>Type</TableCell>
+								<TableCell>Tier</TableCell>
 								{statColumns.map((c) => (
 									<TableCell key={c.key} align="right">
 										{c.label}
@@ -75,8 +88,9 @@ export function FoodSummary({foods}: { foods: readonly Food[] }) {
 									<TableCell>
 										<span className={`food-type-chip food-type-${food.type}`}>{food.type}</span>
 									</TableCell>
+									<TableCell className="food-name">{tierLabel(food.tier)}</TableCell>
 									{statColumns.map((c) => (
-										<TableCell key={c.key} align="right">
+										<TableCell key={c.key} align="right" className={c.className}>
 											{food[c.key] ?? ''}
 										</TableCell>
 									))}
@@ -89,8 +103,9 @@ export function FoodSummary({foods}: { foods: readonly Food[] }) {
 						<TableFooter>
 							<TableRow>
 								<TableCell component="th" scope="row" colSpan={2}>Total</TableCell>
+								<TableCell component="th" className="food-name" title="Highest tier">{tierLabel(maxTier)}</TableCell>
 								{statColumns.map((c) => (
-									<TableCell key={c.key} component="th" align="right">
+									<TableCell key={c.key} component="th" align="right" className={c.className}>
 										{formatNumber(total[c.key])}
 									</TableCell>
 								))}
