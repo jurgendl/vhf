@@ -3,3 +3,4 @@ the hash from the vendor js seems to change, is that because the content change 
 
 the resources tab show behind each the number of foods in which it is used, also show the name on hover of (x foods)
 
+in the graph tab, aso add the resources per reow at the end like in the food tab

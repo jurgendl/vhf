@@ -157,7 +157,7 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 								 }
 							/>
 							<Tab value="foods"
-								 label="Foods" />
+								 label="Food" />
 							<Tab value="graph"
 								 label="Graph" />
 						</Tabs>

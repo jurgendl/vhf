@@ -97,7 +97,7 @@ export function ResourceFilter({data, foods, excluded, onExcludedChange}: Resour
 											color="text.secondary"
 											sx={{whiteSpace: 'nowrap'}}
 										>
-											({count} {count === 1 ? 'food' : 'foods'})
+											({count} {count === 1 ? 'food' : 'food'})
 										</Typography>
 									</Paper>
 								)
