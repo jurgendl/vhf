@@ -50,9 +50,13 @@ export default defineConfig({
       output: {
         entryFileNames: `assets/${PREFIX}[name]-[hash].js`,
         chunkFileNames: `assets/${PREFIX}[name]-[hash].js`,
-        // The libraries go into their own files, apart from the app's code. Their hash only changes
-        // when that library's version changes, so browsers keep them cached across app updates.
-        // A module goes to the matching group with the highest priority; `vendor` takes the rest.
+        // The libraries go into their own files, apart from the app's code, so browsers keep them cached
+        // across app updates. The hash is a hash of the file's content, which only holds the parts of a
+        // library the app uses (tree-shaking): it changes when a library's version changes, or when the
+        // app starts (or stops) using a part of it, e.g. a new MUI component or AG Grid export.
+        // A module goes to the matching group with the highest priority, together with the modules it
+        // imports that no higher group took: so vendor-charts also holds the parts of @mui/material,
+        // @mui/system and emotion that the charts use. `vendor` takes the rest.
         codeSplitting: {
           groups: [
             { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 40 },

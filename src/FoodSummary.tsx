@@ -12,7 +12,7 @@ import {
 	Typography,
 } from '@mui/material'
 import {foodScore, formatNumber, requiredStations, totalResources, totalStats} from './foodStats.ts'
-import {ItemImage} from './ItemImage.tsx'
+import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
 import type {Food} from './types/valheim-food.ts'
 
 // `className` colours the value like in the Foods grid (`.stat-*` in App.scss).
@@ -74,6 +74,7 @@ export function FoodSummary({foods, tiers}: FoodSummaryProps) {
 								))}
 								<TableCell align="right">Duration (min)</TableCell>
 								<TableCell align="right">Score</TableCell>
+								<TableCell>Resources</TableCell>
 							</TableRow>
 						</TableHead>
 						<TableBody>
@@ -96,6 +97,7 @@ export function FoodSummary({foods, tiers}: FoodSummaryProps) {
 									))}
 									<TableCell align="right">{food.durationInMinutes}</TableCell>
 									<TableCell align="right">{foodScore(food)?.toLocaleString() ?? ''}</TableCell>
+									<TableCell><ResourceAmounts resources={food.resources}/></TableCell>
 								</TableRow>
 							))}
 						</TableBody>
@@ -112,6 +114,10 @@ export function FoodSummary({foods, tiers}: FoodSummaryProps) {
 								{/* Stats only add up while every food lasts; after that the shorter ones have worn off. */}
 								<TableCell component="th" align="right">{durationRange(foods)}</TableCell>
 								<TableCell component="th" align="right">{totalScore(foods)}</TableCell>
+								{/* All resources together, the same as under Resources below. */}
+								<TableCell component="th">
+									<ResourceAmounts resources={Object.fromEntries(resources)}/>
+								</TableCell>
 							</TableRow>
 						</TableFooter>
 					</Table>

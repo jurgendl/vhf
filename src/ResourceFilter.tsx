@@ -1,4 +1,4 @@
-import {Box, Button, Checkbox, FormControlLabel, Paper, Typography} from '@mui/material'
+import {Box, Button, Checkbox, FormControlLabel, Paper, Tooltip, Typography} from '@mui/material'
 import {useMemo} from 'react'
 import {ItemImage} from './ItemImage.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
@@ -14,20 +14,21 @@ interface ResourceFilterProps {
 
 /** A checkbox per resource, grouped per biome in `resourceTiers` order. */
 export function ResourceFilter({data, foods, excluded, onExcludedChange}: ResourceFilterProps) {
-	/** How many foods use each resource, over `foods`. */
-	const countUsage = (list: readonly Food[]) => {
-		const counts = new Map<string, number>()
+	/** The foods in `list` that use each resource. */
+	const foodsPerResource = (list: readonly Food[]) => {
+		const usedBy = new Map<string, Food[]>()
 		for (const food of list) {
 			for (const resource of Object.keys(food.resources)) {
-				counts.set(resource, (counts.get(resource) ?? 0) + 1)
+				usedBy.set(resource, [...(usedBy.get(resource) ?? []), food])
 			}
 		}
-		return counts
+		return usedBy
 	}
 	// Every resource any food uses stays listed (with 0 when only switched-off types use it),
 	// so the list doesn't jump around when Mead/Feast is switched.
-	const usage = useMemo(() => countUsage(Object.values(data.food)), [data])
-	const shownUsage = useMemo(() => countUsage(foods), [foods])
+	const usage = useMemo(() => foodsPerResource(Object.values(data.food)), [data])
+	/** The foods of the switched-on types per resource: their count is shown, their names on hover. */
+	const shownUsage = useMemo(() => foodsPerResource(foods), [foods])
 
 	/** Ticks (`included`) or unticks every resource in `resources`. */
 	const toggle = (resources: readonly string[], included: boolean) => {
@@ -75,7 +76,8 @@ export function ResourceFilter({data, foods, excluded, onExcludedChange}: Resour
 						{/* Each resource is an outlined pill like in the Graph tab's resources; unticked ones are dimmed. */}
 						<Box className="summary-resources">
 							{resources.map((resource) => {
-								const count = shownUsage.get(resource) ?? 0
+								const usedBy = shownUsage.get(resource) ?? []
+								const count = usedBy.length
 								const ticked = !excluded.has(resource)
 								return (
 									<Paper
@@ -91,14 +93,20 @@ export function ResourceFilter({data, foods, excluded, onExcludedChange}: Resour
 										/>
 										<ItemImage name={resource}/>
 										<span className="food-name">{resource}</span>
-										<Typography
-											component="span"
-											variant="body2"
-											color="text.secondary"
-											sx={{whiteSpace: 'nowrap'}}
+										{/* Hovering the count lists the foods, one per line (no tooltip when there are none). */}
+										<Tooltip
+											title={usedBy.map((food) => food.name).join('\n')}
+											slotProps={{tooltip: {sx: {whiteSpace: 'pre-line', textTransform: 'capitalize'}}}}
 										>
-											({count} {count === 1 ? 'food' : 'food'})
-										</Typography>
+											<Typography
+												component="span"
+												variant="body2"
+												color="text.secondary"
+												sx={{whiteSpace: 'nowrap'}}
+											>
+												({count} {count === 1 ? 'food' : 'food'})
+											</Typography>
+										</Tooltip>
 									</Paper>
 								)
 							})}

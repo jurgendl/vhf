@@ -15,7 +15,7 @@ import {AgGridReact, type CustomCellRendererProps} from 'ag-grid-react'
 import {useMemo, useState, type Ref} from 'react'
 import {MAX_SELECTED_FOODS, foodScore, isCombinable} from './foodStats.ts'
 import {choiceFilter, multiChoiceFilter, tierFilter} from './gridFilters.tsx'
-import {ItemImage} from './ItemImage.tsx'
+import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
 
 // Registers every free (Community) grid feature; swap for individual modules to shrink the bundle.
@@ -38,7 +38,10 @@ function distinct<T extends string | number>(foods: readonly Food[], valueOf: (f
 	return [...values].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
 }
 
-/** Tooltip of the name cell: every displayed column as "Header: value", one per line. */
+/**
+ * Tooltip of the name cell: every displayed column as "Header: value", one per line.
+ * Columns without a value or with 0 (e.g. no eitr, not starred) are left out, to keep it short.
+ */
 function rowSummaryTooltip({api, node}: ITooltipParams<Food>): string | undefined {
 	if (!node) return undefined
 	return api
@@ -47,9 +50,10 @@ function rowSummaryTooltip({api, node}: ITooltipParams<Food>): string | undefine
 		.filter((column) => !column.getColId().startsWith('ag-Grid-'))
 		.map((column) => {
 			const value = api.getCellValue({rowNode: node, colKey: column, useFormatter: true})
-			const text = value == null || value === '' ? '–' : String(value)
-			return `${api.getDisplayNameForColumn(column, null)}: ${text}`
+			const text = value == null ? '' : String(value).trim()
+			return text === '' || Number(text) === 0 ? null : `${api.getDisplayNameForColumn(column, null)}: ${text}`
 		})
+		.filter((line) => line != null)
 		.join('\n')
 }
 
@@ -97,15 +101,7 @@ function TypeCell({data}: CustomCellRendererProps<Food>) {
 /** One image plus amount per resource; the names are in the cell's tooltip. */
 function ResourcesCell({data}: CustomCellRendererProps<Food>) {
 	if (!data) return null
-	return (
-		<span className="resources-cell">
-      {Object.entries(data.resources).map(([resource, amount]) => (
-	      <span key={resource} className="resource">
-          <ItemImage name={resource}/>×{amount}
-        </span>
-      ))}
-    </span>
-	)
+	return <ResourceAmounts resources={data.resources}/>
 }
 
 interface FoodGridProps {
