@@ -1,6 +1,7 @@
 import {Box, Button, Checkbox, FormControlLabel, Paper, Tooltip, Typography} from '@mui/material'
 import {useMemo} from 'react'
 import {ItemImage} from './ItemImage.tsx'
+import {ResourcePresets} from './ResourcePresets.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
 
 interface ResourceFilterProps {
@@ -48,6 +49,7 @@ export function ResourceFilter({data, foods, excluded, onExcludedChange}: Resour
 				</Typography>
 				<Button onClick={() => onExcludedChange(new Set())}>Select all</Button>
 				<Button onClick={() => onExcludedChange(new Set(usage.keys()))}>Deselect all</Button>
+				<ResourcePresets excluded={excluded} onExcludedChange={onExcludedChange}/>
 			</Box>
 
 			{data.tiers.map((tier, i) => {

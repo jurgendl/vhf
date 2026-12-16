@@ -159,13 +159,13 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 							<Tab value="foods"
 								 label="Food" />
 							<Tab value="graph"
-								 label="Graph" />
+								 label="Selection" />
 						</Tabs>
 						<FormControlLabel
 							label="Mead"
 							control={
 								<Switch
-									color="secondary"
+									className="type-switch-mead"
 									checked={showMead}
 									onChange={(e) => setShowMead(e.target.checked)}
 								/>
@@ -175,7 +175,7 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 							label="Feast"
 							control={
 								<Switch
-									color="secondary"
+									className="type-switch-feast"
 									checked={showFeast}
 									onChange={(e) => setShowFeast(e.target.checked)}
 								/>
@@ -189,7 +189,7 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 							onClick={selected.length > 0 ? () => setDeselectConfirmOpen(true) : undefined}
 							title={selected.length > 0 ? 'Deselect all foods' : undefined}
 						/>
-						<Tooltip title="Clear the filters, tick every resource, switch off Mead and Feast and deselect all foods">
+						<Tooltip title="Clear the filters, tick every resource, switch off Mead and Feast and deselect all foods (saved resource selections are kept)">
 							<Button color="inherit" onClick={reset}>Reset</Button>
 						</Tooltip>
 						<ThemeModeToggle mode={themeMode} onChange={onThemeModeChange} />

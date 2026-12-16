@@ -100,13 +100,21 @@ export function foodScore(food: Food): number | null {
 }
 
 /** Compares names alphabetically, ignoring case (and accents). */
-function compareText(a: string, b: string): number {
+export function compareText(a: string, b: string): number {
 	return a.localeCompare(b, undefined, {sensitivity: 'base'})
 }
 
 /** The foods sorted by tier (low to high), then type, then name (both alphabetically, ignoring case). */
 export function sortFoods(foods: readonly Food[]): Food[] {
 	return [...foods].sort((a, b) => a.tier - b.tier || compareText(a.type, b.type) || compareText(a.name, b.name))
+}
+
+/** The stations in a food's `stations` text, which separates them by "&" or ","; trimmed, in lower case, empty ones left out. */
+export function splitStations(stations: string | undefined): string[] {
+	return (stations ?? '')
+		.split(/[&,]/)
+		.map((station) => station.trim().toLowerCase())
+		.filter((station) => station !== '')
 }
 
 /**
@@ -117,9 +125,8 @@ export function sortFoods(foods: readonly Food[]): Food[] {
 export function requiredStations(foods: readonly Food[]): string[] {
 	const highestLevel = new Map<string, number | null>()
 	for (const food of foods) {
-		for (const part of (food.stations ?? '').split(/[&,]/)) {
-			const station = part.trim().toLowerCase()
-			if (station === '' || station === 'gather') continue
+		for (const station of splitStations(food.stations)) {
+			if (station === 'gather') continue
 			const match = /^(.*?)\s*(\d+)$/.exec(station)
 			const base = match ? match[1] : station
 			const level = match ? Number(match[2]) : null

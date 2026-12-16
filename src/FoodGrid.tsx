@@ -1,3 +1,4 @@
+import {Chip} from '@mui/material'
 import {
 	AllCommunityModule,
 	ModuleRegistry,
@@ -13,7 +14,7 @@ import {
 } from 'ag-grid-community'
 import {AgGridReact, type CustomCellRendererProps} from 'ag-grid-react'
 import {useMemo, useState, type Ref} from 'react'
-import {MAX_SELECTED_FOODS, foodScore, isCombinable} from './foodStats.ts'
+import {MAX_SELECTED_FOODS, foodScore, isCombinable, splitStations} from './foodStats.ts'
 import {choiceFilter, multiChoiceFilter, tierFilter} from './gridFilters.tsx'
 import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
@@ -98,10 +99,22 @@ function TypeCell({data}: CustomCellRendererProps<Food>) {
 	return <span className={`food-type-chip food-type-${data.type}`}>{data.type}</span>
 }
 
-/** One image plus amount per resource; the names are in the cell's tooltip. */
+/** Each station as an uncoloured outlined pill, like the stations in the Selection tab (FoodSummary.tsx). */
+function StationsCell({data}: CustomCellRendererProps<Food>) {
+	if (!data) return null
+	return (
+		<span className="station-chips">
+			{splitStations(data.stations).map((station) => (
+				<Chip key={station} label={station} variant="outlined" size="small" className="food-name"/>
+			))}
+		</span>
+	)
+}
+
+/** One image plus amount per resource; the names are in the cell's tooltip, so the resources have no title of their own. */
 function ResourcesCell({data}: CustomCellRendererProps<Food>) {
 	if (!data) return null
-	return <ResourceAmounts resources={data.resources}/>
+	return <ResourceAmounts resources={data.resources} nameTooltips={false}/>
 }
 
 interface FoodGridProps {
@@ -155,7 +168,8 @@ export function FoodGrid({
 			},
 			{
 				field: 'stations',
-				width: 330
+				width: 400,
+				cellRenderer: StationsCell,
 			},
 			{
 				field: 'type',

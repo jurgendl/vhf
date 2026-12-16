@@ -1,4 +1,6 @@
+@use 'sass:color';
 @use 'sass:list';
+@use 'sass:map';
 
 .app {
   display: flex;
@@ -70,6 +72,14 @@
   line-height: 1.43;
   vertical-align: middle;
   text-transform: capitalize;
+}
+
+// The station pills in a grid cell, side by side and vertically centred in the row.
+.station-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
 }
 
 .summary-resources {
@@ -156,6 +166,30 @@ $food-type-colors-dark: (
 @each $type, $color in $food-type-colors-dark {
   [data-ag-theme-mode='dark'] .food-type-#{$type} {
     background-color: $color;
+  }
+}
+
+// The Mead and Feast switches in the top bar, in the colour of their type's pill (see `type-switch-…` in App.tsx).
+// When switched on, the track gets the pill's colour. The thumb gets a darker shade of it in light mode,
+// and the light pill colour on the dark track in dark mode, so it stands out from the track.
+@each $type in ('mead', 'feast') {
+  .type-switch-#{$type} {
+    .MuiSwitch-switchBase.Mui-checked {
+      color: color.scale(map.get($food-type-colors, $type), $lightness: -35%);
+
+      + .MuiSwitch-track {
+        background-color: map.get($food-type-colors, $type);
+        opacity: 1;
+      }
+    }
+  }
+
+  [data-ag-theme-mode='dark'] .type-switch-#{$type} .MuiSwitch-switchBase.Mui-checked {
+    color: map.get($food-type-colors, $type);
+
+    + .MuiSwitch-track {
+      background-color: map.get($food-type-colors-dark, $type);
+    }
   }
 }
 
