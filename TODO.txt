@@ -1,15 +1,5 @@
-the column filter for duration should be >= 5,10,15,20,25,30,35,40,45,50 m
+the hash from the vendor js seems to change, is that because the content change or something else? like C5gaVSDo in vhf-vendor-charts-C5gaVSDo.js
 
-can you save the filter selection of the table and the resources tab and the two switches top righ in the browser and restore when opening, also add a reset which removes these settings and the selected food
 
-give the hp column values red text, and stamina, yellow (same as type color)
+the resources tab show behind each the number of foods in which it is used, also show the name on hover of (x foods)
 
-the calculated score should be divided by 100
-
-can you style the type colum value just like the graph tab, a pill in the color
-
-also style the hp/sta/eitr in the graph overview table in the same color as the main tab
-
-in the overview, also add the max tier of the selected foods
-
-style the resources in that tab like they are styled in the graph tab in "Resources"
