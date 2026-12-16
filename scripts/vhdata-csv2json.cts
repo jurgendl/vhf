@@ -114,7 +114,13 @@ class VHData {
 
 				const hpPerSecond = row['hp/s'];
 				if (hpPerSecond !== null && hpPerSecond !== undefined && hpPerSecond.trim() !== '' && hpPerSecond.trim() !== '0') {
-					food.hpPerSecond = parseInt(hpPerSecond);
+					if (hpPerSecond.includes(',')) {
+						food.hpPerSecond = parseFloat(hpPerSecond.replace(',', '.'));
+					} else if (hpPerSecond.includes('.')) {
+						food.hpPerSecond = parseFloat(hpPerSecond);
+					} else {
+						food.hpPerSecond = parseInt(hpPerSecond);
+					}
 				}
 
 				const durationInMinutes = row.m;
