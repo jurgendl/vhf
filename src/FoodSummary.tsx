@@ -13,6 +13,7 @@ import {
 } from '@mui/material'
 import {foodScore, formatNumber, requiredStations, totalResources, totalStats} from './foodStats.ts'
 import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
+import {StationTooltip} from './StationTooltip.tsx'
 import type {Food} from './types/valheim-food.ts'
 
 // `className` colours the value like in the Foods grid (`.stat-*` in App.scss).
@@ -147,8 +148,11 @@ export function FoodSummary({foods, tiers}: FoodSummaryProps) {
 					<Typography color="text.secondary">No station needed: these are all gathered.</Typography>
 				) : (
 					<Box className="summary-resources">
+						{/* Hovering a station tells where it comes from (see stationInfo.ts). */}
 						{stations.map((station) => (
-							<Chip key={station} label={station} variant="outlined" className="food-name" />
+							<StationTooltip key={station} station={station}>
+								<Chip label={station} variant="outlined" className="food-name" />
+							</StationTooltip>
 						))}
 					</Box>
 				)}

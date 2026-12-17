@@ -61,12 +61,14 @@ class VHData {
 		const csvText: string = fs.readFileSync(path.join(__dirname, 'valheim-food.csv'), 'utf8').replace(/^﻿/, '');
 		Readable.from([csvText]).pipe(csv({ mapHeaders: ({ header }: { header: string }) => header.trim() }))
 			.on('headers', (headers: any) => {
-				// every column after "m" (duration in minutes) is a resource
+				// every column after "m" (duration in minutes) is a resource, except the ones in nonResourceColumns
 				const firstResourceIndex = headers.indexOf('m') + 1;
 				if (firstResourceIndex === 0) throw new Error(`Column "m" not found in headers: ${headers}`);
+				// "score" is the spreadsheet's own score, not a resource (the app calculates its score itself)
+				const nonResourceColumns = new Set(['score']);
 				let i = 0;
 				for (const header of headers) {
-					if (i >= firstResourceIndex) {
+					if (i >= firstResourceIndex && !nonResourceColumns.has(header)) {
 						//console.log(`${header}`);
 						csvHeaders.push(header);
 					}

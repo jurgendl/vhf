@@ -20,6 +20,7 @@ import {useMemo, useState, type Ref} from 'react'
 import {MAX_SELECTED_FOODS, compareText, foodScore, isCombinable, splitStations} from './foodStats.ts'
 import {choiceFilter, multiChoiceFilter, stationsFilter, tierFilter, withOwnedStation} from './gridFilters.tsx'
 import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
+import {StationTooltip} from './StationTooltip.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
 
 // Registers every free (Community) grid feature; swap for individual modules to shrink the bundle.
@@ -146,20 +147,25 @@ function StationsCell({data, api}: CustomCellRendererProps<Food>) {
 	return (
 		<span className="station-chips">
 			{splitStations(data.stations).map((station) => (
-				<Chip
+				// The tooltip tells where the station comes from (see stationInfo.ts) and what clicking does.
+				// "gather" isn't a station you can have, so that pill isn't clickable.
+				<StationTooltip
 					key={station}
-					label={station}
-					variant="outlined"
-					size="small"
-					className="food-name"
-					// "gather" isn't a station you can have, so that pill isn't clickable.
-					title={station === 'gather' ? undefined : `Add "${station}" to the stations you have (Stations filter)`}
-					onClick={
-						station === 'gather'
-							? undefined
-							: () => setColumnFilter(api, 'stations', withOwnedStation(api.getColumnFilterModel('stations'), station))
-					}
-				/>
+					station={station}
+					hint={station === 'gather' ? undefined : 'Click to add it to the stations you have (Stations filter)'}
+				>
+					<Chip
+						label={station}
+						variant="outlined"
+						size="small"
+						className="food-name"
+						onClick={
+							station === 'gather'
+								? undefined
+								: () => setColumnFilter(api, 'stations', withOwnedStation(api.getColumnFilterModel('stations'), station))
+						}
+					/>
+				</StationTooltip>
 			))}
 		</span>
 	)
