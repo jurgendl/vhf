@@ -134,6 +134,16 @@
   gap: 2px;
 }
 
+// A resource in the Foods grid that sets the column's filter when clicked (see `ResourcesCell` in FoodGrid.tsx).
+.resource-clickable {
+  cursor: pointer;
+  border-radius: 4px;
+
+  &:hover {
+    background-color: rgba(128, 128, 128, 0.2);
+  }
+}
+
 // Food type colours, used by `.food-type-chip` (see `TypeCell` in FoodGrid.tsx and FoodSummary.tsx).
 // Keys are quoted: unquoted `red`, `blue`, … are Sass colour values, not strings.
 $food-type-colors: (

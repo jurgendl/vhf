@@ -7,6 +7,7 @@ import {
 	type ColDef,
 	type FilterChangedEvent,
 	type FilterModel,
+	type GridApi,
 	type IRowNode,
 	type ITooltipParams,
 	type PostSortRowsParams,
@@ -81,6 +82,13 @@ function sortTiesByName({api, nodes}: PostSortRowsParams<Food>): void {
 	}
 }
 
+/** Sets the text filter of column `colId` to "contains `text`" (replacing its current filter) and applies it. */
+function filterColumnOn(api: GridApi<Food>, colId: string, text: string): void {
+	void api
+		.setColumnFilterModel(colId, {filterType: 'text', type: 'contains', filter: text})
+		.then(() => api.onFilterChanged())
+}
+
 /** A station without its level, e.g. "cauldron" for "cauldron lvl 2", to filter on every level of it. */
 function stationWithoutLevel(station: string): string {
 	return station.replace(/\s+lvl\s*\d+$/, '')
@@ -133,11 +141,6 @@ function TypeCell({data}: CustomCellRendererProps<Food>) {
  */
 function StationsCell({data, api}: CustomCellRendererProps<Food>) {
 	if (!data) return null
-	const filterOn = (station: string) => {
-		void api
-			.setColumnFilterModel('stations', {filterType: 'text', type: 'contains', filter: station})
-			.then(() => api.onFilterChanged())
-	}
 	return (
 		<span className="station-chips">
 			{splitStations(data.stations).map((station) => (
@@ -148,17 +151,26 @@ function StationsCell({data, api}: CustomCellRendererProps<Food>) {
 					size="small"
 					className="food-name"
 					title={`Show only foods with "${stationWithoutLevel(station)}" as station`}
-					onClick={() => filterOn(stationWithoutLevel(station))}
+					onClick={() => filterColumnOn(api, 'stations', stationWithoutLevel(station))}
 				/>
 			))}
 		</span>
 	)
 }
 
-/** One image plus amount per resource; the names are in the cell's tooltip, so the resources have no title of their own. */
-function ResourcesCell({data}: CustomCellRendererProps<Food>) {
+/**
+ * One image plus amount per resource; the names are in the cell's tooltip, so the resources have no title of their own.
+ * Clicking a resource sets the column's filter to "contains" its name.
+ */
+function ResourcesCell({data, api}: CustomCellRendererProps<Food>) {
 	if (!data) return null
-	return <ResourceAmounts resources={data.resources} nameTooltips={false}/>
+	return (
+		<ResourceAmounts
+			resources={data.resources}
+			nameTooltips={false}
+			onResourceClick={(resource) => filterColumnOn(api, 'resources', resource)}
+		/>
+	)
 }
 
 interface FoodGridProps {
