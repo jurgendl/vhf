@@ -90,6 +90,9 @@ function setColumnFilter(api: GridApi<Food>, colId: string, model: unknown): voi
 /** Duration filter options in minutes: ≥ 5, ≥ 10, … ≥ 50. */
 const durationSteps = Array.from({length: 10}, (_, i) => (i + 1) * 5)
 
+/** HP/sec filter options: ≥ 1, ≥ 2, … ≥ 10. */
+const hpPerSecondSteps = Array.from({length: 10}, (_, i) => i + 1)
+
 // Meads can't be combined into a meal, so they get no checkbox; no "select all" either, as at most 3 rows may be selected.
 const rowSelection: RowSelectionOptions<Food> = {
 	mode: 'multiRow',
@@ -99,6 +102,12 @@ const rowSelection: RowSelectionOptions<Food> = {
 	isRowSelectable: (node) => node.data != null && isCombinable(node.data),
 	hideDisabledCheckboxes: true,
 }
+
+/**
+ * Puts a column's filter icon (and its "filtered" dot) in the header instead of next to the input in the
+ * floating filter row, like the custom filters in gridFilters.tsx. The floating input still works as before.
+ */
+const filterIconInHeader: Pick<ColDef<Food>, 'suppressFloatingFilterButton'> = {suppressFloatingFilterButton: true}
 
 const defaultColDef: ColDef<Food> = {
 	sortable: true,
@@ -218,6 +227,7 @@ export function FoodGrid({
 				cellClass: 'food-name',
 				cellRenderer: NameCell,
 				tooltipValueGetter: rowSummaryTooltip,
+				...filterIconInHeader,
 			},
 			{
 				field: 'tier',
@@ -256,22 +266,25 @@ export function FoodGrid({
 				width: 100,
 				// Coloured like the red / yellow / blue food types (`.stat-*` in App.scss).
 				cellClass: 'stat-hp',
+				...filterIconInHeader,
 			},
 			{
 				field: 'stamina',
 				width: 110,
 				cellClass: 'stat-stamina',
+				...filterIconInHeader,
 			},
 			{
 				field: 'eitr',
 				width: 100,
 				cellClass: 'stat-eitr',
+				...filterIconInHeader,
 			},
 			{
 				field: 'hpPerSecond',
 				headerName: 'HP / sec', width: 130,
 				...choiceFilter(
-					distinct(allFoods, (f) => f.hpPerSecond).map((hps) => ({label: `≥ ${hps}`, model: hps})),
+					hpPerSecondSteps.map((hps) => ({label: `≥ ${hps}`, model: hps})),
 					(food, min) => (food.hpPerSecond ?? 0) >= min,
 				),
 			},
@@ -290,6 +303,7 @@ export function FoodGrid({
 				width: 130,
 				cellDataType: 'number',
 				filter: 'agNumberColumnFilter',
+				...filterIconInHeader,
 				valueGetter: (p) => (p.data ? foodScore(p.data) : null),
 				valueFormatter: (p) => (p.value == null ? '' : p.value.toLocaleString()),
 			},
@@ -299,6 +313,7 @@ export function FoodGrid({
 				flex: 1,
 				minWidth: 300,
 				filter: 'agTextColumnFilter',
+				...filterIconInHeader,
 				sortable: false,
 				cellRenderer: ResourcesCell,
 				// The text version is still used for filtering and the tooltip.
