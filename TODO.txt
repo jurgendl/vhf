@@ -1,0 +1,16 @@
+next to the food tab name , add the number of records shown
+
+move the "x of 3 selected" pill next to the selection tab name and remove "selected" from the pill to prevent repetition
+
+change the (x off) next to resources tab name to a pill as well
+
+when sorting the table in food tab, can you add name alphabetically at the end unless you sort by name asc/desc yourself
+
+is it possible if you click on a pill in the station column to set the stations column filter to contain that value without " lvl [number]" at the end, this filter will be reworked in the future to make it better
+
+in selection tab, graph, make the HP/s thick (3px) solid green and the right axis for it also green as in the legend
+
+
+
+
+
