@@ -891,7 +891,7 @@
     "bread": {
       "name": "bread",
       "tier": 5,
-      "stations": "windmilll & food preparation table & stone oven",
+      "stations": "windmill & food preparation table & stone oven",
       "starred": true,
       "hp": 23,
       "stamina": 70,
