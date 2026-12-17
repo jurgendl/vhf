@@ -1,12 +1,23 @@
-import {Box, Checkbox, FormControlLabel, ListItemText, MenuItem, NativeSelect, Select} from '@mui/material'
+import {
+	Box,
+	Button,
+	Checkbox,
+	FormControlLabel,
+	ListItemText,
+	MenuItem,
+	NativeSelect,
+	Select,
+	Typography,
+} from '@mui/material'
 import type {ColDef, DoesFilterPassParams} from 'ag-grid-community'
 import {useState, type ReactNode} from 'react'
+import {compareText, parseStation, splitStations} from './foodStats.ts'
 import type {Food} from './types/valheim-food.ts'
 
 // Simple column filters with fixed options, used in FoodGrid.tsx instead of AG Grid's free-text/number filters.
 // Each one shows its control in the floating filter row under the header; the same control also appears in
-// the column's filter popup. They rely on the grid's `enableFilterHandlers`: the grid keeps the model and
-// `doesFilterPass` decides per row.
+// the column's filter popup (except the Stations filter, whose form only fits in the popup). They rely on
+// the grid's `enableFilterHandlers`: the grid keeps the model and `doesFilterPass` decides per row.
 
 /** The props the grid passes to both the popup filter and the floating filter. */
 interface FilterProps<M> {
@@ -157,4 +168,154 @@ export function multiChoiceFilter(values: readonly string[], valueOf: (food: Foo
 
 	const passes = (food: Food, model: string[]) => model.includes(valueOf(food))
 	return {...columnFilter(MultiChoiceList, passes), floatingFilterComponent: MultiChoiceDropdown}
+}
+
+/** The stations you have, for the Stations filter: station name → level you have (0 for stations without levels). */
+export interface StationsFilterModel {
+	owned: Record<string, number>
+}
+
+/** Whether `model` is a Stations filter model (and not e.g. an older text filter model still stored in the browser). */
+function isStationsModel(model: unknown): model is StationsFilterModel {
+	return model != null && typeof model === 'object' && 'owned' in model && model.owned != null && typeof model.owned === 'object'
+}
+
+/** The stations a food needs, without "gather" (a food you pick up as is). */
+function neededStations(food: Food) {
+	return splitStations(food.stations)
+		.map(parseStation)
+		.filter((station) => station.name !== 'gather')
+}
+
+/** A food passes when you have every station it needs, at its level or higher. */
+function canMake(food: Food, owned: Readonly<Record<string, number>>): boolean {
+	return neededStations(food).every(({name, level}) => owned[name] !== undefined && owned[name] >= level)
+}
+
+/**
+ * Adds `station` (e.g. "cauldron lvl 2", as in the Stations column) to the stations you have in `model`,
+ * keeping a higher level you already have. Without a Stations filter yet, you start with only this station.
+ */
+export function withOwnedStation(model: unknown, station: string): StationsFilterModel {
+	const owned = isStationsModel(model) ? model.owned : {}
+	const {name, level} = parseStation(station)
+	// "gather" isn't a station you can have: the filter always lets those foods through.
+	if (name === 'gather') return {owned}
+	return {owned: {...owned, [name]: Math.max(level, owned[name] ?? 0)}}
+}
+
+/**
+ * "Stations you have": tick the stations you own, with a level for stations that have levels (the cauldron).
+ * Only the foods you can make with them are shown; foods you gather always are. Nothing ticked = no filter.
+ * The popup holds the form; the floating row shows what's ticked and opens the popup when clicked.
+ */
+export function stationsFilter(foods: readonly Food[]): FilterColDef {
+	// Every station with the highest level any food needs (0 for stations without levels), by name.
+	const maxLevels = new Map<string, number>()
+	for (const food of foods) {
+		for (const {name, level} of neededStations(food)) maxLevels.set(name, Math.max(level, maxLevels.get(name) ?? 0))
+	}
+	const stations = [...maxLevels].sort(([a], [b]) => compareText(a, b))
+
+	/** "cauldron lvl 3, cooking station", or "All" without a filter. */
+	const summary = (model: unknown) =>
+		isStationsModel(model)
+			? Object.entries(model.owned)
+				.sort(([a], [b]) => compareText(a, b))
+				.map(([name, level]) => (level > 0 ? `${name} lvl ${level}` : name))
+				.join(', ')
+			: 'All'
+
+	function StationsForm({model, onModelChange}: FilterProps<StationsFilterModel>) {
+		const owned = isStationsModel(model) ? model.owned : {}
+		const update = (next: Record<string, number>) =>
+			onModelChange(Object.keys(next).length === 0 ? null : {owned: next})
+		return (
+			<Box sx={{p: 2, display: 'grid', gap: 0.5, minWidth: 300}}>
+				<Typography variant="subtitle2">Stations you have</Typography>
+				{stations.map(([name, maxLevel]) => {
+					const have = owned[name] !== undefined
+					return (
+						<Box key={name} sx={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2}}>
+							<FormControlLabel
+								label={name}
+								sx={{textTransform: 'capitalize'}}
+								control={
+									<Checkbox
+										size="small"
+										checked={have}
+										onChange={(e) => {
+											const next = {...owned}
+											// A newly ticked station starts at its highest level.
+											if (e.target.checked) next[name] = maxLevel
+											else delete next[name]
+											update(next)
+										}}
+									/>
+								}
+							/>
+							{maxLevel > 0 && (
+								<NativeSelect
+									value={owned[name] ?? maxLevel}
+									disabled={!have}
+									onChange={(e) => update({...owned, [name]: Number(e.target.value)})}
+									sx={{width: 80}}
+								>
+									{Array.from({length: maxLevel}, (_, i) => i + 1).map((level) => (
+										<option key={level} value={level}>lvl {level}</option>
+									))}
+								</NativeSelect>
+							)}
+						</Box>
+					)
+				})}
+				<Typography variant="body2" color="text.secondary" sx={{maxWidth: 300, mt: 1}}>
+					Shows only the foods you can make with the ticked stations. Foods you gather always show.
+				</Typography>
+				<Box sx={{display: 'flex', justifyContent: 'flex-end', gap: 1}}>
+					<Button size="small" onClick={() => update(Object.fromEntries(stations))}>Tick all</Button>
+					<Button size="small" onClick={() => onModelChange(null)}>Clear</Button>
+				</Box>
+			</Box>
+		)
+	}
+
+	/** The ticked stations as text; clicking it opens the popup form. */
+	function StationsSummary({model, showParentFilter}: FilterProps<StationsFilterModel> & {showParentFilter?: () => void}) {
+		const text = summary(model)
+		return (
+			<Box
+				component="button"
+				type="button"
+				onClick={showParentFilter}
+				title={isStationsModel(model) ? `Stations you have: ${text}` : 'Set the stations you have'}
+				sx={{
+					all: 'unset',
+					cursor: 'pointer',
+					width: '100%',
+					overflow: 'hidden',
+					textOverflow: 'ellipsis',
+					whiteSpace: 'nowrap',
+					borderBottom: 1,
+					borderColor: 'divider',
+					py: 0.5,
+				}}
+			>
+				{text}
+			</Box>
+		)
+	}
+
+	return {
+		filter: {
+			component: StationsForm,
+			// Rows always pass an older (text) model, which this filter can't read.
+			doesFilterPass: ({data, model}: DoesFilterPassParams<Food, unknown, StationsFilterModel>) =>
+				data != null && (!isStationsModel(model) || canMake(data, model.owned)),
+		},
+		floatingFilterComponent: StationsSummary,
+		// Like the other custom filters: the filter icon (and its "filtered" dot) goes in the header, not in the
+		// floating row; the summary text there opens the popup too.
+		suppressFloatingFilterButton: true,
+	}
 }

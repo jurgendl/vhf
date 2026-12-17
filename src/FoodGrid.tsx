@@ -18,7 +18,7 @@ import {
 import {AgGridReact, type CustomCellRendererProps} from 'ag-grid-react'
 import {useMemo, useState, type Ref} from 'react'
 import {MAX_SELECTED_FOODS, compareText, foodScore, isCombinable, splitStations} from './foodStats.ts'
-import {choiceFilter, multiChoiceFilter, tierFilter} from './gridFilters.tsx'
+import {choiceFilter, multiChoiceFilter, stationsFilter, tierFilter, withOwnedStation} from './gridFilters.tsx'
 import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
 
@@ -82,16 +82,9 @@ function sortTiesByName({api, nodes}: PostSortRowsParams<Food>): void {
 	}
 }
 
-/** Sets the text filter of column `colId` to "contains `text`" (replacing its current filter) and applies it. */
-function filterColumnOn(api: GridApi<Food>, colId: string, text: string): void {
-	void api
-		.setColumnFilterModel(colId, {filterType: 'text', type: 'contains', filter: text})
-		.then(() => api.onFilterChanged())
-}
-
-/** A station without its level, e.g. "cauldron" for "cauldron lvl 2", to filter on every level of it. */
-function stationWithoutLevel(station: string): string {
-	return station.replace(/\s+lvl\s*\d+$/, '')
+/** Sets the filter of column `colId` to `model` (replacing its current filter) and applies it. */
+function setColumnFilter(api: GridApi<Food>, colId: string, model: unknown): void {
+	void api.setColumnFilterModel(colId, model).then(() => api.onFilterChanged())
 }
 
 /** Duration filter options in minutes: ≥ 5, ≥ 10, … ≥ 50. */
@@ -137,7 +130,7 @@ function TypeCell({data}: CustomCellRendererProps<Food>) {
 
 /**
  * Each station as an uncoloured outlined pill, like the stations in the Selection tab (FoodSummary.tsx).
- * Clicking one sets the column's filter to "contains" that station, without its level.
+ * Clicking one (except "gather") adds it to the stations you have in the column's filter (see `stationsFilter` in gridFilters.tsx).
  */
 function StationsCell({data, api}: CustomCellRendererProps<Food>) {
 	if (!data) return null
@@ -150,8 +143,13 @@ function StationsCell({data, api}: CustomCellRendererProps<Food>) {
 					variant="outlined"
 					size="small"
 					className="food-name"
-					title={`Show only foods with "${stationWithoutLevel(station)}" as station`}
-					onClick={() => filterColumnOn(api, 'stations', stationWithoutLevel(station))}
+					// "gather" isn't a station you can have, so that pill isn't clickable.
+					title={station === 'gather' ? undefined : `Add "${station}" to the stations you have (Stations filter)`}
+					onClick={
+						station === 'gather'
+							? undefined
+							: () => setColumnFilter(api, 'stations', withOwnedStation(api.getColumnFilterModel('stations'), station))
+					}
 				/>
 			))}
 		</span>
@@ -168,7 +166,9 @@ function ResourcesCell({data, api}: CustomCellRendererProps<Food>) {
 		<ResourceAmounts
 			resources={data.resources}
 			nameTooltips={false}
-			onResourceClick={(resource) => filterColumnOn(api, 'resources', resource)}
+			onResourceClick={(resource) =>
+				setColumnFilter(api, 'resources', {filterType: 'text', type: 'contains', filter: resource})
+			}
 		/>
 	)
 }
@@ -229,6 +229,7 @@ export function FoodGrid({
 				field: 'stations',
 				width: 400,
 				cellRenderer: StationsCell,
+				...stationsFilter(allFoods),
 			},
 			{
 				field: 'type',

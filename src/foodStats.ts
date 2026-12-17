@@ -117,6 +117,12 @@ export function splitStations(stations: string | undefined): string[] {
 		.filter((station) => station !== '')
 }
 
+/** A station split into its name and level, e.g. "cauldron lvl 2" → {name: "cauldron", level: 2}; level 0 when it has none. */
+export function parseStation(station: string): {name: string; level: number} {
+	const match = /^(.*?)\s+(?:lvl\s*)?(\d+)$/.exec(station)
+	return match ? {name: match[1], level: Number(match[2])} : {name: station, level: 0}
+}
+
 /**
  * The crafting stations the foods need, alphabetically. A food's `stations` lists them separated by "&" or ",".
  * Of a station that ends in a level number (e.g. "cauldron lvl 2"), only the highest level is kept.
