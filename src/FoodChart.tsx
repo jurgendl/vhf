@@ -1,7 +1,11 @@
+import {axisClasses} from '@mui/x-charts/ChartsAxis'
 import {LineChart, lineClasses} from '@mui/x-charts/LineChart'
 import {useMemo} from 'react'
 import {formatNumber, statCurve} from './foodStats.ts'
 import type {Food} from './types/valheim-food.ts'
+
+/** Colour of the HP/s line, also used for its (right) axis so it's clear which axis the line belongs to. */
+const regenColor = '#2e7d32'
 
 const formatValue = (value: number | null) => (value == null ? '' : formatNumber(value))
 
@@ -12,6 +16,8 @@ const formatValue = (value: number | null) => (value == null ? '' : formatNumber
 export function FoodChart({foods}: { foods: readonly Food[] }) {
 	const curve = useMemo(() => statCurve(foods), [foods])
 	const end = curve.at(-1)?.time ?? 0
+	// One unit of room above the highest HP/s, so its (thick) line isn't drawn on, and cut off by, the top edge.
+	const regenMax = Math.floor(Math.max(0, ...curve.map((p) => p.hpPerSecond))) + 1
 
 	return (
 		<LineChart
@@ -29,7 +35,19 @@ export function FoodChart({foods}: { foods: readonly Food[] }) {
 			]}
 			yAxis={[
 				{id: 'stats', label: 'HP / Stamina / Eitr', min: 0, width: 60},
-				{id: 'regen', label: 'HP / sec', min: 0, position: 'right', width: 60},
+				{
+					id: 'regen',
+					label: 'HP / sec',
+					min: 0,
+					max: regenMax,
+					position: 'right',
+					width: 60,
+					// Green like its line and the legend.
+					sx: {
+						[`.${axisClasses.line}, .${axisClasses.tick}`]: {stroke: regenColor},
+						[`.${axisClasses.tickLabel}, .${axisClasses.label}`]: {fill: regenColor},
+					},
+				},
 			]}
 			series={[
 				{
@@ -55,7 +73,7 @@ export function FoodChart({foods}: { foods: readonly Food[] }) {
 				{
 					id: 'hpPerSecond',
 					label: 'HP / sec (right axis)',
-					color: '#2e7d32',
+					color: regenColor,
 					data: curve.map((p) => p.hpPerSecond),
 					yAxisId: 'regen',
 					// Flat while the foods last, dropping straight down at the minute one wears off.
@@ -71,8 +89,8 @@ export function FoodChart({foods}: { foods: readonly Food[] }) {
 				valueFormatter: formatValue,
 			}))}
 			sx={{
-				// Dashed, so the line on the other axis stands out.
-				[`& .${lineClasses.line}[data-series="hpPerSecond"]`]: {strokeDasharray: '6 4'},
+				// Thicker, so the line on the other axis stands out.
+				[`& .${lineClasses.line}[data-series="hpPerSecond"]`]: {strokeWidth: 3},
 			}}
 		/>
 	)

@@ -23,7 +23,7 @@ import {
 	createTheme,
 } from '@mui/material'
 import type {AgGridReact} from 'ag-grid-react'
-import {useEffect, useMemo, useRef, useState} from 'react'
+import {type ReactNode, useEffect, useMemo, useRef, useState} from 'react'
 import './App.scss'
 import {FoodChart} from './FoodChart.tsx'
 import {loadFoodData} from './foodData.ts'
@@ -86,11 +86,26 @@ interface FoodAppProps {
 	onThemeModeChange: (mode: ThemeMode) => void
 }
 
+/** A tab's name followed by a small pill, e.g. with the number of foods shown. */
+function TabLabel({label, pill}: {label: string; pill?: ReactNode}) {
+	return (
+		<Box component="span" sx={{display: 'inline-flex', alignItems: 'center', gap: 1}}>
+			{label}
+			{pill}
+		</Box>
+	)
+}
+
+/** Pill style for a tab label: a light see-through pill on the top bar, in lower case like the rest of the pills. */
+const tabPillSx = {textTransform: 'none', bgcolor: 'rgba(255, 255, 255, 0.2)', color: 'inherit'} as const
+
 function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 	const [selected, setSelected] = useState<Food[]>([])
 	const [tab, setTab] = useState<TabName>('foods')
 	const [limitWarningOpen, setLimitWarningOpen] = useState(false)
 	const [deselectConfirmOpen, setDeselectConfirmOpen] = useState(false)
+	/** The number of rows the Food grid shows, after its column filters; null until the grid has told. */
+	const [shownCount, setShownCount] = useState<number | null>(null)
 	// The filters, resources and switches start as they were left on the previous visit (see settings.ts).
 	const [initialSettings] = useState(loadSettings)
 	const [excludedResources, setExcludedResources] = useState<Set<string>>(
@@ -151,15 +166,53 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 						>
 							<Tab value="resources"
 								 label={
-									 excludedResources.size === 0
-										 ? 'Resources'
-										 : `Resources (${excludedResources.size} off)`
+									 <TabLabel
+										 label="Resources"
+										 pill={
+											 excludedResources.size > 0 && (
+												 <Chip size="small" sx={tabPillSx} label={`${excludedResources.size} off`}/>
+											 )
+										 }
+									 />
 								 }
 							/>
 							<Tab value="foods"
-								 label="Food" />
+								 label={
+									 <TabLabel
+										 label="Food"
+										 pill={
+											 shownCount != null && (
+												 <Chip size="small" sx={tabPillSx} label={shownCount} title="Number of foods shown"/>
+											 )
+										 }
+									 />
+								 }
+							/>
 							<Tab value="graph"
-								 label="Selection" />
+								 label={
+									 <TabLabel
+										 label="Selection"
+										 pill={
+											 <Chip
+												 label={`${selected.length} of ${MAX_SELECTED_FOODS}`}
+												 color="secondary"
+												 size="small"
+												 sx={{textTransform: 'none'}}
+												 // Clicking asks to unselect all foods (only when some are selected), without switching tabs.
+												 onClick={
+													 selected.length > 0
+														 ? (e) => {
+															 e.stopPropagation()
+															 setDeselectConfirmOpen(true)
+														 }
+														 : undefined
+												 }
+												 title={selected.length > 0 ? 'Deselect all foods' : 'Number of foods selected'}
+											 />
+										 }
+									 />
+								 }
+							/>
 						</Tabs>
 						<FormControlLabel
 							label="Mead"
@@ -181,14 +234,6 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 								/>
 							}
 						/>
-						<Chip
-							label={`${selected.length} of ${MAX_SELECTED_FOODS} selected`}
-							color="secondary"
-							size="small"
-							// Clicking asks to unselect all foods; only when some are selected.
-							onClick={selected.length > 0 ? () => setDeselectConfirmOpen(true) : undefined}
-							title={selected.length > 0 ? 'Deselect all foods' : undefined}
-						/>
 						<Tooltip title="Clear the filters, tick every resource, switch off Mead and Feast and deselect all foods (saved resource selections are kept)">
 							<Button color="inherit" onClick={reset}>Reset</Button>
 						</Tooltip>
@@ -206,6 +251,7 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 						gridRef={gridRef}
 						initialFilterModel={initialSettings.filterModel}
 						onFilterModelChange={(filterModel) => saveSettings({filterModel})}
+						onShownCountChange={setShownCount}
 					/>
 				</Box>
 

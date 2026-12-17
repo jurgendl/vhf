@@ -7,14 +7,16 @@ import {
 	type ColDef,
 	type FilterChangedEvent,
 	type FilterModel,
+	type IRowNode,
 	type ITooltipParams,
+	type PostSortRowsParams,
 	type RowSelectedEvent,
 	type RowSelectionOptions,
 	type SelectionChangedEvent,
 } from 'ag-grid-community'
 import {AgGridReact, type CustomCellRendererProps} from 'ag-grid-react'
 import {useMemo, useState, type Ref} from 'react'
-import {MAX_SELECTED_FOODS, foodScore, isCombinable, splitStations} from './foodStats.ts'
+import {MAX_SELECTED_FOODS, compareText, foodScore, isCombinable, splitStations} from './foodStats.ts'
 import {choiceFilter, multiChoiceFilter, tierFilter} from './gridFilters.tsx'
 import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
@@ -58,6 +60,32 @@ function rowSummaryTooltip({api, node}: ITooltipParams<Food>): string | undefine
 		.join('\n')
 }
 
+/**
+ * After sorting on other columns, rows that are equal on every sorted column are put in name order
+ * (alphabetically, ignoring case) instead of keeping their starting order. Not when sorting on the name itself.
+ */
+function sortTiesByName({api, nodes}: PostSortRowsParams<Food>): void {
+	const sortedColumns = api.getColumnState().filter((column) => column.sort != null)
+	if (sortedColumns.length === 0 || sortedColumns.some((column) => column.colId === 'name')) return
+	const sortValues = nodes.map((node) =>
+		sortedColumns.map((column) => api.getCellValue({rowNode: node, colKey: column.colId})),
+	)
+	const sameSortValues = (a: number, b: number) => sortValues[a].every((value, i) => value === sortValues[b][i])
+	const byName = (a: IRowNode<Food>, b: IRowNode<Food>) => compareText(a.data?.name ?? '', b.data?.name ?? '')
+	// Walks the runs of rows with the same sort values and sorts each run by name, in place.
+	let start = 0
+	for (let i = 1; i <= nodes.length; i++) {
+		if (i < nodes.length && sameSortValues(i, start)) continue
+		if (i - start > 1) nodes.splice(start, i - start, ...nodes.slice(start, i).sort(byName))
+		start = i
+	}
+}
+
+/** A station without its level, e.g. "cauldron" for "cauldron lvl 2", to filter on every level of it. */
+function stationWithoutLevel(station: string): string {
+	return station.replace(/\s+lvl\s*\d+$/, '')
+}
+
 /** Duration filter options in minutes: ≥ 5, ≥ 10, … ≥ 50. */
 const durationSteps = Array.from({length: 10}, (_, i) => (i + 1) * 5)
 
@@ -99,13 +127,29 @@ function TypeCell({data}: CustomCellRendererProps<Food>) {
 	return <span className={`food-type-chip food-type-${data.type}`}>{data.type}</span>
 }
 
-/** Each station as an uncoloured outlined pill, like the stations in the Selection tab (FoodSummary.tsx). */
-function StationsCell({data}: CustomCellRendererProps<Food>) {
+/**
+ * Each station as an uncoloured outlined pill, like the stations in the Selection tab (FoodSummary.tsx).
+ * Clicking one sets the column's filter to "contains" that station, without its level.
+ */
+function StationsCell({data, api}: CustomCellRendererProps<Food>) {
 	if (!data) return null
+	const filterOn = (station: string) => {
+		void api
+			.setColumnFilterModel('stations', {filterType: 'text', type: 'contains', filter: station})
+			.then(() => api.onFilterChanged())
+	}
 	return (
 		<span className="station-chips">
 			{splitStations(data.stations).map((station) => (
-				<Chip key={station} label={station} variant="outlined" size="small" className="food-name"/>
+				<Chip
+					key={station}
+					label={station}
+					variant="outlined"
+					size="small"
+					className="food-name"
+					title={`Show only foods with "${stationWithoutLevel(station)}" as station`}
+					onClick={() => filterOn(stationWithoutLevel(station))}
+				/>
 			))}
 		</span>
 	)
@@ -130,6 +174,8 @@ interface FoodGridProps {
 	initialFilterModel?: FilterModel | null
 	/** Called with the column filters each time they change. */
 	onFilterModelChange?: (filterModel: FilterModel) => void
+	/** Called with the number of rows the grid shows (after its column filters) each time it changes. */
+	onShownCountChange?: (count: number) => void
 }
 
 export function FoodGrid({
@@ -140,6 +186,7 @@ export function FoodGrid({
 	gridRef,
 	initialFilterModel,
 	onFilterModelChange,
+	onShownCountChange,
 }: FoodGridProps) {
 	// Read once, when the grid is ready: later changes to `initialFilterModel` don't touch the grid's filters.
 	// (The grid's `initialState` ignores the models of the custom filters in gridFilters.tsx.)
@@ -281,6 +328,9 @@ export function FoodGrid({
 			onSelectionChanged={(e: SelectionChangedEvent<Food>) =>
 				onSelectionChange?.(e.api.getSelectedRows())
 			}
+			// Fires after filtering, sorting and new row data, so also when the rows change.
+			onModelUpdated={(e) => onShownCountChange?.(e.api.getDisplayedRowCount())}
+			postSortRows={sortTiesByName}
 			tooltipShowDelay={300}
 		/>
 	)
