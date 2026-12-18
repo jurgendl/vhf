@@ -123,12 +123,12 @@ function NameCell({data}: CustomCellRendererProps<Food>) {
 	if (!data) return null
 	return (
 		<span className="name-cell">
-      <ItemImage name={data.name}/>
-      <span className="name-text">
-        {data.starred && '★ '}
-	      {data.name}
-      </span>
-    </span>
+	      <ItemImage name={data.name}/>
+	      <span className="name-text">
+		      {data.starred && '★ '}
+			  {data.name}
+			</span>
+        </span>
 	)
 }
 
@@ -206,15 +206,15 @@ interface FoodGridProps {
 }
 
 export function FoodGrid({
-	data,
-	foods,
-	onSelectionChange,
-	onSelectionLimitReached,
-	gridRef,
-	initialFilterModel,
-	onFilterModelChange,
-	onShownCountChange,
-}: FoodGridProps) {
+	                         data,
+	                         foods,
+	                         onSelectionChange,
+	                         onSelectionLimitReached,
+	                         gridRef,
+	                         initialFilterModel,
+	                         onFilterModelChange,
+	                         onShownCountChange,
+                         }: FoodGridProps) {
 	// Read once, when the grid is ready: later changes to `initialFilterModel` don't touch the grid's filters.
 	// (The grid's `initialState` ignores the models of the custom filters in gridFilters.tsx.)
 	const [startFilterModel] = useState(initialFilterModel)
@@ -226,9 +226,11 @@ export function FoodGrid({
 		return [
 			{
 				field: 'name',
+				headerName: 'Name',
+				headerTooltip: 'Name',
 				pinned: 'left',
 				lockPinned: true,
-				width: 330,
+				width: 300,
 				minWidth: 200,
 				cellClass: 'food-name',
 				cellRenderer: NameCell,
@@ -237,25 +239,33 @@ export function FoodGrid({
 			},
 			{
 				field: 'tier',
-				width: 200,
+				headerName: 'Tier',
+				headerTooltip: 'Tier',
+				width: 150,
 				valueFormatter: (p) => (p.value ? tierLabel(p.value) : ''),
 				...tierFilter(distinct(allFoods, (f) => f.tier).map((tier) => ({label: tierLabel(tier), model: tier}))),
 			},
 			{
 				field: 'stations',
-				width: 400,
+				headerName: 'Stations',
+				headerTooltip: 'Stations',
+				width: 225,
 				cellRenderer: StationsCell,
 				...stationsFilter(allFoods),
 			},
 			{
 				field: 'type',
-				width: 140,
+				headerName: 'Type',
+				headerTooltip: 'Type',
+				width: 110,
 				cellRenderer: TypeCell,
 				...multiChoiceFilter(distinct(allFoods, (f) => f.type), (f) => f.type),
 			},
 			{
 				field: 'starred',
-				width: 130,
+				headerName: '★',
+				headerTooltip: 'Starred',
+				width: 100,
 				// Without this the grid sees a boolean and draws a checkbox, ignoring `valueFormatter`.
 				cellDataType: false,
 				valueFormatter: (p) => (p.value ? `★` : ''),
@@ -268,7 +278,9 @@ export function FoodGrid({
 				),
 			},
 			{
-				field: 'hp', headerName: 'HP',
+				field: 'hp',
+				headerName: 'HP',
+				headerTooltip: 'HP',
 				width: 100,
 				// Coloured like the red / yellow / blue food types (`.stat-*` in App.scss).
 				cellClass: 'stat-hp',
@@ -276,19 +288,25 @@ export function FoodGrid({
 			},
 			{
 				field: 'stamina',
-				width: 110,
+				headerName: 'STA',
+				headerTooltip: 'Stamina',
+				width: 100,
 				cellClass: 'stat-stamina',
 				...filterIconInHeader,
 			},
 			{
 				field: 'eitr',
-				width: 100,
+				headerName: 'EITR',
+				headerTooltip: 'EITR',
+				width: 130,
 				cellClass: 'stat-eitr',
 				...filterIconInHeader,
 			},
 			{
 				field: 'hpPerSecond',
-				headerName: 'HP / sec', width: 130,
+				headerName: 'HP/s',
+				headerTooltip: 'HP per second',
+				width: 130,
 				...choiceFilter(
 					hpPerSecondSteps.map((hps) => ({label: `≥ ${hps}`, model: hps})),
 					(food, min) => (food.hpPerSecond ?? 0) >= min,
@@ -296,7 +314,9 @@ export function FoodGrid({
 			},
 			{
 				field: 'durationInMinutes',
-				headerName: 'Duration (min)', width: 150,
+				headerName: 'min',
+				headerTooltip: 'Duration in minutes',
+				width: 100,
 				...choiceFilter(
 					durationSteps.map((minutes) => ({label: `≥ ${minutes} min`, model: minutes})),
 					(food, min) => food.durationInMinutes >= min,
@@ -304,9 +324,9 @@ export function FoodGrid({
 			},
 			{
 				colId: 'score',
-				headerName: 'Score',
-				headerTooltip: '(HP + stamina + eitr) × duration in seconds / 100',
-				width: 130,
+				headerName: '✽',
+				headerTooltip: 'Score: (HP + stamina + eitr) × duration in seconds / 100',
+				width: 100,
 				cellDataType: 'number',
 				filter: 'agNumberColumnFilter',
 				...filterIconInHeader,
@@ -316,8 +336,9 @@ export function FoodGrid({
 			{
 				colId: 'resources',
 				headerName: 'Resources',
+				headerTooltip: 'Resources',
 				flex: 1,
-				minWidth: 300,
+				minWidth: 250,
 				filter: 'agTextColumnFilter',
 				...filterIconInHeader,
 				sortable: false,
@@ -327,7 +348,7 @@ export function FoodGrid({
 					Object.entries(p.data?.resources ?? {})
 						.map(([resource, amount]) => `${resource} ×${amount}`)
 						.join(', '),
-				tooltipValueGetter: (p) => p.value,
+				tooltipValueGetter: (p) => p.value + '\n\nClick to set this resource a the Resource filter',
 			},
 		]
 	}, [data])

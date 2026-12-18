@@ -4,7 +4,7 @@ import {imageUrl} from './images.ts'
 /** Image of a food or resource, or nothing if there is no image for that name. */
 export function ItemImage({name}: { name: string }) {
 	const url = imageUrl(name)
-	return url ? <img className="item-image" src={url} alt={name} /> : null
+	return url ? <img className="item-image" src={url} alt={name}/> : null
 }
 
 /**
@@ -19,7 +19,7 @@ export function ResourceAmounts({resources, nameTooltips = true, onResourceClick
 }) {
 	return (
 		<span className="resources-cell">
-			{Object.entries(resources).map(([resource, amount]) => (
+			{Object.entries(resources).map(([resource, amount]: [string, number]) => (
 				<span
 					key={resource}
 					className={onResourceClick ? 'resource resource-clickable' : 'resource'}
