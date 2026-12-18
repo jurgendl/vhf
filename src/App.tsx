@@ -66,14 +66,14 @@ function App() {
 
 	return (
 		<ThemeProvider theme={theme}>
-			<CssBaseline />
+			<CssBaseline/>
 			{data ? (
-				<FoodApp data={data} themeMode={themeMode} onThemeModeChange={setThemeMode} />
+				<FoodApp data={data} themeMode={themeMode} onThemeModeChange={setThemeMode}/>
 			) : error ? (
 				<Alert severity="error" sx={{m: 2}}>{error}</Alert>
 			) : (
 				<Box sx={{display: 'grid', placeItems: 'center', height: '100%'}}>
-					<CircularProgress />
+					<CircularProgress/>
 				</Box>
 			)}
 		</ThemeProvider>
@@ -87,7 +87,7 @@ interface FoodAppProps {
 }
 
 /** A tab's name followed by a small pill, e.g. with the number of foods shown. */
-function TabLabel({label, pill}: {label: string; pill?: ReactNode}) {
+function TabLabel({label, pill}: { label: string; pill?: ReactNode }) {
 	return (
 		<Box component="span" sx={{display: 'inline-flex', alignItems: 'center', gap: 1}}>
 			{label}
@@ -155,89 +155,98 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 				<AppBar position="static">
 					<Toolbar sx={{gap: 2}}>
 						<Typography variant="h6" component="h1">
-							Valheim food
+							Valheim v1 food
 						</Typography>
 						<Tabs
 							value={tab}
 							onChange={(_, value: TabName) => setTab(value)}
-							textColor="inherit"
 							indicatorColor="secondary"
 							sx={{flexGrow: 1}}
 						>
 							<Tab value="resources"
-								 label={
-									 <TabLabel
-										 label="Resources"
-										 pill={
-											 excludedResources.size > 0 && (
-												 <Chip size="small" sx={tabPillSx} label={`${excludedResources.size} off`}/>
-											 )
-										 }
-									 />
-								 }
+							     label={
+								     <TabLabel
+									     label="Resources"
+									     pill={
+										     excludedResources.size > 0 && (
+											     <Chip size="small"
+											           color="secondary"
+											           sx={tabPillSx}
+											           label={`${excludedResources.size} off`}/>
+										     )
+									     }
+								     />
+							     }
 							/>
 							<Tab value="foods"
-								 label={
-									 <TabLabel
-										 label="Food"
-										 pill={
-											 shownCount != null && (
-												 <Chip size="small" sx={tabPillSx} label={shownCount} title="Number of foods shown"/>
-											 )
-										 }
-									 />
-								 }
+							     label={
+								     <TabLabel
+									     label="Food"
+									     pill={
+										     shownCount != null && (
+											     <Chip size="small"
+											           color="secondary"
+											           sx={tabPillSx}
+											           label={shownCount}
+											           title="Number of foods shown"/>
+										     )
+									     }
+								     />
+							     }
+							/>
+							<FormControlLabel
+								label="Mead"
+								style={{
+									marginLeft: '10px',
+								}}
+								control={
+									<Switch
+										className="type-switch-mead"
+										checked={showMead}
+										onChange={(e) => setShowMead(e.target.checked)}
+									/>
+								}
+							/>
+							<FormControlLabel
+								label="Feast"
+								control={
+									<Switch
+										className="type-switch-feast"
+										checked={showFeast}
+										onChange={(e) => setShowFeast(e.target.checked)}
+									/>
+								}
 							/>
 							<Tab value="graph"
-								 label={
-									 <TabLabel
-										 label="Selection"
-										 pill={
-											 <Chip
-												 label={`${selected.length} of ${MAX_SELECTED_FOODS}`}
-												 color="secondary"
-												 size="small"
-												 sx={{textTransform: 'none'}}
-												 // Clicking asks to unselect all foods (only when some are selected), without switching tabs.
-												 onClick={
-													 selected.length > 0
-														 ? (e) => {
-															 e.stopPropagation()
-															 setDeselectConfirmOpen(true)
-														 }
-														 : undefined
-												 }
-												 title={selected.length > 0 ? 'Deselect all foods' : 'Number of foods selected'}
-											 />
-										 }
-									 />
-								 }
+							     label={
+								     <TabLabel
+									     label="Selection"
+									     pill={
+										     <Chip size="small"
+										           label={`${selected.length} of ${MAX_SELECTED_FOODS}`}
+										           color="secondary"
+										           sx={{textTransform: 'none'}}
+											       // Clicking asks to unselect all foods (only when some are selected), without switching tabs.
+											       onClick={
+												       selected.length > 0
+													       ? (e) => {
+														       e.stopPropagation()
+														       setDeselectConfirmOpen(true)
+													       }
+													       : undefined
+											       }
+											       title={selected.length > 0 ? 'Deselect all foods' : 'Number of foods selected'}
+										     />
+									     }
+								     />
+							     }
 							/>
 						</Tabs>
-						<FormControlLabel
-							label="Mead"
-							control={
-								<Switch
-									className="type-switch-mead"
-									checked={showMead}
-									onChange={(e) => setShowMead(e.target.checked)}
-								/>
-							}
-						/>
-						<FormControlLabel
-							label="Feast"
-							control={
-								<Switch
-									className="type-switch-feast"
-									checked={showFeast}
-									onChange={(e) => setShowFeast(e.target.checked)}
-								/>
-							}
-						/>
-						<Tooltip title="Clear the filters, tick every resource, switch off Mead and Feast and deselect all foods (saved resource selections are kept)">
+						<Tooltip
+							title="Clear the filters, tick every resource, switch off Mead and Feast and deselect all foods (saved resource selections are kept)">
 							<Button color="inherit" onClick={reset}>Reset</Button>
 						</Tooltip>
-						<ThemeModeToggle mode={themeMode} onChange={onThemeModeChange} />
+						<ThemeModeToggle mode={themeMode} onChange={onThemeModeChange}/>
 					</Toolbar>
 				</AppBar>
 
@@ -263,8 +272,8 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 							</Alert>
 						) : (
 							<>
-								<FoodChart foods={selected} />
-								<FoodSummary foods={selected} tiers={data.tiers} />
+								<FoodChart foods={selected}/>
+								<FoodSummary foods={selected} tiers={data.tiers}/>
 							</>
 						)}
 					</Box>
