@@ -1,26 +1,4 @@
-Cauldron lvl 1 (Black Forest; Forge; Tin)
-lvl 2 Spice rack (Swamp; Workbench; Dandelion, Carrot, Mushroom, Thistle, Turnip)
-lvl 3 Butcher's table (Swamp; Workbench; Ancient bark, Corewood, Finewood, Silver)
-lvl 4 Pots and pans (Plains; Workbench; Iron, Copper, Black metal, Finewood)
-lvl 5 Mortar and pestle (Mistlands; Workbench; Black marble, Finewood, Corewood)
-lvl 6 Rolling pins and cutting boards (Ashlands; Workbench; Ashwood, Finewood, Flametal)
-lvl 7 Smoker (Deep North; Workbench; Bloodgold, Timberwood)
 
-Cooking Station (Swamp; Workbench; Stone, Wood, Iron nails)
-
-Fermenter (Black Forest; Workbench; Finewood, Bronze, Resin)
-
-Food Preparation Table (Swamp; Workbench; Iron, Finewood, Leather scraps)
-
-Iron Cooking Station (Swamp; Forge; Chain, Iron)
-
-Mead Ketill (Black Forest; Forge; Tin, Copper, Leather scraps)
-
-Serving Tray (Swamp; Bog Witch)
-
-Stone Oven (Plains; Artisan table; Iron, Stone, Surtling core)
-
-Windmill (Plains; Artisan Table; Stone, Wood, Iron nails)
 
 
 
