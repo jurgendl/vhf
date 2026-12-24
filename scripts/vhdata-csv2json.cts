@@ -38,12 +38,12 @@ class VHData {
 	resourceTiers: string[][] = [
 		"raspberries\thoney\tneck tail\tboar meat\tdeer meat\tfish\tgreydwarf eye\tmushroom\tdandelion\tcoal\tfeathers\tperch".split("\t").map((s) => s.trim()), // 1 meadows
 		"bear meat\tblueberries\tcarrot\tyellow mushroom\tthistle\ttrollfish".split("\t").map((s) => s.trim()), // 2 black forest
-		"turnip\tooze\tentrails\tbloodbag\tserpent meat\ttoadstool\tcured squirrel hamstring\tfresh seaweed\tpowdered dragon eggshells\tpungent pebbles\tfragrant bundle\tfiery spice powder\therbs of the hidden hills\tgrasslands herbalist harvest\tmountain peak pepper\tseafarer's herbs\twoodland herb blend".split("\t").map((s) => s.trim()), // 3 swamp
+		"turnip\tooze\tentrails\tbloodbag\tserpent meat\ttoadstool\tcured squirrel hamstring\tfresh seaweed\tpowdered dragon eggshells\tpungent pebbles\tfragrant bundle\tseafarer's herbs\twoodland herb blend".split("\t").map((s) => s.trim()), // 3 swamp
 		"onion\twolf meat\tfreeze gland".split("\t").map((s) => s.trim()), // 4 mountain
-		"cloudberries \tlox meat\tbarley\tgrouper".split("\t").map((s) => s.trim()), // 5 plains
-		"egg\tchicken meat\tmagecap \tjotun puffs \tseeker meat \thare meat\tblood clot\tsap\troyal jelly\tanglerfish\tscale hide".split("\t").map((s) => s.trim()), // 6 mistlands
-		"fiddlehead\tsmoke puff\tvineberry cluster\tvolture egg\tvolture meat\tasksvin tail\tbonemaw meat".split("\t").map((s) => s.trim()), // 7 ashlands
-		"moose meat\tlingonberries\tpoteitr\tkale\toats\toat flour\toat milk\tseal blubber\tice".split("\t").map((s) => s.trim()), // 8
+		"mountain peak pepper\tcloudberries\tlox meat\tbarley\tgrouper".split("\t").map((s) => s.trim()), // 5 plains
+		"grasslands herbalist harvest\tegg\tchicken meat\tmagecap \tjotun puffs \tseeker meat \thare meat\tblood clot\tsap\troyal jelly\tanglerfish\tscale hide".split("\t").map((s) => s.trim()), // 6 mistlands
+		"herbs of the hidden hills\tfiddlehead\tsmoke puff\tvineberry cluster\tvolture egg\tvolture meat\tasksvin tail\tbonemaw meat".split("\t").map((s) => s.trim()), // 7 ashlands
+		"moose meat\tlingonberries\tpoteitr\tkale\toats\toat flour\toat milk\tseal blubber\tice\tfiery spice powder".split("\t").map((s) => s.trim()), // 8
 	];
 
 	food: Record<string, Food> = {};
