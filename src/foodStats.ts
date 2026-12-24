@@ -99,6 +99,11 @@ export function foodScore(food: Food): number | null {
 	return Math.round((stats * food.durationInMinutes * 60) / 100)
 }
 
+/** The text with the first letter of each word uppercased, e.g. "askvin tail" → "Askvin Tail", "black forest" → "Black Forest". */
+export function capitalizeWords(text: string): string {
+	return text.replace(/(^|\s)\S/g, (letter) => letter.toUpperCase())
+}
+
 /** Compares names alphabetically, ignoring case (and accents). */
 export function compareText(a: string, b: string): number {
 	return a.localeCompare(b, undefined, {sensitivity: 'base'})

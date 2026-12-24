@@ -1,6 +1,6 @@
 import {Tooltip} from '@mui/material'
 import {Fragment} from 'react'
-import {formatNumber} from './foodStats.ts'
+import {capitalizeWords, formatNumber} from './foodStats.ts'
 import {imageUrl} from './images.ts'
 import {biomeNote, type ResourceTiers} from './resourceTiers.ts'
 
@@ -34,7 +34,7 @@ export function ResourceAmounts({resources, nameTooltips = true, resourceTiers, 
 					</span>
 				)
 				return nameTooltips ? (
-					<Tooltip key={resource} title={resource + biomeNote(resource, resourceTiers)} enterDelay={300} arrow>
+					<Tooltip key={resource} title={capitalizeWords(resource) + biomeNote(resource, resourceTiers)} enterDelay={300} arrow>
 						{item}
 					</Tooltip>
 				) : (
