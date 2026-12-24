@@ -226,6 +226,20 @@ $stat-colors: (
 }
 
 // Keeps the line breaks in tooltips, e.g. one line per column in the food name's tooltip (FoodGrid.tsx).
+// The grid's own tooltips (name, resources and column headers) also look like the MUI tooltips used elsewhere,
+// e.g. on the station pills (StationTooltip.tsx): MUI's default dark gray bubble with white text, in light and dark mode.
 .ag-tooltip {
   white-space: pre-line;
+  overflow-wrap: break-word;
+  max-width: 300px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  box-shadow: none;
+  background-color: rgba(97, 97, 97, 0.92);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4545em;
 }

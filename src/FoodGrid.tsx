@@ -20,6 +20,7 @@ import {useMemo, useState, type Ref} from 'react'
 import {MAX_SELECTED_FOODS, compareText, foodScore, isCombinable, splitStations} from './foodStats.ts'
 import {choiceFilter, multiChoiceFilter, stationsFilter, tierFilter, withOwnedStation} from './gridFilters.tsx'
 import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
+import {tierNote, type ResourceTiers} from './resourceTiers.ts'
 import {StationTooltip} from './StationTooltip.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
 
@@ -190,6 +191,8 @@ function ResourcesCell({data, api}: CustomCellRendererProps<Food>) {
 
 interface FoodGridProps {
 	data: ValheimFoodData
+	/** The tier of each resource, shown in the Resources column's tooltip. */
+	resourceTiers: ResourceTiers
 	/** The rows to show; rows that drop out of this list are also unselected. */
 	foods: Food[]
 	onSelectionChange?: (selected: Food[]) => void
@@ -207,6 +210,7 @@ interface FoodGridProps {
 
 export function FoodGrid({
 	                         data,
+	                         resourceTiers,
 	                         foods,
 	                         onSelectionChange,
 	                         onSelectionLimitReached,
@@ -343,15 +347,19 @@ export function FoodGrid({
 				...filterIconInHeader,
 				sortable: false,
 				cellRenderer: ResourcesCell,
-				// The text version is still used for filtering and the tooltip.
+				// The text version is still used for filtering and the summary in the name cell's tooltip.
 				valueGetter: (p) =>
 					Object.entries(p.data?.resources ?? {})
 						.map(([resource, amount]) => `${resource} ×${amount}`)
 						.join(', '),
-				tooltipValueGetter: (p) => p.value + '\n\nClick to set this resource a the Resource filter',
+				// The cell's own tooltip: one line per resource, with its tier.
+				tooltipValueGetter: (p) =>
+					Object.entries(p.data?.resources ?? {})
+						.map(([resource, amount]) => `${resource} ×${amount}${tierNote(resource, resourceTiers)}`)
+						.join('\n') + '\n\nClick to set this resource a the Resource filter',
 			},
 		]
-	}, [data])
+	}, [data, resourceTiers])
 
 	return (
 		<AgGridReact<Food>

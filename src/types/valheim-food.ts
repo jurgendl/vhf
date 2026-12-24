@@ -29,7 +29,11 @@ export type FoodType = 'red' | 'yellow' | 'white' | 'blue' | 'mead' | 'feast';
 
 export interface Food {
   name: string;
-  /** 1-based biome tier, i.e. `tiers[tier - 1]`. */
+  /**
+   * 1-based biome tier, i.e. `tiers[tier - 1]`. The app replaces the value in the file (from the CSV's `T` column)
+   * by the highest tier of the food's resources, see `foodTier` in resourceTiers.ts;
+   * the file's value is only used for a food none of whose resources is in `resourceTiers`.
+   */
   tier: TierNumber;
   stations?: string,
   starred: boolean;

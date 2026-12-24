@@ -9,10 +9,12 @@ import {
 	TableFooter,
 	TableHead,
 	TableRow,
+	Tooltip,
 	Typography,
 } from '@mui/material'
 import {foodScore, formatNumber, requiredStations, totalResources, totalStats} from './foodStats.ts'
 import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
+import type {ResourceTiers} from './resourceTiers.ts'
 import {StationTooltip} from './StationTooltip.tsx'
 import type {Food} from './types/valheim-food.ts'
 
@@ -42,13 +44,15 @@ interface FoodSummaryProps {
 	foods: readonly Food[]
 	/** Biome names per tier, `tiers[tier - 1]`. */
 	tiers: readonly string[]
+	/** The tier of each resource, shown in the resources' tooltips and after their names under Resources. */
+	resourceTiers: ResourceTiers
 }
 
 /**
  * Stats per food with their total, and the summed resources and the stations needed to cook them all.
  * The total row shows the highest tier: the biome you need to have reached to make them all.
  */
-export function FoodSummary({foods, tiers}: FoodSummaryProps) {
+export function FoodSummary({foods, tiers, resourceTiers}: FoodSummaryProps) {
 	const tierLabel = (tier: number) => `${tier} · ${tiers[tier - 1]}`
 	const maxTier = Math.max(...foods.map((f) => f.tier))
 	const total = totalStats(foods)
@@ -98,7 +102,7 @@ export function FoodSummary({foods, tiers}: FoodSummaryProps) {
 									))}
 									<TableCell align="right">{food.durationInMinutes}</TableCell>
 									<TableCell align="right">{foodScore(food)?.toLocaleString() ?? ''}</TableCell>
-									<TableCell><ResourceAmounts resources={food.resources}/></TableCell>
+									<TableCell><ResourceAmounts resources={food.resources} resourceTiers={resourceTiers}/></TableCell>
 								</TableRow>
 							))}
 						</TableBody>
@@ -106,7 +110,9 @@ export function FoodSummary({foods, tiers}: FoodSummaryProps) {
 						<TableFooter>
 							<TableRow>
 								<TableCell component="th" scope="row" colSpan={2}>Total</TableCell>
-								<TableCell component="th" className="food-name" title="Highest tier">{tierLabel(maxTier)}</TableCell>
+								<Tooltip title="Highest tier" enterDelay={300} arrow>
+										<TableCell component="th" className="food-name">{tierLabel(maxTier)}</TableCell>
+									</Tooltip>
 								{statColumns.map((c) => (
 									<TableCell key={c.key} component="th" align="right" className={c.className}>
 										{formatNumber(total[c.key])}
@@ -117,7 +123,7 @@ export function FoodSummary({foods, tiers}: FoodSummaryProps) {
 								<TableCell component="th" align="right">{totalScore(foods)}</TableCell>
 								{/* All resources together, the same as under Resources below. */}
 								<TableCell component="th">
-									<ResourceAmounts resources={Object.fromEntries(resources)}/>
+									<ResourceAmounts resources={Object.fromEntries(resources)} resourceTiers={resourceTiers}/>
 								</TableCell>
 							</TableRow>
 						</TableFooter>
@@ -134,6 +140,8 @@ export function FoodSummary({foods, tiers}: FoodSummaryProps) {
 						<Paper key={resource} variant="outlined" className="summary-resource">
 							<ItemImage name={resource} />
 							<span className="food-name">{resource}</span>
+							{/* The resource's tier between brackets, e.g. "(5)"; nothing for a resource that isn't in `resourceTiers`. */}
+							{resourceTiers.has(resource) && <span>({resourceTiers.get(resource)?.tier})</span>}
 							<strong>×{formatNumber(amount)}</strong>
 						</Paper>
 					))}

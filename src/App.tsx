@@ -30,6 +30,7 @@ import {loadFoodData} from './foodData.ts'
 import {FoodGrid} from './FoodGrid.tsx'
 import {MAX_SELECTED_FOODS, sortFoods} from './foodStats.ts'
 import {FoodSummary} from './FoodSummary.tsx'
+import {indexResourceTiers} from './resourceTiers.ts'
 import {ResourceFilter} from './ResourceFilter.tsx'
 import {clearSettings, loadSettings, saveSettings} from './settings.ts'
 import {ThemeModeToggle, type ThemeMode} from './ThemeModeToggle.tsx'
@@ -128,6 +129,9 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 		gridRef.current?.api.setFilterModel(null)
 		gridRef.current?.api.deselectAll()
 	}
+
+	/** The tier of each resource, for the tooltips of the resources in the Foods grid and the Selection tab. */
+	const resourceTiers = useMemo(() => indexResourceTiers(data), [data])
 
 	/** All foods in their initial order: by tier, then type, then name. */
 	const sortedFoods = useMemo(() => sortFoods(Object.values(data.food)), [data])
@@ -254,6 +258,7 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 				<Box className="app-grid" hidden={tab !== 'foods'}>
 					<FoodGrid
 						data={data}
+						resourceTiers={resourceTiers}
 						foods={foods}
 						onSelectionChange={setSelected}
 						onSelectionLimitReached={() => setLimitWarningOpen(true)}
@@ -273,7 +278,7 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 						) : (
 							<>
 								<FoodChart foods={selected}/>
-								<FoodSummary foods={selected} tiers={data.tiers}/>
+								<FoodSummary foods={selected} tiers={data.tiers} resourceTiers={resourceTiers}/>
 							</>
 						)}
 					</Box>

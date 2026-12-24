@@ -7,6 +7,10 @@ import type {Food} from './types/valheim-food.ts'
 /** Colour of the HP/s line, also used for its (right) axis so it's clear which axis the line belongs to. */
 const regenColor = '#2e7d32'
 
+/** How high the top of the HP / stamina / eitr lines (85%) and of the HP/s line (95%) sit in the chart, as a fraction of its height. */
+const STATS_PEAK_HEIGHT = 0.85
+const REGEN_PEAK_HEIGHT = 0.95
+
 const formatValue = (value: number | null) => (value == null ? '' : formatNumber(value))
 
 /**
@@ -16,8 +20,14 @@ const formatValue = (value: number | null) => (value == null ? '' : formatNumber
 export function FoodChart({foods}: { foods: readonly Food[] }) {
 	const curve = useMemo(() => statCurve(foods), [foods])
 	const end = curve.at(-1)?.time ?? 0
-	// One unit of room above the highest HP/s, so its (thick) line isn't drawn on, and cut off by, the top edge.
-	const regenMax = Math.floor(Math.max(0, ...curve.map((p) => p.hpPerSecond))) + 1
+	// Both axes get a maximum that puts the top of the HP/s line at 95% of the chart's height and the top of the
+	// HP, stamina and eitr lines at 85%, so at the start the HP/s line always runs above them instead of crossing them.
+	// The 5% above the HP/s line also keeps its (thick) line from being drawn on, and cut off by, the top edge.
+	const statsPeak = Math.max(0, ...curve.flatMap((p) => [p.hp, p.stamina, p.eitr]))
+	const regenPeak = Math.max(0, ...curve.map((p) => p.hpPerSecond))
+	// Without any such values the axes fall back to their own scale.
+	const statsMax = statsPeak > 0 ? statsPeak / STATS_PEAK_HEIGHT : undefined
+	const regenMax = regenPeak > 0 ? regenPeak / REGEN_PEAK_HEIGHT : 1
 
 	return (
 		<LineChart
@@ -34,7 +44,7 @@ export function FoodChart({foods}: { foods: readonly Food[] }) {
 				},
 			]}
 			yAxis={[
-				{id: 'stats', label: 'HP / Stamina / Eitr', min: 0, width: 60},
+				{id: 'stats', label: 'HP / Stamina / Eitr', min: 0, max: statsMax, width: 60},
 				{
 					id: 'regen',
 					label: 'HP / sec',
