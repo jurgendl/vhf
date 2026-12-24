@@ -30,9 +30,9 @@ export type FoodType = 'red' | 'yellow' | 'white' | 'blue' | 'mead' | 'feast';
 export interface Food {
   name: string;
   /**
-   * 1-based biome tier, i.e. `tiers[tier - 1]`. The app replaces the value in the file (from the CSV's `T` column)
-   * by the highest tier of the food's resources, see `foodTier` in resourceTiers.ts;
-   * the file's value is only used for a food none of whose resources is in `resourceTiers`.
+   * 1-based biome tier, i.e. `tiers[tier - 1]`: the highest tier among the food's resources (from `resourceTiers`)
+   * and its stations (the biome in stationInfo.ts), which `yarn csv2json` works out on every export, overwriting
+   * the CSV's `T` column (that is only kept for a food without a resource or station that has a tier).
    */
   tier: TierNumber;
   stations?: string,

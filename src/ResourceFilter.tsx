@@ -1,6 +1,7 @@
 import {Box, Button, Checkbox, FormControlLabel, Paper, Tooltip, Typography} from '@mui/material'
 import {useMemo} from 'react'
 import {ItemImage} from './ItemImage.tsx'
+import {biomeLabel} from './resourceTiers.ts'
 import {ResourcePresets} from './ResourcePresets.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
 
@@ -71,7 +72,7 @@ export function ResourceFilter({data, foods, excluded, onExcludedChange}: Resour
 							}
 							label={
 								<Typography variant="h6" component="h2" className="food-name">
-									{i + 1} · {tier}
+									{biomeLabel(i + 1, data.tiers)}
 								</Typography>
 							}
 						/>

@@ -20,7 +20,7 @@ import {useMemo, useState, type Ref} from 'react'
 import {MAX_SELECTED_FOODS, compareText, foodScore, isCombinable, splitStations} from './foodStats.ts'
 import {choiceFilter, multiChoiceFilter, stationsFilter, tierFilter, withOwnedStation} from './gridFilters.tsx'
 import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
-import {tierNote, type ResourceTiers} from './resourceTiers.ts'
+import {biomeLabel, biomeNote, type ResourceTiers} from './resourceTiers.ts'
 import {StationTooltip} from './StationTooltip.tsx'
 import type {Food, ValheimFoodData} from './types/valheim-food.ts'
 
@@ -143,7 +143,7 @@ function TypeCell({data}: CustomCellRendererProps<Food>) {
  * Each station as an uncoloured outlined pill, like the stations in the Selection tab (FoodSummary.tsx).
  * Clicking one (except "gather") adds it to the stations you have in the column's filter (see `stationsFilter` in gridFilters.tsx).
  */
-function StationsCell({data, api}: CustomCellRendererProps<Food>) {
+function StationsCell({data, api, tiers}: CustomCellRendererProps<Food> & {tiers: readonly string[]}) {
 	if (!data) return null
 	return (
 		<span className="station-chips">
@@ -153,6 +153,7 @@ function StationsCell({data, api}: CustomCellRendererProps<Food>) {
 				<StationTooltip
 					key={station}
 					station={station}
+					tiers={tiers}
 					hint={station === 'gather' ? undefined : 'Click to add it to the stations you have (Stations filter)'}
 				>
 					<Chip
@@ -191,7 +192,7 @@ function ResourcesCell({data, api}: CustomCellRendererProps<Food>) {
 
 interface FoodGridProps {
 	data: ValheimFoodData
-	/** The tier of each resource, shown in the Resources column's tooltip. */
+	/** The biome (tier) of each resource, shown in the Resources column's tooltip. */
 	resourceTiers: ResourceTiers
 	/** The rows to show; rows that drop out of this list are also unselected. */
 	foods: Food[]
@@ -226,7 +227,7 @@ export function FoodGrid({
 	const columnDefs = useMemo<ColDef<Food>[]>(() => {
 		// The filter options are the values found in the data.
 		const allFoods = Object.values(data.food)
-		const tierLabel = (tier: number) => `${tier} · ${data.tiers[tier - 1]}`
+		const tierLabel = (tier: number) => biomeLabel(tier, data.tiers)
 		return [
 			{
 				field: 'name',
@@ -243,8 +244,8 @@ export function FoodGrid({
 			},
 			{
 				field: 'tier',
-				headerName: 'Tier',
-				headerTooltip: 'Tier',
+				headerName: 'Biome',
+				headerTooltip: 'Biome',
 				width: 150,
 				valueFormatter: (p) => (p.value ? tierLabel(p.value) : ''),
 				...tierFilter(distinct(allFoods, (f) => f.tier).map((tier) => ({label: tierLabel(tier), model: tier}))),
@@ -255,6 +256,8 @@ export function FoodGrid({
 				headerTooltip: 'Stations',
 				width: 225,
 				cellRenderer: StationsCell,
+				// The biomes in the station tooltips are numbered by their position in `tiers`.
+				cellRendererParams: {tiers: data.tiers},
 				...stationsFilter(allFoods),
 			},
 			{
@@ -352,10 +355,10 @@ export function FoodGrid({
 					Object.entries(p.data?.resources ?? {})
 						.map(([resource, amount]) => `${resource} ×${amount}`)
 						.join(', '),
-				// The cell's own tooltip: one line per resource, with its tier.
+				// The cell's own tooltip: one line per resource, with its biome.
 				tooltipValueGetter: (p) =>
 					Object.entries(p.data?.resources ?? {})
-						.map(([resource, amount]) => `${resource} ×${amount}${tierNote(resource, resourceTiers)}`)
+						.map(([resource, amount]) => `${resource} ×${amount}${biomeNote(resource, resourceTiers)}`)
 						.join('\n') + '\n\nClick to set this resource a the Resource filter',
 			},
 		]

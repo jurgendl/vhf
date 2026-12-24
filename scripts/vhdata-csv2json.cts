@@ -8,6 +8,11 @@ const path = require('path');
 const csv = require('csv-parser');
 // @ts-ignore
 const { Readable } = require('stream');
+// The app's own station data (the biome of each station), so a station's tier isn't repeated here.
+// @ts-ignore
+const { stationInfo, cauldronUpgrades } = require('../src/stationInfo.ts');
+// @ts-ignore
+const { splitStations, parseStation } = require('../src/foodStats.ts');
 
 class Food {
 	name: string | undefined;
@@ -151,6 +156,44 @@ class VHData {
 				console.log(food);
 			})
 			.on('end', () => {
+				// The tier of a food is the highest tier among its resources (the position of their group in
+				// `resourceTiers`) and its stations (the position of their biome in `tiers`): the biome you must have
+				// reached to gather and cook it. The "T" column of the CSV (typed in by hand) is overwritten by this;
+				// it is only kept for a food without any resource or station that has a tier.
+				const resourceTier = new Map<string, number>();
+				data.resourceTiers.forEach((resources, i) => resources.forEach((resource) => resourceTier.set(resource, i + 1)));
+				// 0 for a biome that isn't in `tiers`.
+				const biomeTier = (biome: string): number => data.tiers.indexOf(biome.toLowerCase()) + 1;
+				// A cauldron of level N also needs the upgrades for levels 2 to N; "gather" is no station (picked up as is).
+				const stationTier = (station: string): number => {
+					if (station === 'gather') return 0;
+					const { name, level } = parseStation(station);
+					const info = stationInfo[name];
+					if (!info) {
+						console.warn(`WARNING: unknown station "${station}"`);
+						return 0;
+					}
+					const tiers = [biomeTier(info.biome)];
+					for (let upgrade = 2; upgrade <= level; upgrade++) tiers.push(biomeTier(cauldronUpgrades[upgrade]?.biome ?? ''));
+					return Math.max(...tiers);
+				};
+				for (const food of Object.values(data.food)) {
+					const resourceTiers: number[] = [];
+					for (const resource of Object.keys(food.resources)) {
+						const tier = resourceTier.get(resource);
+						if (tier === undefined) console.warn(`WARNING: "${food.name}" uses "${resource}", which is not in resourceTiers`);
+						else resourceTiers.push(tier);
+					}
+					const stationTiers = splitStations(food.stations).map(stationTier);
+					const known = [...resourceTiers, ...stationTiers].filter((tier) => tier > 0);
+					if (known.length === 0) continue;
+					const tier = Math.max(...known);
+					if (tier !== food.tier) {
+						console.warn(`Tier of "${food.name}": ${food.tier} in the CSV, ${tier} calculated (resources ${Math.max(0, ...resourceTiers)}, stations ${Math.max(0, ...stationTiers)})`);
+					}
+					food.tier = tier;
+				}
+
 				//console.log(data);
 				const outputFile = path.join(__dirname, '../src/assets/valheim-food.json');
 				fs.writeFileSync(outputFile, JSON.stringify(data, null, 2));

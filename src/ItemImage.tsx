@@ -2,7 +2,7 @@ import {Tooltip} from '@mui/material'
 import {Fragment} from 'react'
 import {formatNumber} from './foodStats.ts'
 import {imageUrl} from './images.ts'
-import {tierNote, type ResourceTiers} from './resourceTiers.ts'
+import {biomeNote, type ResourceTiers} from './resourceTiers.ts'
 
 /** Image of a food or resource, or nothing if there is no image for that name. */
 export function ItemImage({name}: { name: string }) {
@@ -13,7 +13,7 @@ export function ItemImage({name}: { name: string }) {
 /**
  * One image plus amount (rounded to 2 decimals) per resource, e.g. in the Foods grid and the Graph tab's stats table;
  * the name shows on hover (in the same gray tooltip as the station pills, see StationTooltip.tsx) unless `nameTooltips`
- * is false (e.g. when the cell has a tooltip of its own), followed by the resource's tier when `resourceTiers` is given.
+ * is false (e.g. when the cell has a tooltip of its own), followed by the resource's biome when `resourceTiers` is given.
  * With `onResourceClick`, each resource can be clicked (e.g. to filter on it).
  */
 export function ResourceAmounts({resources, nameTooltips = true, resourceTiers, onResourceClick}: {
@@ -34,7 +34,7 @@ export function ResourceAmounts({resources, nameTooltips = true, resourceTiers, 
 					</span>
 				)
 				return nameTooltips ? (
-					<Tooltip key={resource} title={resource + tierNote(resource, resourceTiers)} enterDelay={300} arrow>
+					<Tooltip key={resource} title={resource + biomeNote(resource, resourceTiers)} enterDelay={300} arrow>
 						{item}
 					</Tooltip>
 				) : (
