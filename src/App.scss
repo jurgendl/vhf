@@ -243,3 +243,77 @@ $stat-colors: (
   font-weight: 500;
   line-height: 1.4545em;
 }
+
+// The dropdowns of the Foods grid's filters (the NativeSelects in gridFilters.tsx) use the customizable select:
+// `appearance: base-select` (Chrome 135+) turns the list into a normal element that can be styled, here with
+// more room around the labels and a line on the left of the chosen one. Browsers without it keep their own dropdown.
+// The colours are variables on <body> (set from the light/dark toggle, see data-ag-theme-mode above), which the list inherits.
+body {
+  --select-list-bg: #fff;
+  --select-list-color: rgba(0, 0, 0, 0.87);
+  --select-list-border: rgba(0, 0, 0, 0.2);
+  --select-list-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --select-list-hover: rgba(0, 0, 0, 0.06);
+  --select-list-chosen: rgba(25, 118, 210, 0.1);
+  --select-list-accent: #1976d2;
+}
+
+[data-ag-theme-mode='dark'] {
+  --select-list-bg: #2b2b2b;
+  --select-list-color: #fff;
+  --select-list-border: rgba(255, 255, 255, 0.2);
+  --select-list-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --select-list-hover: rgba(255, 255, 255, 0.08);
+  --select-list-chosen: rgba(144, 202, 249, 0.16);
+  --select-list-accent: #90caf9;
+}
+
+@supports (appearance: base-select) {
+  // `select.` and `:not([multiple])` make this win over MUI's own `appearance: none` and option colour for these selects,
+  // which have the same specificity (or one level more, for the options) and come later.
+  select.MuiNativeSelect-select:not([multiple]) {
+    appearance: base-select;
+
+    // MUI draws its own arrow.
+    &::picker-icon {
+      display: none;
+    }
+
+    &::picker(select) {
+      appearance: base-select;
+      margin-top: 4px;
+      padding: 4px;
+      border: 1px solid var(--select-list-border);
+      border-radius: 8px;
+      background: var(--select-list-bg);
+      color: var(--select-list-color);
+      box-shadow: var(--select-list-shadow);
+    }
+
+    option {
+      padding: 8px 16px 8px 12px;
+      // The line is always there (transparent) so the labels don't move when one is chosen.
+      border-left: 3px solid transparent;
+      border-radius: 0 6px 6px 0;
+      // Not the browser's own option colour, which differs from the list's and shows in the rounded corners.
+      background: transparent;
+      cursor: pointer;
+
+      &:hover,
+      &:focus {
+        background: var(--select-list-hover);
+      }
+
+      &:checked {
+        border-left-color: var(--select-list-accent);
+        background: var(--select-list-chosen);
+        font-weight: 600;
+      }
+
+      // The line replaces the check mark.
+      &::checkmark {
+        display: none;
+      }
+    }
+  }
+}
