@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "clean": "node scripts/clean.cjs",
     "csv2json": "node scripts/vhdata-csv2json.cts",
+    "check-json": "node scripts/check-food-json.cts",
     "images2css": "node scripts/images-to-css.cts"
   },
   "dependencies": {
