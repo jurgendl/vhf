@@ -273,6 +273,10 @@ body {
   // which have the same specificity (or one level more, for the options) and come later.
   select.MuiNativeSelect-select:not([multiple]) {
     appearance: base-select;
+    // A label that doesn't fit (the filter row is narrow) is cut off like in the browser's own select,
+    // instead of running under MUI's arrow.
+    overflow: clip;
+    overflow-clip-margin: content-box;
 
     // MUI draws its own arrow.
     &::picker-icon {
