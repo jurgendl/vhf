@@ -23,7 +23,7 @@ import {
 	createTheme,
 } from '@mui/material'
 import type {AgGridReact} from 'ag-grid-react'
-import {type ReactNode, useEffect, useMemo, useRef, useState} from 'react'
+import {type CSSProperties, type ReactNode, useEffect, useMemo, useRef, useState} from 'react'
 import './App.scss'
 import {FoodChart} from './FoodChart.tsx'
 import {loadFoodData} from './foodData.ts'
@@ -94,6 +94,28 @@ function TabLabel({label, pill}: { label: string; pill?: ReactNode }) {
 			{label}
 			{pill}
 		</Box>
+	)
+}
+
+/**
+ * A labelled switch placed among the tabs. `Tabs` gives each of its children the props of a tab (`fullWidth`, `indicator`,
+ * `selected`, `selectionFollowsFocus`, `onChange`, `textColor` and `value`); a plain `FormControlLabel` would pass them on
+ * to its DOM element, which React warns about. So this takes only the props it needs and drops the rest. It is `onToggle`
+ * and not `onChange` because `Tabs` overwrites `onChange` with its own handler.
+ */
+function TabSwitch({label, className, checked, onToggle, style}: {
+	label: string
+	className: string
+	checked: boolean
+	onToggle: (checked: boolean) => void
+	style?: CSSProperties
+}) {
+	return (
+		<FormControlLabel
+			label={label}
+			style={style}
+			control={<Switch className={className} checked={checked} onChange={(e) => onToggle(e.target.checked)}/>}
+		/>
 	)
 }
 
@@ -198,29 +220,14 @@ function FoodApp({data, themeMode, onThemeModeChange}: FoodAppProps) {
 								     />
 							     }
 							/>
-							<FormControlLabel
+							<TabSwitch
 								label="Mead"
-								style={{
-									marginLeft: '10px',
-								}}
-								control={
-									<Switch
-										className="type-switch-mead"
-										checked={showMead}
-										onChange={(e) => setShowMead(e.target.checked)}
-									/>
-								}
+								className="type-switch-mead"
+								checked={showMead}
+								onToggle={setShowMead}
+								style={{marginLeft: '10px'}}
 							/>
-							<FormControlLabel
-								label="Feast"
-								control={
-									<Switch
-										className="type-switch-feast"
-										checked={showFeast}
-										onChange={(e) => setShowFeast(e.target.checked)}
-									/>
-								}
-							/>
+							<TabSwitch label="Feast" className="type-switch-feast" checked={showFeast} onToggle={setShowFeast}/>
 							<Tab value="graph"
 							     label={
 								     <TabLabel
