@@ -266,7 +266,8 @@ export function FoodGrid({
 				headerTooltip: 'Type',
 				width: 110,
 				cellRenderer: TypeCell,
-				...multiChoiceFilter(distinct(allFoods, (f) => f.type), (f) => f.type),
+				// The cell shows the type capitalized (see `.food-type-chip` in App.scss), so the filter does too.
+				...multiChoiceFilter(distinct(allFoods, (f) => f.type), (f) => f.type, capitalizeWords),
 			},
 			{
 				field: 'starred',

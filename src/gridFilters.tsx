@@ -116,8 +116,15 @@ export function tierFilter(tiers: readonly ChoiceOption<number>[]): FilterColDef
 	return columnFilter(TierControl, (food, {op, tier}) => (op === 'eq' ? food.tier === tier : food.tier <= tier))
 }
 
-/** Tick any of the `values`; a row passes when its `valueOf(food)` is one of the ticked ones. No ticks = all rows. */
-export function multiChoiceFilter(values: readonly string[], valueOf: (food: Food) => string): FilterColDef {
+/**
+ * Tick any of the `values`; a row passes when its `valueOf(food)` is one of the ticked ones. No ticks = all rows.
+ * `label` is how a value is shown, so it can match the column's own text (the filter model keeps the value as is).
+ */
+export function multiChoiceFilter(
+	values: readonly string[],
+	valueOf: (food: Food) => string,
+	label: (value: string) => string = (value) => value,
+): FilterColDef {
 	const toModel = (picked: string[]) => (picked.length === 0 ? null : picked)
 
 	/** Compact dropdown with a checkbox per value, for the floating filter row. */
@@ -130,12 +137,12 @@ export function multiChoiceFilter(values: readonly string[], valueOf: (food: Foo
 				variant="standard"
 				value={model ?? []}
 				onChange={(e) => onModelChange(toModel(e.target.value as string[]))}
-				renderValue={(picked) => (picked.length === 0 ? 'All' : picked.join(', '))}
+				renderValue={(picked) => (picked.length === 0 ? 'All' : picked.map(label).join(', '))}
 			>
 				{values.map((value) => (
 					<MenuItem key={value} value={value} dense>
 						<Checkbox size="small" checked={model?.includes(value) ?? false} />
-						<ListItemText primary={value} />
+						<ListItemText primary={label(value)} />
 					</MenuItem>
 				))}
 			</Select>
@@ -150,7 +157,7 @@ export function multiChoiceFilter(values: readonly string[], valueOf: (food: Foo
 				{values.map((value) => (
 					<FormControlLabel
 						key={value}
-						label={value}
+						label={label(value)}
 						control={
 							<Checkbox
 								size="small"
