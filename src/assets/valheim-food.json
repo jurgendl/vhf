@@ -89,8 +89,6 @@
       "poteitr",
       "kale",
       "oats",
-      "oat flour",
-      "oat milk",
       "seal blubber",
       "ice",
       "fiery spice powder"
@@ -109,7 +107,6 @@
       "durationInMinutes": 10,
       "resources": {
         "raspberries": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -126,7 +123,6 @@
       "durationInMinutes": 15,
       "resources": {
         "honey": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -143,7 +139,6 @@
       "durationInMinutes": 20,
       "resources": {
         "neck tail": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -160,7 +155,6 @@
       "durationInMinutes": 20,
       "resources": {
         "boar meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -177,7 +171,6 @@
       "durationInMinutes": 20,
       "resources": {
         "deer meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -194,7 +187,6 @@
       "durationInMinutes": 15,
       "resources": {
         "mushroom": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -211,7 +203,6 @@
       "durationInMinutes": 10,
       "resources": {
         "yellow mushroom": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -228,7 +219,6 @@
       "durationInMinutes": 10,
       "resources": {
         "blueberries": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -245,7 +235,6 @@
       "durationInMinutes": 15,
       "resources": {
         "carrot": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -262,12 +251,10 @@
       "durationInMinutes": 30,
       "resources": {
         "honey": {
-          "formula": "0.5",
-          "amount": 0.5
+          "formula": "1/2"
         },
         "boar meat": {
-          "formula": "0.5",
-          "amount": 0.5
+          "formula": "1/2"
         }
       }
     },
@@ -283,11 +270,9 @@
       "durationInMinutes": 25,
       "resources": {
         "mushroom": {
-          "formula": "1",
           "amount": 1
         },
         "carrot": {
-          "formula": "3",
           "amount": 3
         }
       }
@@ -304,12 +289,10 @@
       "durationInMinutes": 20,
       "resources": {
         "raspberries": {
-          "formula": "2",
-          "amount": 2
+          "formula": "8/4"
         },
         "blueberries": {
-          "formula": "1.5",
-          "amount": 1.5
+          "formula": "6/4"
         }
       }
     },
@@ -325,15 +308,12 @@
       "durationInMinutes": 25,
       "resources": {
         "deer meat": {
-          "formula": "1",
           "amount": 1
         },
         "blueberries": {
-          "formula": "1",
           "amount": 1
         },
         "carrot": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -350,15 +330,12 @@
       "durationInMinutes": 25,
       "resources": {
         "neck tail": {
-          "formula": "1",
           "amount": 1
         },
         "boar meat": {
-          "formula": "1",
           "amount": 1
         },
         "carrot": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -375,7 +352,6 @@
       "durationInMinutes": 20,
       "resources": {
         "bear meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -390,20 +366,16 @@
       "durationInMinutes": 0.17,
       "resources": {
         "raspberries": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "honey": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "dandelion": {
-          "formula": "1",
-          "amount": 1
+          "formula": "1/6"
         },
         "blueberries": {
-          "formula": "5",
-          "amount": 5
+          "formula": "5/6"
         }
       }
     },
@@ -416,16 +388,13 @@
       "durationInMinutes": 0.03,
       "resources": {
         "raspberries": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "honey": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "yellow mushroom": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         }
       }
     },
@@ -438,20 +407,16 @@
       "durationInMinutes": 10,
       "resources": {
         "honey": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "neck tail": {
-          "formula": "1",
-          "amount": 1
+          "formula": "1/6"
         },
         "coal": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "thistle": {
-          "formula": "5",
-          "amount": 5
+          "formula": "5/6"
         }
       }
     },
@@ -464,16 +429,13 @@
       "durationInMinutes": 0.17,
       "resources": {
         "raspberries": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "honey": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "blueberries": {
-          "formula": "5",
-          "amount": 5
+          "formula": "5/6"
         }
       }
     },
@@ -489,15 +451,12 @@
       "durationInMinutes": 30,
       "resources": {
         "bear meat": {
-          "formula": "1",
           "amount": 1
         },
         "blueberries": {
-          "formula": "1",
           "amount": 1
         },
         "carrot": {
-          "formula": "2",
           "amount": 2
         }
       }
@@ -514,7 +473,6 @@
       "durationInMinutes": 20,
       "resources": {
         "fish": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -531,28 +489,22 @@
       "durationInMinutes": 50,
       "resources": {
         "raspberries": {
-          "formula": "3.2",
-          "amount": 3.2
-        },
-        "deer meat": {
-          "formula": "0.3",
-          "amount": 0.3
+          "formula": "(8/4*4)/10"
         },
         "blueberries": {
-          "formula": "2.7",
-          "amount": 2.7
+          "formula": "((6/4*4)+(3*1))/10"
+        },
+        "deer meat": {
+          "formula": "(3*1)/10"
         },
         "carrot": {
-          "formula": "0.3",
-          "amount": 0.3
+          "formula": "(3*1)/10"
         },
         "thistle": {
-          "formula": "0.5",
-          "amount": 0.5
+          "formula": "5/10"
         },
         "woodland herb blend": {
-          "formula": "0.1",
-          "amount": 0.1
+          "formula": "1/10"
         }
       }
     },
@@ -568,11 +520,9 @@
       "durationInMinutes": 25,
       "resources": {
         "boar meat": {
-          "formula": "1",
           "amount": 1
         },
         "turnip": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -589,15 +539,12 @@
       "durationInMinutes": 20,
       "resources": {
         "raspberries": {
-          "formula": "2",
           "amount": 2
         },
         "blueberries": {
-          "formula": "2",
           "amount": 2
         },
         "ooze": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -614,16 +561,13 @@
       "durationInMinutes": 25,
       "resources": {
         "boar meat": {
-          "formula": "0.25",
-          "amount": 0.25
+          "formula": "1/4"
         },
         "thistle": {
-          "formula": "0.25",
-          "amount": 0.25
+          "formula": "1/4"
         },
         "entrails": {
-          "formula": "1",
-          "amount": 1
+          "formula": "4/4"
         }
       }
     },
@@ -639,15 +583,12 @@
       "durationInMinutes": 20,
       "resources": {
         "honey": {
-          "formula": "1",
           "amount": 1
         },
         "turnip": {
-          "formula": "1",
           "amount": 1
         },
         "bloodbag": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -664,7 +605,6 @@
       "durationInMinutes": 25,
       "resources": {
         "serpent meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -681,15 +621,12 @@
       "durationInMinutes": 30,
       "resources": {
         "honey": {
-          "formula": "2",
           "amount": 2
         },
         "mushroom": {
-          "formula": "1",
           "amount": 1
         },
         "serpent meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -706,20 +643,16 @@
       "durationInMinutes": 50,
       "resources": {
         "boar meat": {
-          "formula": "0.5",
-          "amount": 0.5
+          "formula": "5/10"
         },
         "deer meat": {
-          "formula": "0.2",
-          "amount": 0.2
+          "formula": "5/10"
         },
         "dandelion": {
-          "formula": "0.4",
-          "amount": 0.4
+          "formula": "4/10"
         },
         "woodland herb blend": {
-          "formula": "0.1",
-          "amount": 0.1
+          "formula": "1/10"
         }
       }
     },
@@ -734,29 +667,23 @@
       "hpPerSecond": 3,
       "durationInMinutes": 50,
       "resources": {
+        "turnip": {
+          "formula": "2*3/10"
+        },
         "boar meat": {
-          "formula": "1",
-          "amount": 1
+          "formula": "((2*1)+(8*1/4))/10"
         },
         "thistle": {
-          "formula": "0.8",
-          "amount": 0.8
-        },
-        "turnip": {
-          "formula": "0.6",
-          "amount": 0.6
+          "formula": "(8*1/4)/10"
         },
         "entrails": {
-          "formula": "3.2",
-          "amount": 3.2
+          "formula": "(8*4/4)/10"
         },
         "bloodbag": {
-          "formula": "0.4",
-          "amount": 0.4
+          "formula": "4/10"
         },
         "woodland herb blend": {
-          "formula": "0.1",
-          "amount": 0.1
+          "formula": "1/10"
         }
       }
     },
@@ -772,20 +699,16 @@
       "durationInMinutes": 50,
       "resources": {
         "fish": {
-          "formula": "0.5",
-          "amount": 0.5
+          "formula": "5/10"
         },
         "thistle": {
-          "formula": "0.4",
-          "amount": 0.4
+          "formula": "4/10"
         },
         "serpent meat": {
-          "formula": "0.2",
-          "amount": 0.2
+          "formula": "2/10"
         },
         "seafarer's herbs": {
-          "formula": "0.1",
-          "amount": 0.1
+          "formula": "1/10"
         }
       }
     },
@@ -798,20 +721,16 @@
       "durationInMinutes": 10,
       "resources": {
         "honey": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "greydwarf eye": {
-          "formula": "1",
-          "amount": 1
+          "formula": "1/6"
         },
         "thistle": {
-          "formula": "5",
-          "amount": 5
+          "formula": "5/6"
         },
         "bloodbag": {
-          "formula": "2",
-          "amount": 2
+          "formula": "2/6"
         }
       }
     },
@@ -825,20 +744,16 @@
       "durationInMinutes": 0.17,
       "resources": {
         "raspberries": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "honey": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "dandelion": {
-          "formula": "1",
-          "amount": 1
+          "formula": "1/6"
         },
         "bloodbag": {
-          "formula": "4",
-          "amount": 4
+          "formula": "4/6"
         }
       }
     },
@@ -851,16 +766,13 @@
       "durationInMinutes": 0.333,
       "resources": {
         "mushroom": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "yellow mushroom": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "toadstool": {
-          "formula": "1",
-          "amount": 1
+          "formula": "1/6"
         }
       }
     },
@@ -873,16 +785,13 @@
       "durationInMinutes": 10,
       "resources": {
         "honey": {
-          "formula": "1.66",
-          "amount": 1.66
+          "formula": "10/6"
         },
         "blueberries": {
-          "formula": "1.66",
-          "amount": 1.66
+          "formula": "10/6"
         },
         "cured squirrel hamstring": {
-          "formula": "0.16",
-          "amount": 0.16
+          "formula": "1/6"
         }
       }
     },
@@ -895,16 +804,13 @@
       "durationInMinutes": 5,
       "resources": {
         "dandelion": {
-          "formula": "1.66",
-          "amount": 1.66
+          "formula": "10/6"
         },
         "perch": {
-          "formula": "0.33",
-          "amount": 0.33
+          "formula": "2/6"
         },
         "fresh seaweed": {
-          "formula": "0.16",
-          "amount": 0.16
+          "formula": "1/6"
         }
       }
     },
@@ -917,16 +823,13 @@
       "durationInMinutes": 5,
       "resources": {
         "honey": {
-          "formula": "1.66",
-          "amount": 1.66
+          "formula": "10/6"
         },
         "trollfish": {
-          "formula": "0.33",
-          "amount": 0.33
+          "formula": "2/6"
         },
         "powdered dragon eggshells": {
-          "formula": "0.16",
-          "amount": 0.16
+          "formula": "1/6"
         }
       }
     },
@@ -942,7 +845,6 @@
       "durationInMinutes": 15,
       "resources": {
         "onion": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -959,7 +861,6 @@
       "durationInMinutes": 20,
       "resources": {
         "onion": {
-          "formula": "3",
           "amount": 3
         }
       }
@@ -976,7 +877,6 @@
       "durationInMinutes": 20,
       "resources": {
         "wolf meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -993,12 +893,10 @@
       "durationInMinutes": 30,
       "resources": {
         "honey": {
-          "formula": "0.5",
-          "amount": 0.5
+          "formula": "1/2"
         },
         "wolf meat": {
-          "formula": "0.5",
-          "amount": 0.5
+          "formula": "1/2"
         }
       }
     },
@@ -1014,15 +912,12 @@
       "durationInMinutes": 25,
       "resources": {
         "mushroom": {
-          "formula": "2",
           "amount": 2
         },
         "onion": {
-          "formula": "1",
           "amount": 1
         },
         "wolf meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1039,11 +934,9 @@
       "durationInMinutes": 25,
       "resources": {
         "greydwarf eye": {
-          "formula": "3",
           "amount": 3
         },
         "freeze gland": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1060,24 +953,19 @@
       "durationInMinutes": 50,
       "resources": {
         "mushroom": {
-          "formula": "0.4",
-          "amount": 0.4
+          "formula": "2*2/10"
         },
         "carrot": {
-          "formula": "0.4",
-          "amount": 0.4
+          "formula": "4/10"
         },
         "onion": {
-          "formula": "1.1",
-          "amount": 1.1
+          "formula": "((2*1)+(3*3))/10"
         },
         "wolf meat": {
-          "formula": "0.2",
-          "amount": 0.2
+          "formula": "2*1/10"
         },
         "mountain peak pepper": {
-          "formula": "0.1",
-          "amount": 0.1
+          "formula": "1/10"
         }
       }
     },
@@ -1090,16 +978,13 @@
       "durationInMinutes": 10,
       "resources": {
         "carrot": {
-          "formula": "1.66",
-          "amount": 1.66
+          "formula": "10/6"
         },
         "pungent pebbles": {
-          "formula": "0.16",
-          "amount": 0.16
+          "formula": "1/6"
         },
         "onion": {
-          "formula": "0.83",
-          "amount": 0.83
+          "formula": "5/6"
         }
       }
     },
@@ -1115,7 +1000,6 @@
       "durationInMinutes": 15,
       "resources": {
         "cloudberries": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1132,7 +1016,6 @@
       "durationInMinutes": 20,
       "resources": {
         "lox meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1149,11 +1032,9 @@
       "durationInMinutes": 25,
       "resources": {
         "fish": {
-          "formula": "2",
           "amount": 2
         },
         "barley": {
-          "formula": "4",
           "amount": 4
         }
       }
@@ -1170,15 +1051,12 @@
       "durationInMinutes": 30,
       "resources": {
         "cloudberries": {
-          "formula": "2",
           "amount": 2
         },
         "lox meat": {
-          "formula": "2",
           "amount": 2
         },
         "barley": {
-          "formula": "4",
           "amount": 4
         }
       }
@@ -1195,15 +1073,12 @@
       "durationInMinutes": 30,
       "resources": {
         "thistle": {
-          "formula": "2",
           "amount": 2
         },
         "bloodbag": {
-          "formula": "2",
           "amount": 2
         },
         "barley": {
-          "formula": "4",
           "amount": 4
         }
       }
@@ -1220,7 +1095,6 @@
       "durationInMinutes": 25,
       "resources": {
         "barley": {
-          "formula": "5",
           "amount": 5
         }
       }
@@ -1237,20 +1111,16 @@
       "durationInMinutes": 50,
       "resources": {
         "cloudberries": {
-          "formula": "0.9",
-          "amount": 0.9
+          "formula": "((2*2)+(5))/10"
         },
         "lox meat": {
-          "formula": "0.4",
-          "amount": 0.4
+          "formula": "2*2/10"
         },
         "barley": {
-          "formula": "3.8",
-          "amount": 3.8
+          "formula": "((2*4)+(3*10/2))/10"
         },
         "grasslands herbalist harvest": {
-          "formula": "0.1",
-          "amount": 0.1
+          "formula": "1/10"
         }
       }
     },
@@ -1263,12 +1133,10 @@
       "durationInMinutes": 10,
       "resources": {
         "cloudberries": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "barley": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         }
       }
     },
@@ -1281,16 +1149,13 @@
       "durationInMinutes": 0.03,
       "resources": {
         "raspberries": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "yellow mushroom": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "cloudberries": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         }
       }
     },
@@ -1303,16 +1168,13 @@
       "durationInMinutes": 10,
       "resources": {
         "fragrant bundle": {
-          "formula": "0.16",
-          "amount": 0.16
+          "formula": "1/6"
         },
         "cloudberries": {
-          "formula": "1.66",
-          "amount": 1.66
+          "formula": "10/6"
         },
         "grouper": {
-          "formula": "0.5",
-          "amount": 0.5
+          "formula": "3/6"
         }
       }
     },
@@ -1328,7 +1190,6 @@
       "durationInMinutes": 20,
       "resources": {
         "egg": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1345,7 +1206,6 @@
       "durationInMinutes": 20,
       "resources": {
         "chicken meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1363,7 +1223,6 @@
       "durationInMinutes": 15,
       "resources": {
         "magecap": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1380,7 +1239,6 @@
       "durationInMinutes": 15,
       "resources": {
         "jotun puffs": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1397,7 +1255,6 @@
       "durationInMinutes": 15,
       "resources": {
         "royal jelly": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1414,7 +1271,6 @@
       "durationInMinutes": 20,
       "resources": {
         "seeker meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1431,7 +1287,6 @@
       "durationInMinutes": 20,
       "resources": {
         "hare meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1448,15 +1303,12 @@
       "durationInMinutes": 30,
       "resources": {
         "lox meat": {
-          "formula": "1",
           "amount": 1
         },
         "seeker meat": {
-          "formula": "1",
           "amount": 1
         },
         "hare meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1473,16 +1325,13 @@
       "durationInMinutes": 30,
       "resources": {
         "honey": {
-          "formula": "3",
           "amount": 3
         },
         "chicken meat": {
-          "formula": "1",
           "amount": 1
         },
         "jotun puffs": {
-          "formula": "1",
-          "amount": 1
+          "amount": 2
         }
       }
     },
@@ -1498,15 +1347,12 @@
       "durationInMinutes": 25,
       "resources": {
         "carrot": {
-          "formula": "2",
           "amount": 2
         },
         "jotun puffs": {
-          "formula": "3",
           "amount": 3
         },
         "hare meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1523,16 +1369,13 @@
       "durationInMinutes": 25,
       "resources": {
         "onion": {
-          "formula": "1",
-          "amount": 1
+          "formula": "3/3"
         },
         "cloudberries": {
-          "formula": "1",
-          "amount": 1
+          "formula": "3/3"
         },
         "jotun puffs": {
-          "formula": "1",
-          "amount": 1
+          "formula": "3/3"
         }
       }
     },
@@ -1548,11 +1391,9 @@
       "durationInMinutes": 25,
       "resources": {
         "egg": {
-          "formula": "3",
           "amount": 3
         },
         "jotun puffs": {
-          "formula": "3",
           "amount": 3
         }
       }
@@ -1569,11 +1410,9 @@
       "durationInMinutes": 30,
       "resources": {
         "barley": {
-          "formula": "10",
-          "amount": 10
+          "formula": "2*10/2"
         },
         "anglerfish": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1591,15 +1430,12 @@
       "durationInMinutes": 25,
       "resources": {
         "turnip": {
-          "formula": "2",
           "amount": 2
         },
         "magecap": {
-          "formula": "3",
           "amount": 3
         },
         "blood clot": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1617,15 +1453,12 @@
       "durationInMinutes": 25,
       "resources": {
         "barley": {
-          "formula": "3",
           "amount": 3
         },
         "sap": {
-          "formula": "4",
           "amount": 4
         },
         "royal jelly": {
-          "formula": "2",
           "amount": 2
         }
       }
@@ -1643,16 +1476,13 @@
       "durationInMinutes": 30,
       "resources": {
         "magecap": {
-          "formula": "1",
-          "amount": 1
+          "formula": "2/2"
         },
         "seeker meat": {
-          "formula": "1",
-          "amount": 1
+          "formula": "2/2"
         },
         "royal jelly": {
-          "formula": "1",
-          "amount": 1
+          "formula": "2/2"
         }
       }
     },
@@ -1668,37 +1498,29 @@
       "hpPerSecond": 5,
       "durationInMinutes": 50,
       "resources": {
-        "carrot": {
-          "formula": "0.2",
-          "amount": 0.2
+        "seeker meat": {
+          "formula": "3/10"
         },
-        "barley": {
-          "formula": "0.3",
-          "amount": 0.3
+        "carrot": {
+          "formula": "2/10"
         },
         "jotun puffs": {
-          "formula": "0.3",
-          "amount": 0.3
-        },
-        "seeker meat": {
-          "formula": "0.3",
-          "amount": 0.3
+          "formula": "3/10"
         },
         "hare meat": {
-          "formula": "0.1",
-          "amount": 0.1
-        },
-        "sap": {
-          "formula": "0.4",
-          "amount": 0.4
+          "formula": "1/10"
         },
         "royal jelly": {
-          "formula": "0.2",
-          "amount": 0.2
+          "formula": "2/10"
+        },
+        "barley": {
+          "formula": "3/10"
+        },
+        "sap": {
+          "formula": "1/10"
         },
         "herbs of the hidden hills": {
-          "formula": "0.1",
-          "amount": 0.1
+          "formula": "1/10"
         }
       }
     },
@@ -1711,16 +1533,13 @@
       "durationInMinutes": 5,
       "resources": {
         "cloudberries": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "jotun puffs": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
-        "blood clot": {
-          "formula": "10",
-          "amount": 10
+        "sap": {
+          "formula": "10/6"
         }
       }
     },
@@ -1734,16 +1553,13 @@
       "durationInMinutes": 0.17,
       "resources": {
         "honey": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "blood clot": {
-          "formula": "4",
-          "amount": 4
+          "formula": "4/6"
         },
         "royal jelly": {
-          "formula": "5",
-          "amount": 5
+          "formula": "5/6"
         }
       }
     },
@@ -1756,20 +1572,16 @@
       "durationInMinutes": 0.17,
       "resources": {
         "honey": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "magecap": {
-          "formula": "5",
-          "amount": 5
+          "formula": "5/6"
         },
         "jotun puffs": {
-          "formula": "2",
-          "amount": 2
+          "formula": "2/6"
         },
         "sap": {
-          "formula": "5",
-          "amount": 5
+          "formula": "5/6"
         }
       }
     },
@@ -1782,16 +1594,13 @@
       "durationInMinutes": 10,
       "resources": {
         "feathers": {
-          "formula": "0.83",
-          "amount": 0.83
+          "formula": "5/6"
         },
         "magecap": {
-          "formula": "0.83",
-          "amount": 0.83
+          "formula": "5/6"
         },
         "scale hide": {
-          "formula": "0.33",
-          "amount": 0.33
+          "formula": "2/6"
         }
       }
     },
@@ -1807,7 +1616,6 @@
       "durationInMinutes": 15,
       "resources": {
         "fiddlehead": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1824,7 +1632,6 @@
       "durationInMinutes": 15,
       "resources": {
         "smoke puff": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1842,7 +1649,6 @@
       "durationInMinutes": 15,
       "resources": {
         "vineberry cluster": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1859,7 +1665,6 @@
       "durationInMinutes": 20,
       "resources": {
         "asksvin tail": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1876,7 +1681,6 @@
       "durationInMinutes": 20,
       "resources": {
         "volture meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1893,7 +1697,6 @@
       "durationInMinutes": 25,
       "resources": {
         "bonemaw meat": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1910,15 +1713,12 @@
       "durationInMinutes": 25,
       "resources": {
         "smoke puff": {
-          "formula": "1",
           "amount": 1
         },
         "vineberry cluster": {
-          "formula": "2",
           "amount": 2
         },
         "asksvin tail": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1935,15 +1735,12 @@
       "durationInMinutes": 25,
       "resources": {
         "fiddlehead": {
-          "formula": "1",
           "amount": 1
         },
         "volture meat": {
-          "formula": "1",
           "amount": 1
         },
         "asksvin tail": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -1960,15 +1757,12 @@
       "durationInMinutes": 30,
       "resources": {
         "barley": {
-          "formula": "4",
           "amount": 4
         },
         "vineberry cluster": {
-          "formula": "2",
           "amount": 2
         },
         "asksvin tail": {
-          "formula": "2",
           "amount": 2
         }
       }
@@ -1985,15 +1779,12 @@
       "durationInMinutes": 25,
       "resources": {
         "honey": {
-          "formula": "1",
           "amount": 1
         },
         "fiddlehead": {
-          "formula": "1",
           "amount": 1
         },
         "vineberry cluster": {
-          "formula": "3",
           "amount": 3
         }
       }
@@ -2010,15 +1801,12 @@
       "durationInMinutes": 25,
       "resources": {
         "onion": {
-          "formula": "3",
           "amount": 3
         },
         "jotun puffs": {
-          "formula": "3",
           "amount": 3
         },
         "fiddlehead": {
-          "formula": "3",
           "amount": 3
         }
       }
@@ -2035,15 +1823,12 @@
       "durationInMinutes": 30,
       "resources": {
         "barley": {
-          "formula": "4",
           "amount": 4
         },
         "vineberry cluster": {
-          "formula": "2",
           "amount": 2
         },
         "volture egg": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -2061,15 +1846,12 @@
       "durationInMinutes": 25,
       "resources": {
         "sap": {
-          "formula": "3",
           "amount": 3
         },
         "fiddlehead": {
-          "formula": "2",
           "amount": 2
         },
         "vineberry cluster": {
-          "formula": "2",
           "amount": 2
         }
       }
@@ -2087,19 +1869,15 @@
       "durationInMinutes": 25,
       "resources": {
         "magecap": {
-          "formula": "2",
           "amount": 2
         },
         "sap": {
-          "formula": "4",
           "amount": 4
         },
         "smoke puff": {
-          "formula": "2",
           "amount": 2
         },
         "vineberry cluster": {
-          "formula": "2",
           "amount": 2
         }
       }
@@ -2117,19 +1895,15 @@
       "durationInMinutes": 30,
       "resources": {
         "magecap": {
-          "formula": "2",
           "amount": 2
         },
         "sap": {
-          "formula": "3",
           "amount": 3
         },
         "fiddlehead": {
-          "formula": "2",
           "amount": 2
         },
         "smoke puff": {
-          "formula": "2",
           "amount": 2
         }
       }
@@ -2147,28 +1921,22 @@
       "durationInMinutes": 50,
       "resources": {
         "onion": {
-          "formula": "0.6",
-          "amount": 0.6
+          "formula": "2*3/10"
         },
         "jotun puffs": {
-          "formula": "0.6",
-          "amount": 0.6
+          "formula": "2*3/10"
         },
         "fiddlehead": {
-          "formula": "0.6",
-          "amount": 0.6
+          "formula": "2*3/10"
         },
         "vineberry cluster": {
-          "formula": "0.5",
-          "amount": 0.5
+          "formula": "5/10"
         },
         "asksvin tail": {
-          "formula": "0.3",
-          "amount": 0.3
+          "formula": "3/10"
         },
         "fiery spice powder": {
-          "formula": "0.1",
-          "amount": 0.1
+          "formula": "1/10"
         }
       }
     },
@@ -2181,16 +1949,13 @@
       "durationInMinutes": 5,
       "resources": {
         "magecap": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "sap": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "vineberry cluster": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         }
       }
     },
@@ -2203,16 +1968,13 @@
       "durationInMinutes": 5,
       "resources": {
         "sap": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "smoke puff": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         },
         "vineberry cluster": {
-          "formula": "10",
-          "amount": 10
+          "formula": "10/6"
         }
       }
     },
@@ -2229,15 +1991,12 @@
       "durationInMinutes": 25,
       "resources": {
         "moose meat": {
-          "formula": "1",
           "amount": 1
         },
         "lingonberries": {
-          "formula": "2",
           "amount": 2
         },
         "poteitr": {
-          "formula": "2",
           "amount": 2
         }
       }
@@ -2254,19 +2013,15 @@
       "durationInMinutes": 30,
       "resources": {
         "moose meat": {
-          "formula": "1",
           "amount": 1
         },
         "lingonberries": {
-          "formula": "2",
           "amount": 2
         },
         "kale": {
-          "formula": "2",
           "amount": 2
         },
-        "oat flour": {
-          "formula": "1",
+        "oats": {
           "amount": 1
         }
       }
@@ -2284,16 +2039,13 @@
       "durationInMinutes": 30,
       "resources": {
         "lingonberries": {
-          "formula": "2",
           "amount": 2
         },
         "oats": {
-          "formula": "2",
-          "amount": 2
+          "formula": "2+5"
         },
-        "oat milk": {
-          "formula": "1",
-          "amount": 1
+        "ice": {
+          "amount": 5
         }
       }
     },
@@ -2309,20 +2061,16 @@
       "durationInMinutes": 30,
       "resources": {
         "blueberries": {
-          "formula": "2",
           "amount": 2
         },
         "egg": {
-          "formula": "2",
           "amount": 2
         },
-        "oat flour": {
-          "formula": "2",
-          "amount": 2
+        "oats": {
+          "formula": "5+2"
         },
-        "oat milk": {
-          "formula": "1",
-          "amount": 1
+        "ice": {
+          "amount": 5
         }
       }
     },
@@ -2338,15 +2086,12 @@
       "durationInMinutes": 30,
       "resources": {
         "kale": {
-          "formula": "2",
           "amount": 2
         },
         "seal blubber": {
-          "formula": "2",
           "amount": 2
         },
         "ice": {
-          "formula": "2",
           "amount": 2
         }
       }
@@ -2364,15 +2109,12 @@
       "durationInMinutes": 25,
       "resources": {
         "fish": {
-          "formula": "1",
           "amount": 1
         },
         "poteitr": {
-          "formula": "1",
           "amount": 1
         },
         "kale": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -2389,11 +2131,9 @@
       "durationInMinutes": 25,
       "resources": {
         "moose meat": {
-          "formula": "1",
           "amount": 1
         },
         "kale": {
-          "formula": "2",
           "amount": 2
         }
       }
@@ -2411,19 +2151,15 @@
       "durationInMinutes": 25,
       "resources": {
         "poteitr": {
-          "formula": "1",
           "amount": 1
         },
         "kale": {
-          "formula": "2",
           "amount": 2
         },
-        "oat flour": {
-          "formula": "2",
+        "oats": {
           "amount": 2
         },
         "seal blubber": {
-          "formula": "1",
           "amount": 1
         }
       }
@@ -2441,19 +2177,15 @@
       "durationInMinutes": 30,
       "resources": {
         "moose meat": {
-          "formula": "1",
           "amount": 1
         },
         "lingonberries": {
-          "formula": "2",
           "amount": 2
         },
         "poteitr": {
-          "formula": "2",
           "amount": 2
         },
-        "oat flour": {
-          "formula": "2",
+        "oats": {
           "amount": 2
         }
       }
