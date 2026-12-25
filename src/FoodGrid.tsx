@@ -359,7 +359,7 @@ export function FoodGrid({
 				tooltipValueGetter: (p) =>
 					Object.entries(p.data?.resources ?? {})
 						.map(([resource, amount]) => `${capitalizeWords(resource)} ×${amount}${biomeNote(resource, resourceTiers)}`)
-						.join('\n') + '\n\nClick to set this resource a the Resource filter',
+						.join('\n') + '\n\nClick to set this resource a the Resources filter',
 			},
 		]
 	}, [data, resourceTiers])
