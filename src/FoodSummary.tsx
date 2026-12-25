@@ -12,7 +12,7 @@ import {
 	Tooltip,
 	Typography,
 } from '@mui/material'
-import {foodScore, formatNumber, requiredStations, totalResources, totalStats} from './foodStats.ts'
+import {foodScore, formatAmount, formatNumber, requiredStations, totalResources, totalStats} from './foodStats.ts'
 import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
 import {biomeLabel, type ResourceTiers} from './resourceTiers.ts'
 import {StationTooltip} from './StationTooltip.tsx'
@@ -142,7 +142,7 @@ export function FoodSummary({foods, tiers, resourceTiers}: FoodSummaryProps) {
 							<span className="food-name">{resource}</span>
 							{/* The resource's biome between brackets, e.g. "(Biome: Plains (5))"; nothing for a resource that isn't in `resourceTiers`. */}
 							{resourceTiers.has(resource) && <span>(Biome: {resourceTiers.get(resource)?.label})</span>}
-							<strong>×{formatNumber(amount)}</strong>
+							<strong>×{formatAmount(amount)}</strong>
 						</Paper>
 					))}
 				</Box>

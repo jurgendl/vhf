@@ -108,7 +108,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 10,
       "resources": {
-        "raspberries": 1
+        "raspberries": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "honey": {
@@ -122,7 +125,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 15,
       "resources": {
-        "honey": 1
+        "honey": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "grilled neck tail": {
@@ -136,7 +142,10 @@
       "hpPerSecond": 2,
       "durationInMinutes": 20,
       "resources": {
-        "neck tail": 1
+        "neck tail": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "cooked boar meat": {
@@ -150,7 +159,10 @@
       "hpPerSecond": 2,
       "durationInMinutes": 20,
       "resources": {
-        "boar meat": 1
+        "boar meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "cooked deer meat": {
@@ -164,7 +176,10 @@
       "hpPerSecond": 2,
       "durationInMinutes": 20,
       "resources": {
-        "deer meat": 1
+        "deer meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "mushroom": {
@@ -178,7 +193,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 15,
       "resources": {
-        "mushroom": 1
+        "mushroom": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "yellow mushroom": {
@@ -192,7 +210,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 10,
       "resources": {
-        "yellow mushroom": 1
+        "yellow mushroom": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "blueberries": {
@@ -206,7 +227,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 10,
       "resources": {
-        "blueberries": 1
+        "blueberries": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "carrot": {
@@ -220,7 +244,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 15,
       "resources": {
-        "carrot": 1
+        "carrot": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "boar jerky": {
@@ -234,8 +261,14 @@
       "hpPerSecond": 2,
       "durationInMinutes": 30,
       "resources": {
-        "honey": 0.5,
-        "boar meat": 0.5
+        "honey": {
+          "formula": "0.5",
+          "amount": 0.5
+        },
+        "boar meat": {
+          "formula": "0.5",
+          "amount": 0.5
+        }
       }
     },
     "carrot soup": {
@@ -249,8 +282,14 @@
       "hpPerSecond": 2,
       "durationInMinutes": 25,
       "resources": {
-        "mushroom": 1,
-        "carrot": 3
+        "mushroom": {
+          "formula": "1",
+          "amount": 1
+        },
+        "carrot": {
+          "formula": "3",
+          "amount": 3
+        }
       }
     },
     "queens jam": {
@@ -264,8 +303,14 @@
       "hpPerSecond": 2,
       "durationInMinutes": 20,
       "resources": {
-        "raspberries": 2,
-        "blueberries": 1.5
+        "raspberries": {
+          "formula": "2",
+          "amount": 2
+        },
+        "blueberries": {
+          "formula": "1.5",
+          "amount": 1.5
+        }
       }
     },
     "deer stew": {
@@ -279,9 +324,18 @@
       "hpPerSecond": 3,
       "durationInMinutes": 25,
       "resources": {
-        "deer meat": 1,
-        "blueberries": 1,
-        "carrot": 1
+        "deer meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "blueberries": {
+          "formula": "1",
+          "amount": 1
+        },
+        "carrot": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "minced meat sauce": {
@@ -295,9 +349,18 @@
       "hpPerSecond": 3,
       "durationInMinutes": 25,
       "resources": {
-        "neck tail": 1,
-        "boar meat": 1,
-        "carrot": 1
+        "neck tail": {
+          "formula": "1",
+          "amount": 1
+        },
+        "boar meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "carrot": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "cooked bear meat": {
@@ -311,7 +374,10 @@
       "hpPerSecond": 2,
       "durationInMinutes": 20,
       "resources": {
-        "bear meat": 1
+        "bear meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "minor healing": {
@@ -323,10 +389,22 @@
       "hpPerSecond": 5,
       "durationInMinutes": 0.17,
       "resources": {
-        "raspberries": 10,
-        "honey": 10,
-        "dandelion": 1,
-        "blueberries": 5
+        "raspberries": {
+          "formula": "10",
+          "amount": 10
+        },
+        "honey": {
+          "formula": "10",
+          "amount": 10
+        },
+        "dandelion": {
+          "formula": "1",
+          "amount": 1
+        },
+        "blueberries": {
+          "formula": "5",
+          "amount": 5
+        }
       }
     },
     "minor stamina": {
@@ -337,9 +415,18 @@
       "type": "mead",
       "durationInMinutes": 0.03,
       "resources": {
-        "raspberries": 10,
-        "honey": 10,
-        "yellow mushroom": 10
+        "raspberries": {
+          "formula": "10",
+          "amount": 10
+        },
+        "honey": {
+          "formula": "10",
+          "amount": 10
+        },
+        "yellow mushroom": {
+          "formula": "10",
+          "amount": 10
+        }
       }
     },
     "poison resistance": {
@@ -350,10 +437,22 @@
       "type": "mead",
       "durationInMinutes": 10,
       "resources": {
-        "honey": 10,
-        "neck tail": 1,
-        "coal": 10,
-        "thistle": 5
+        "honey": {
+          "formula": "10",
+          "amount": 10
+        },
+        "neck tail": {
+          "formula": "1",
+          "amount": 1
+        },
+        "coal": {
+          "formula": "10",
+          "amount": 10
+        },
+        "thistle": {
+          "formula": "5",
+          "amount": 5
+        }
       }
     },
     "tasty": {
@@ -364,9 +463,18 @@
       "type": "mead",
       "durationInMinutes": 0.17,
       "resources": {
-        "raspberries": 10,
-        "honey": 10,
-        "blueberries": 5
+        "raspberries": {
+          "formula": "10",
+          "amount": 10
+        },
+        "honey": {
+          "formula": "10",
+          "amount": 10
+        },
+        "blueberries": {
+          "formula": "5",
+          "amount": 5
+        }
       }
     },
     "pulled bear": {
@@ -380,9 +488,18 @@
       "hpPerSecond": 3,
       "durationInMinutes": 30,
       "resources": {
-        "bear meat": 1,
-        "blueberries": 1,
-        "carrot": 2
+        "bear meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "blueberries": {
+          "formula": "1",
+          "amount": 1
+        },
+        "carrot": {
+          "formula": "2",
+          "amount": 2
+        }
       }
     },
     "cooked fish": {
@@ -396,7 +513,10 @@
       "hpPerSecond": 2,
       "durationInMinutes": 20,
       "resources": {
-        "fish": 1
+        "fish": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "black forest buffet platter": {
@@ -410,12 +530,30 @@
       "hpPerSecond": 3,
       "durationInMinutes": 50,
       "resources": {
-        "raspberries": 3.2,
-        "deer meat": 0.3,
-        "blueberries": 2.7,
-        "carrot": 0.3,
-        "thistle": 0.5,
-        "woodland herb blend": 0.1
+        "raspberries": {
+          "formula": "3.2",
+          "amount": 3.2
+        },
+        "deer meat": {
+          "formula": "0.3",
+          "amount": 0.3
+        },
+        "blueberries": {
+          "formula": "2.7",
+          "amount": 2.7
+        },
+        "carrot": {
+          "formula": "0.3",
+          "amount": 0.3
+        },
+        "thistle": {
+          "formula": "0.5",
+          "amount": 0.5
+        },
+        "woodland herb blend": {
+          "formula": "0.1",
+          "amount": 0.1
+        }
       }
     },
     "turnip stew": {
@@ -429,8 +567,14 @@
       "hpPerSecond": 2,
       "durationInMinutes": 25,
       "resources": {
-        "boar meat": 1,
-        "turnip": 1
+        "boar meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "turnip": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "muckshake": {
@@ -444,9 +588,18 @@
       "hpPerSecond": 1,
       "durationInMinutes": 20,
       "resources": {
-        "raspberries": 2,
-        "blueberries": 2,
-        "ooze": 1
+        "raspberries": {
+          "formula": "2",
+          "amount": 2
+        },
+        "blueberries": {
+          "formula": "2",
+          "amount": 2
+        },
+        "ooze": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "sausages": {
@@ -460,9 +613,18 @@
       "hpPerSecond": 3,
       "durationInMinutes": 25,
       "resources": {
-        "boar meat": 0.25,
-        "thistle": 0.25,
-        "entrails": 1
+        "boar meat": {
+          "formula": "0.25",
+          "amount": 0.25
+        },
+        "thistle": {
+          "formula": "0.25",
+          "amount": 0.25
+        },
+        "entrails": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "black soup": {
@@ -476,9 +638,18 @@
       "hpPerSecond": 3,
       "durationInMinutes": 20,
       "resources": {
-        "honey": 1,
-        "turnip": 1,
-        "bloodbag": 1
+        "honey": {
+          "formula": "1",
+          "amount": 1
+        },
+        "turnip": {
+          "formula": "1",
+          "amount": 1
+        },
+        "bloodbag": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "cooked serpent meat": {
@@ -492,7 +663,10 @@
       "hpPerSecond": 3,
       "durationInMinutes": 25,
       "resources": {
-        "serpent meat": 1
+        "serpent meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "serpent stew": {
@@ -506,9 +680,18 @@
       "hpPerSecond": 4,
       "durationInMinutes": 30,
       "resources": {
-        "honey": 2,
-        "mushroom": 1,
-        "serpent meat": 1
+        "honey": {
+          "formula": "2",
+          "amount": 2
+        },
+        "mushroom": {
+          "formula": "1",
+          "amount": 1
+        },
+        "serpent meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "whole roasted meadow boar": {
@@ -522,10 +705,22 @@
       "hpPerSecond": 2,
       "durationInMinutes": 50,
       "resources": {
-        "boar meat": 0.5,
-        "deer meat": 0.2,
-        "dandelion": 0.4,
-        "woodland herb blend": 0.1
+        "boar meat": {
+          "formula": "0.5",
+          "amount": 0.5
+        },
+        "deer meat": {
+          "formula": "0.2",
+          "amount": 0.2
+        },
+        "dandelion": {
+          "formula": "0.4",
+          "amount": 0.4
+        },
+        "woodland herb blend": {
+          "formula": "0.1",
+          "amount": 0.1
+        }
       }
     },
     "swamp dweller's delight": {
@@ -539,12 +734,30 @@
       "hpPerSecond": 3,
       "durationInMinutes": 50,
       "resources": {
-        "boar meat": 1,
-        "thistle": 0.8,
-        "turnip": 0.6,
-        "entrails": 3.2,
-        "bloodbag": 0.4,
-        "woodland herb blend": 0.1
+        "boar meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "thistle": {
+          "formula": "0.8",
+          "amount": 0.8
+        },
+        "turnip": {
+          "formula": "0.6",
+          "amount": 0.6
+        },
+        "entrails": {
+          "formula": "3.2",
+          "amount": 3.2
+        },
+        "bloodbag": {
+          "formula": "0.4",
+          "amount": 0.4
+        },
+        "woodland herb blend": {
+          "formula": "0.1",
+          "amount": 0.1
+        }
       }
     },
     "sailor's bounty": {
@@ -558,10 +771,22 @@
       "hpPerSecond": 3,
       "durationInMinutes": 50,
       "resources": {
-        "fish": 0.5,
-        "thistle": 0.4,
-        "serpent meat": 0.2,
-        "seafarer's herbs": 0.1
+        "fish": {
+          "formula": "0.5",
+          "amount": 0.5
+        },
+        "thistle": {
+          "formula": "0.4",
+          "amount": 0.4
+        },
+        "serpent meat": {
+          "formula": "0.2",
+          "amount": 0.2
+        },
+        "seafarer's herbs": {
+          "formula": "0.1",
+          "amount": 0.1
+        }
       }
     },
     "frost resistance": {
@@ -572,10 +797,22 @@
       "type": "mead",
       "durationInMinutes": 10,
       "resources": {
-        "honey": 10,
-        "greydwarf eye": 1,
-        "thistle": 5,
-        "bloodbag": 2
+        "honey": {
+          "formula": "10",
+          "amount": 10
+        },
+        "greydwarf eye": {
+          "formula": "1",
+          "amount": 1
+        },
+        "thistle": {
+          "formula": "5",
+          "amount": 5
+        },
+        "bloodbag": {
+          "formula": "2",
+          "amount": 2
+        }
       }
     },
     "medium healing": {
@@ -587,10 +824,22 @@
       "hpPerSecond": 7.5,
       "durationInMinutes": 0.17,
       "resources": {
-        "raspberries": 10,
-        "honey": 10,
-        "dandelion": 1,
-        "bloodbag": 4
+        "raspberries": {
+          "formula": "10",
+          "amount": 10
+        },
+        "honey": {
+          "formula": "10",
+          "amount": 10
+        },
+        "dandelion": {
+          "formula": "1",
+          "amount": 1
+        },
+        "bloodbag": {
+          "formula": "4",
+          "amount": 4
+        }
       }
     },
     "berserkir": {
@@ -601,9 +850,18 @@
       "type": "mead",
       "durationInMinutes": 0.333,
       "resources": {
-        "mushroom": 10,
-        "yellow mushroom": 10,
-        "toadstool": 1
+        "mushroom": {
+          "formula": "10",
+          "amount": 10
+        },
+        "yellow mushroom": {
+          "formula": "10",
+          "amount": 10
+        },
+        "toadstool": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "tonic of ratatosk": {
@@ -614,9 +872,18 @@
       "type": "mead",
       "durationInMinutes": 10,
       "resources": {
-        "honey": 1.66,
-        "blueberries": 1.66,
-        "cured squirrel hamstring": 0.16
+        "honey": {
+          "formula": "1.66",
+          "amount": 1.66
+        },
+        "blueberries": {
+          "formula": "1.66",
+          "amount": 1.66
+        },
+        "cured squirrel hamstring": {
+          "formula": "0.16",
+          "amount": 0.16
+        }
       }
     },
     "draught of vananidir": {
@@ -627,9 +894,18 @@
       "type": "mead",
       "durationInMinutes": 5,
       "resources": {
-        "dandelion": 1.66,
-        "perch": 0.33,
-        "fresh seaweed": 0.16
+        "dandelion": {
+          "formula": "1.66",
+          "amount": 1.66
+        },
+        "perch": {
+          "formula": "0.33",
+          "amount": 0.33
+        },
+        "fresh seaweed": {
+          "formula": "0.16",
+          "amount": 0.16
+        }
       }
     },
     "troll endurance": {
@@ -640,9 +916,18 @@
       "type": "mead",
       "durationInMinutes": 5,
       "resources": {
-        "honey": 1.66,
-        "trollfish": 0.33,
-        "powdered dragon eggshells": 0.16
+        "honey": {
+          "formula": "1.66",
+          "amount": 1.66
+        },
+        "trollfish": {
+          "formula": "0.33",
+          "amount": 0.33
+        },
+        "powdered dragon eggshells": {
+          "formula": "0.16",
+          "amount": 0.16
+        }
       }
     },
     "onion": {
@@ -656,7 +941,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 15,
       "resources": {
-        "onion": 1
+        "onion": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "onion soup": {
@@ -670,7 +958,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 20,
       "resources": {
-        "onion": 3
+        "onion": {
+          "formula": "3",
+          "amount": 3
+        }
       }
     },
     "cooked wolf meat": {
@@ -684,7 +975,10 @@
       "hpPerSecond": 3,
       "durationInMinutes": 20,
       "resources": {
-        "wolf meat": 1
+        "wolf meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "wolf jerky": {
@@ -698,8 +992,14 @@
       "hpPerSecond": 3,
       "durationInMinutes": 30,
       "resources": {
-        "honey": 0.5,
-        "wolf meat": 0.5
+        "honey": {
+          "formula": "0.5",
+          "amount": 0.5
+        },
+        "wolf meat": {
+          "formula": "0.5",
+          "amount": 0.5
+        }
       }
     },
     "wolf skewer": {
@@ -713,9 +1013,18 @@
       "hpPerSecond": 3,
       "durationInMinutes": 25,
       "resources": {
-        "mushroom": 2,
-        "onion": 1,
-        "wolf meat": 1
+        "mushroom": {
+          "formula": "2",
+          "amount": 2
+        },
+        "onion": {
+          "formula": "1",
+          "amount": 1
+        },
+        "wolf meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "eyescream": {
@@ -729,8 +1038,14 @@
       "hpPerSecond": 1,
       "durationInMinutes": 25,
       "resources": {
-        "greydwarf eye": 3,
-        "freeze gland": 1
+        "greydwarf eye": {
+          "formula": "3",
+          "amount": 3
+        },
+        "freeze gland": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "hearty mountain logger's stew": {
@@ -744,11 +1059,26 @@
       "hpPerSecond": 3,
       "durationInMinutes": 50,
       "resources": {
-        "mushroom": 0.4,
-        "carrot": 0.4,
-        "onion": 1.1,
-        "wolf meat": 0.2,
-        "mountain peak pepper": 0.1
+        "mushroom": {
+          "formula": "0.4",
+          "amount": 0.4
+        },
+        "carrot": {
+          "formula": "0.4",
+          "amount": 0.4
+        },
+        "onion": {
+          "formula": "1.1",
+          "amount": 1.1
+        },
+        "wolf meat": {
+          "formula": "0.2",
+          "amount": 0.2
+        },
+        "mountain peak pepper": {
+          "formula": "0.1",
+          "amount": 0.1
+        }
       }
     },
     "brew of animal whispers": {
@@ -759,9 +1089,18 @@
       "type": "mead",
       "durationInMinutes": 10,
       "resources": {
-        "carrot": 1.66,
-        "pungent pebbles": 0.16,
-        "onion": 0.83
+        "carrot": {
+          "formula": "1.66",
+          "amount": 1.66
+        },
+        "pungent pebbles": {
+          "formula": "0.16",
+          "amount": 0.16
+        },
+        "onion": {
+          "formula": "0.83",
+          "amount": 0.83
+        }
       }
     },
     "cloudberries": {
@@ -775,7 +1114,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 15,
       "resources": {
-        "cloudberries": 1
+        "cloudberries": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "cooked lox meat": {
@@ -789,7 +1131,10 @@
       "hpPerSecond": 4,
       "durationInMinutes": 20,
       "resources": {
-        "lox meat": 1
+        "lox meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "fish wraps": {
@@ -803,8 +1148,14 @@
       "hpPerSecond": 4,
       "durationInMinutes": 25,
       "resources": {
-        "fish": 2,
-        "barley": 4
+        "fish": {
+          "formula": "2",
+          "amount": 2
+        },
+        "barley": {
+          "formula": "4",
+          "amount": 4
+        }
       }
     },
     "lox meat pie": {
@@ -818,9 +1169,18 @@
       "hpPerSecond": 4,
       "durationInMinutes": 30,
       "resources": {
-        "cloudberries": 2,
-        "lox meat": 2,
-        "barley": 4
+        "cloudberries": {
+          "formula": "2",
+          "amount": 2
+        },
+        "lox meat": {
+          "formula": "2",
+          "amount": 2
+        },
+        "barley": {
+          "formula": "4",
+          "amount": 4
+        }
       }
     },
     "blood pudding": {
@@ -834,9 +1194,18 @@
       "hpPerSecond": 2,
       "durationInMinutes": 30,
       "resources": {
-        "thistle": 2,
-        "bloodbag": 2,
-        "barley": 4
+        "thistle": {
+          "formula": "2",
+          "amount": 2
+        },
+        "bloodbag": {
+          "formula": "2",
+          "amount": 2
+        },
+        "barley": {
+          "formula": "4",
+          "amount": 4
+        }
       }
     },
     "bread": {
@@ -850,7 +1219,10 @@
       "hpPerSecond": 2,
       "durationInMinutes": 25,
       "resources": {
-        "barley": 5
+        "barley": {
+          "formula": "5",
+          "amount": 5
+        }
       }
     },
     "plains pie picnic": {
@@ -864,10 +1236,22 @@
       "hpPerSecond": 4,
       "durationInMinutes": 50,
       "resources": {
-        "cloudberries": 0.9,
-        "lox meat": 0.4,
-        "barley": 3.8,
-        "grasslands herbalist harvest": 0.1
+        "cloudberries": {
+          "formula": "0.9",
+          "amount": 0.9
+        },
+        "lox meat": {
+          "formula": "0.4",
+          "amount": 0.4
+        },
+        "barley": {
+          "formula": "3.8",
+          "amount": 3.8
+        },
+        "grasslands herbalist harvest": {
+          "formula": "0.1",
+          "amount": 0.1
+        }
       }
     },
     "barley wine": {
@@ -878,8 +1262,14 @@
       "type": "mead",
       "durationInMinutes": 10,
       "resources": {
-        "cloudberries": 10,
-        "barley": 10
+        "cloudberries": {
+          "formula": "10",
+          "amount": 10
+        },
+        "barley": {
+          "formula": "10",
+          "amount": 10
+        }
       }
     },
     "medium stamina": {
@@ -890,9 +1280,18 @@
       "type": "mead",
       "durationInMinutes": 0.03,
       "resources": {
-        "raspberries": 10,
-        "yellow mushroom": 10,
-        "cloudberries": 10
+        "raspberries": {
+          "formula": "10",
+          "amount": 10
+        },
+        "yellow mushroom": {
+          "formula": "10",
+          "amount": 10
+        },
+        "cloudberries": {
+          "formula": "10",
+          "amount": 10
+        }
       }
     },
     "anti-sting concoction": {
@@ -903,9 +1302,18 @@
       "type": "mead",
       "durationInMinutes": 10,
       "resources": {
-        "fragrant bundle": 0.16,
-        "cloudberries": 1.66,
-        "grouper": 0.5
+        "fragrant bundle": {
+          "formula": "0.16",
+          "amount": 0.16
+        },
+        "cloudberries": {
+          "formula": "1.66",
+          "amount": 1.66
+        },
+        "grouper": {
+          "formula": "0.5",
+          "amount": 0.5
+        }
       }
     },
     "cooked egg": {
@@ -919,7 +1327,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 20,
       "resources": {
-        "egg": 1
+        "egg": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "cooked chicken meat": {
@@ -933,7 +1344,10 @@
       "hpPerSecond": 5,
       "durationInMinutes": 20,
       "resources": {
-        "chicken meat": 1
+        "chicken meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "magecap": {
@@ -948,7 +1362,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 15,
       "resources": {
-        "magecap": 1
+        "magecap": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "jotun puffs": {
@@ -962,7 +1379,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 15,
       "resources": {
-        "jotun puffs": 1
+        "jotun puffs": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "royal jelly": {
@@ -976,7 +1396,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 15,
       "resources": {
-        "royal jelly": 1
+        "royal jelly": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "cooked seeker meat": {
@@ -990,7 +1413,10 @@
       "hpPerSecond": 5,
       "durationInMinutes": 20,
       "resources": {
-        "seeker meat": 1
+        "seeker meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "cooked hare meat": {
@@ -1004,7 +1430,10 @@
       "hpPerSecond": 5,
       "durationInMinutes": 20,
       "resources": {
-        "hare meat": 1
+        "hare meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "meat platter": {
@@ -1018,9 +1447,18 @@
       "hpPerSecond": 5,
       "durationInMinutes": 30,
       "resources": {
-        "lox meat": 1,
-        "seeker meat": 1,
-        "hare meat": 1
+        "lox meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "seeker meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "hare meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "honey glazed chicken": {
@@ -1034,9 +1472,18 @@
       "hpPerSecond": 5,
       "durationInMinutes": 30,
       "resources": {
-        "honey": 3,
-        "chicken meat": 1,
-        "jotun puffs": 1
+        "honey": {
+          "formula": "3",
+          "amount": 3
+        },
+        "chicken meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "jotun puffs": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "misthare supreme": {
@@ -1050,9 +1497,18 @@
       "hpPerSecond": 5,
       "durationInMinutes": 25,
       "resources": {
-        "carrot": 2,
-        "jotun puffs": 3,
-        "hare meat": 1
+        "carrot": {
+          "formula": "2",
+          "amount": 2
+        },
+        "jotun puffs": {
+          "formula": "3",
+          "amount": 3
+        },
+        "hare meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "salad": {
@@ -1066,9 +1522,18 @@
       "hpPerSecond": 3,
       "durationInMinutes": 25,
       "resources": {
-        "onion": 1,
-        "cloudberries": 1,
-        "jotun puffs": 1
+        "onion": {
+          "formula": "1",
+          "amount": 1
+        },
+        "cloudberries": {
+          "formula": "1",
+          "amount": 1
+        },
+        "jotun puffs": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "mushroom omelette": {
@@ -1082,8 +1547,14 @@
       "hpPerSecond": 3,
       "durationInMinutes": 25,
       "resources": {
-        "egg": 3,
-        "jotun puffs": 3
+        "egg": {
+          "formula": "3",
+          "amount": 3
+        },
+        "jotun puffs": {
+          "formula": "3",
+          "amount": 3
+        }
       }
     },
     "fish and bread": {
@@ -1097,8 +1568,14 @@
       "hpPerSecond": 3,
       "durationInMinutes": 30,
       "resources": {
-        "barley": 10,
-        "anglerfish": 1
+        "barley": {
+          "formula": "10",
+          "amount": 10
+        },
+        "anglerfish": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "stuffed mushroom": {
@@ -1113,9 +1590,18 @@
       "hpPerSecond": 3,
       "durationInMinutes": 25,
       "resources": {
-        "turnip": 2,
-        "magecap": 3,
-        "blood clot": 1
+        "turnip": {
+          "formula": "2",
+          "amount": 2
+        },
+        "magecap": {
+          "formula": "3",
+          "amount": 3
+        },
+        "blood clot": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "yggdrasil porridge": {
@@ -1130,9 +1616,18 @@
       "hpPerSecond": 3,
       "durationInMinutes": 25,
       "resources": {
-        "barley": 3,
-        "sap": 4,
-        "royal jelly": 2
+        "barley": {
+          "formula": "3",
+          "amount": 3
+        },
+        "sap": {
+          "formula": "4",
+          "amount": 4
+        },
+        "royal jelly": {
+          "formula": "2",
+          "amount": 2
+        }
       }
     },
     "seeker aspic": {
@@ -1147,9 +1642,18 @@
       "hpPerSecond": 3,
       "durationInMinutes": 30,
       "resources": {
-        "magecap": 1,
-        "seeker meat": 1,
-        "royal jelly": 1
+        "magecap": {
+          "formula": "1",
+          "amount": 1
+        },
+        "seeker meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "royal jelly": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "mushrooms galore à la mistlands": {
@@ -1164,14 +1668,38 @@
       "hpPerSecond": 5,
       "durationInMinutes": 50,
       "resources": {
-        "carrot": 0.2,
-        "barley": 0.3,
-        "jotun puffs": 0.3,
-        "seeker meat": 0.3,
-        "hare meat": 0.1,
-        "sap": 0.4,
-        "royal jelly": 0.2,
-        "herbs of the hidden hills": 0.1
+        "carrot": {
+          "formula": "0.2",
+          "amount": 0.2
+        },
+        "barley": {
+          "formula": "0.3",
+          "amount": 0.3
+        },
+        "jotun puffs": {
+          "formula": "0.3",
+          "amount": 0.3
+        },
+        "seeker meat": {
+          "formula": "0.3",
+          "amount": 0.3
+        },
+        "hare meat": {
+          "formula": "0.1",
+          "amount": 0.1
+        },
+        "sap": {
+          "formula": "0.4",
+          "amount": 0.4
+        },
+        "royal jelly": {
+          "formula": "0.2",
+          "amount": 0.2
+        },
+        "herbs of the hidden hills": {
+          "formula": "0.1",
+          "amount": 0.1
+        }
       }
     },
     "lingering stamina": {
@@ -1182,9 +1710,18 @@
       "type": "mead",
       "durationInMinutes": 5,
       "resources": {
-        "cloudberries": 10,
-        "jotun puffs": 10,
-        "blood clot": 10
+        "cloudberries": {
+          "formula": "10",
+          "amount": 10
+        },
+        "jotun puffs": {
+          "formula": "10",
+          "amount": 10
+        },
+        "blood clot": {
+          "formula": "10",
+          "amount": 10
+        }
       }
     },
     "major healing": {
@@ -1196,9 +1733,18 @@
       "hpPerSecond": 12.5,
       "durationInMinutes": 0.17,
       "resources": {
-        "honey": 10,
-        "blood clot": 4,
-        "royal jelly": 5
+        "honey": {
+          "formula": "10",
+          "amount": 10
+        },
+        "blood clot": {
+          "formula": "4",
+          "amount": 4
+        },
+        "royal jelly": {
+          "formula": "5",
+          "amount": 5
+        }
       }
     },
     "minor eitr": {
@@ -1209,10 +1755,22 @@
       "type": "mead",
       "durationInMinutes": 0.17,
       "resources": {
-        "honey": 10,
-        "magecap": 5,
-        "jotun puffs": 2,
-        "sap": 5
+        "honey": {
+          "formula": "10",
+          "amount": 10
+        },
+        "magecap": {
+          "formula": "5",
+          "amount": 5
+        },
+        "jotun puffs": {
+          "formula": "2",
+          "amount": 2
+        },
+        "sap": {
+          "formula": "5",
+          "amount": 5
+        }
       }
     },
     "lightfoot": {
@@ -1223,9 +1781,18 @@
       "type": "mead",
       "durationInMinutes": 10,
       "resources": {
-        "feathers": 0.83,
-        "magecap": 0.83,
-        "scale hide": 0.33
+        "feathers": {
+          "formula": "0.83",
+          "amount": 0.83
+        },
+        "magecap": {
+          "formula": "0.83",
+          "amount": 0.83
+        },
+        "scale hide": {
+          "formula": "0.33",
+          "amount": 0.33
+        }
       }
     },
     "fiddlehead": {
@@ -1239,7 +1806,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 15,
       "resources": {
-        "fiddlehead": 1
+        "fiddlehead": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "smoke puff": {
@@ -1253,7 +1823,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 15,
       "resources": {
-        "smoke puff": 1
+        "smoke puff": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "vineberry cluster": {
@@ -1268,7 +1841,10 @@
       "hpPerSecond": 1,
       "durationInMinutes": 15,
       "resources": {
-        "vineberry cluster": 1
+        "vineberry cluster": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "cooked asksvin tail": {
@@ -1282,7 +1858,10 @@
       "hpPerSecond": 6,
       "durationInMinutes": 20,
       "resources": {
-        "asksvin tail": 1
+        "asksvin tail": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "cooked volture meat": {
@@ -1296,7 +1875,10 @@
       "hpPerSecond": 6,
       "durationInMinutes": 20,
       "resources": {
-        "volture meat": 1
+        "volture meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "cooked bonemaw meat": {
@@ -1310,7 +1892,10 @@
       "hpPerSecond": 6,
       "durationInMinutes": 25,
       "resources": {
-        "bonemaw meat": 1
+        "bonemaw meat": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "fiery svinstew": {
@@ -1324,9 +1909,18 @@
       "hpPerSecond": 6,
       "durationInMinutes": 25,
       "resources": {
-        "smoke puff": 1,
-        "vineberry cluster": 2,
-        "asksvin tail": 1
+        "smoke puff": {
+          "formula": "1",
+          "amount": 1
+        },
+        "vineberry cluster": {
+          "formula": "2",
+          "amount": 2
+        },
+        "asksvin tail": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "mashed meat": {
@@ -1340,9 +1934,18 @@
       "hpPerSecond": 6,
       "durationInMinutes": 25,
       "resources": {
-        "fiddlehead": 1,
-        "volture meat": 1,
-        "asksvin tail": 1
+        "fiddlehead": {
+          "formula": "1",
+          "amount": 1
+        },
+        "volture meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "asksvin tail": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "piquant pie": {
@@ -1356,9 +1959,18 @@
       "hpPerSecond": 6,
       "durationInMinutes": 30,
       "resources": {
-        "barley": 4,
-        "vineberry cluster": 2,
-        "asksvin tail": 2
+        "barley": {
+          "formula": "4",
+          "amount": 4
+        },
+        "vineberry cluster": {
+          "formula": "2",
+          "amount": 2
+        },
+        "asksvin tail": {
+          "formula": "2",
+          "amount": 2
+        }
       }
     },
     "spicy marmalade": {
@@ -1372,9 +1984,18 @@
       "hpPerSecond": 4,
       "durationInMinutes": 25,
       "resources": {
-        "honey": 1,
-        "fiddlehead": 1,
-        "vineberry cluster": 3
+        "honey": {
+          "formula": "1",
+          "amount": 1
+        },
+        "fiddlehead": {
+          "formula": "1",
+          "amount": 1
+        },
+        "vineberry cluster": {
+          "formula": "3",
+          "amount": 3
+        }
       }
     },
     "scorching medley": {
@@ -1388,9 +2009,18 @@
       "hpPerSecond": 4,
       "durationInMinutes": 25,
       "resources": {
-        "onion": 3,
-        "jotun puffs": 3,
-        "fiddlehead": 3
+        "onion": {
+          "formula": "3",
+          "amount": 3
+        },
+        "jotun puffs": {
+          "formula": "3",
+          "amount": 3
+        },
+        "fiddlehead": {
+          "formula": "3",
+          "amount": 3
+        }
       }
     },
     "roasted crust pie": {
@@ -1404,9 +2034,18 @@
       "hpPerSecond": 4,
       "durationInMinutes": 30,
       "resources": {
-        "barley": 4,
-        "vineberry cluster": 2,
-        "volture egg": 1
+        "barley": {
+          "formula": "4",
+          "amount": 4
+        },
+        "vineberry cluster": {
+          "formula": "2",
+          "amount": 2
+        },
+        "volture egg": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "sizzling berry broth": {
@@ -1421,9 +2060,18 @@
       "hpPerSecond": 4,
       "durationInMinutes": 25,
       "resources": {
-        "sap": 3,
-        "fiddlehead": 2,
-        "vineberry cluster": 2
+        "sap": {
+          "formula": "3",
+          "amount": 3
+        },
+        "fiddlehead": {
+          "formula": "2",
+          "amount": 2
+        },
+        "vineberry cluster": {
+          "formula": "2",
+          "amount": 2
+        }
       }
     },
     "sparkling shroomshake": {
@@ -1438,10 +2086,22 @@
       "hpPerSecond": 4,
       "durationInMinutes": 25,
       "resources": {
-        "magecap": 2,
-        "sap": 4,
-        "smoke puff": 2,
-        "vineberry cluster": 2
+        "magecap": {
+          "formula": "2",
+          "amount": 2
+        },
+        "sap": {
+          "formula": "4",
+          "amount": 4
+        },
+        "smoke puff": {
+          "formula": "2",
+          "amount": 2
+        },
+        "vineberry cluster": {
+          "formula": "2",
+          "amount": 2
+        }
       }
     },
     "marinated greens": {
@@ -1456,10 +2116,22 @@
       "hpPerSecond": 4,
       "durationInMinutes": 30,
       "resources": {
-        "magecap": 2,
-        "sap": 3,
-        "fiddlehead": 2,
-        "smoke puff": 2
+        "magecap": {
+          "formula": "2",
+          "amount": 2
+        },
+        "sap": {
+          "formula": "3",
+          "amount": 3
+        },
+        "fiddlehead": {
+          "formula": "2",
+          "amount": 2
+        },
+        "smoke puff": {
+          "formula": "2",
+          "amount": 2
+        }
       }
     },
     "ashlands gourmet bowl": {
@@ -1474,12 +2146,30 @@
       "hpPerSecond": 6,
       "durationInMinutes": 50,
       "resources": {
-        "onion": 0.6,
-        "jotun puffs": 0.6,
-        "fiddlehead": 0.6,
-        "vineberry cluster": 0.5,
-        "asksvin tail": 0.3,
-        "fiery spice powder": 0.1
+        "onion": {
+          "formula": "0.6",
+          "amount": 0.6
+        },
+        "jotun puffs": {
+          "formula": "0.6",
+          "amount": 0.6
+        },
+        "fiddlehead": {
+          "formula": "0.6",
+          "amount": 0.6
+        },
+        "vineberry cluster": {
+          "formula": "0.5",
+          "amount": 0.5
+        },
+        "asksvin tail": {
+          "formula": "0.3",
+          "amount": 0.3
+        },
+        "fiery spice powder": {
+          "formula": "0.1",
+          "amount": 0.1
+        }
       }
     },
     "lingering eitr": {
@@ -1490,9 +2180,18 @@
       "type": "mead",
       "durationInMinutes": 5,
       "resources": {
-        "magecap": 10,
-        "sap": 10,
-        "vineberry cluster": 10
+        "magecap": {
+          "formula": "10",
+          "amount": 10
+        },
+        "sap": {
+          "formula": "10",
+          "amount": 10
+        },
+        "vineberry cluster": {
+          "formula": "10",
+          "amount": 10
+        }
       }
     },
     "lingering healing": {
@@ -1503,9 +2202,18 @@
       "type": "mead",
       "durationInMinutes": 5,
       "resources": {
-        "sap": 10,
-        "smoke puff": 10,
-        "vineberry cluster": 10
+        "sap": {
+          "formula": "10",
+          "amount": 10
+        },
+        "smoke puff": {
+          "formula": "10",
+          "amount": 10
+        },
+        "vineberry cluster": {
+          "formula": "10",
+          "amount": 10
+        }
       }
     },
     "meatballs and poteitr": {
@@ -1520,9 +2228,18 @@
       "hpPerSecond": 5,
       "durationInMinutes": 25,
       "resources": {
-        "moose meat": 1,
-        "lingonberries": 2,
-        "poteitr": 2
+        "moose meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "lingonberries": {
+          "formula": "2",
+          "amount": 2
+        },
+        "poteitr": {
+          "formula": "2",
+          "amount": 2
+        }
       }
     },
     "meat in bread": {
@@ -1536,10 +2253,22 @@
       "hpPerSecond": 7,
       "durationInMinutes": 30,
       "resources": {
-        "moose meat": 1,
-        "lingonberries": 2,
-        "kale": 2,
-        "oat flour": 1
+        "moose meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "lingonberries": {
+          "formula": "2",
+          "amount": 2
+        },
+        "kale": {
+          "formula": "2",
+          "amount": 2
+        },
+        "oat flour": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "oatmeal": {
@@ -1554,9 +2283,18 @@
       "hpPerSecond": 5,
       "durationInMinutes": 30,
       "resources": {
-        "lingonberries": 2,
-        "oats": 2,
-        "oat milk": 1
+        "lingonberries": {
+          "formula": "2",
+          "amount": 2
+        },
+        "oats": {
+          "formula": "2",
+          "amount": 2
+        },
+        "oat milk": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "pancakes": {
@@ -1570,10 +2308,22 @@
       "hpPerSecond": 5,
       "durationInMinutes": 30,
       "resources": {
-        "blueberries": 2,
-        "egg": 2,
-        "oat flour": 2,
-        "oat milk": 1
+        "blueberries": {
+          "formula": "2",
+          "amount": 2
+        },
+        "egg": {
+          "formula": "2",
+          "amount": 2
+        },
+        "oat flour": {
+          "formula": "2",
+          "amount": 2
+        },
+        "oat milk": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "seal meat soup": {
@@ -1587,9 +2337,18 @@
       "hpPerSecond": 7,
       "durationInMinutes": 30,
       "resources": {
-        "kale": 2,
-        "seal blubber": 2,
-        "ice": 2
+        "kale": {
+          "formula": "2",
+          "amount": 2
+        },
+        "seal blubber": {
+          "formula": "2",
+          "amount": 2
+        },
+        "ice": {
+          "formula": "2",
+          "amount": 2
+        }
       }
     },
     "smoked fish": {
@@ -1604,9 +2363,18 @@
       "hpPerSecond": 5,
       "durationInMinutes": 25,
       "resources": {
-        "fish": 1,
-        "poteitr": 1,
-        "kale": 1
+        "fish": {
+          "formula": "1",
+          "amount": 1
+        },
+        "poteitr": {
+          "formula": "1",
+          "amount": 1
+        },
+        "kale": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "smoked moose meat": {
@@ -1620,8 +2388,14 @@
       "hpPerSecond": 7,
       "durationInMinutes": 25,
       "resources": {
-        "moose meat": 1,
-        "kale": 2
+        "moose meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "kale": {
+          "formula": "2",
+          "amount": 2
+        }
       }
     },
     "baked poteitr": {
@@ -1636,10 +2410,22 @@
       "hpPerSecond": 5,
       "durationInMinutes": 25,
       "resources": {
-        "poteitr": 1,
-        "kale": 2,
-        "oat flour": 2,
-        "seal blubber": 1
+        "poteitr": {
+          "formula": "1",
+          "amount": 1
+        },
+        "kale": {
+          "formula": "2",
+          "amount": 2
+        },
+        "oat flour": {
+          "formula": "2",
+          "amount": 2
+        },
+        "seal blubber": {
+          "formula": "1",
+          "amount": 1
+        }
       }
     },
     "oven pancake": {
@@ -1654,10 +2440,22 @@
       "hpPerSecond": 5,
       "durationInMinutes": 30,
       "resources": {
-        "moose meat": 1,
-        "lingonberries": 2,
-        "poteitr": 2,
-        "oat flour": 2
+        "moose meat": {
+          "formula": "1",
+          "amount": 1
+        },
+        "lingonberries": {
+          "formula": "2",
+          "amount": 2
+        },
+        "poteitr": {
+          "formula": "2",
+          "amount": 2
+        },
+        "oat flour": {
+          "formula": "2",
+          "amount": 2
+        }
       }
     }
   }

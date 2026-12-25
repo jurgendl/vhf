@@ -90,6 +90,15 @@ export function formatNumber(value: number): string {
 }
 
 /**
+ * A resource amount as shown: rounded to 1 decimal and without a trailing zero, so 4*5/6 = 3.3333… is "3.3" and
+ * 5/3 = 1.6666… is "1.7". An amount that would show as 0 keeps 2 decimals instead (0.04 is "0.04", not "0").
+ */
+export function formatAmount(amount: number): string {
+	const rounded = Math.round(amount * 10) / 10
+	return rounded === 0 ? formatNumber(amount) : String(rounded)
+}
+
+/**
  * How much a food gives over its whole duration: (HP + stamina + eitr) × duration in seconds / 100, rounded.
  * `null` for foods without any of those stats (most meads).
  */

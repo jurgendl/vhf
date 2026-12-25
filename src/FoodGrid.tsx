@@ -17,7 +17,7 @@ import {
 } from 'ag-grid-community'
 import {AgGridReact, type CustomCellRendererProps} from 'ag-grid-react'
 import {useMemo, useState, type Ref} from 'react'
-import {MAX_SELECTED_FOODS, capitalizeWords, compareText, foodScore, isCombinable, splitStations} from './foodStats.ts'
+import {MAX_SELECTED_FOODS, capitalizeWords, compareText, foodScore, formatAmount, isCombinable, splitStations} from './foodStats.ts'
 import {choiceFilter, multiChoiceFilter, stationsFilter, tierFilter, withOwnedStation} from './gridFilters.tsx'
 import {ItemImage, ResourceAmounts} from './ItemImage.tsx'
 import {biomeLabel, biomeNote, type ResourceTiers} from './resourceTiers.ts'
@@ -353,12 +353,12 @@ export function FoodGrid({
 				// The text version is still used for filtering and the summary in the name cell's tooltip.
 				valueGetter: (p) =>
 					Object.entries(p.data?.resources ?? {})
-						.map(([resource, amount]) => `${resource} ×${amount}`)
+						.map(([resource, amount]) => `${resource} ×${formatAmount(amount)}`)
 						.join(', '),
 				// The cell's own tooltip: one line per resource (capitalized, like "Askvin Tail"), with its biome.
 				tooltipValueGetter: (p) =>
 					Object.entries(p.data?.resources ?? {})
-						.map(([resource, amount]) => `${capitalizeWords(resource)} ×${amount}${biomeNote(resource, resourceTiers)}`)
+						.map(([resource, amount]) => `${capitalizeWords(resource)} ×${formatAmount(amount)}${biomeNote(resource, resourceTiers)}`)
 						.join('\n') + '\n\nClick to set this resource a the Resource filter',
 			},
 		]

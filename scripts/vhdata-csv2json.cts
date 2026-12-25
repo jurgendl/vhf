@@ -8,11 +8,11 @@ const path = require('path');
 const csv = require('csv-parser');
 // @ts-ignore
 const { Readable } = require('stream');
-// The app's own station data (the biome of each station), so a station's tier isn't repeated here.
+// The app's own tier calculation (it works out the tier of every food itself), so it isn't repeated here.
 // @ts-ignore
-const { stationInfo, cauldronUpgrades } = require('../src/stationInfo.ts');
+const { foodTier } = require('../src/foodTier.ts');
 // @ts-ignore
-const { splitStations, parseStation } = require('../src/foodStats.ts');
+const { indexResourceTiers } = require('../src/resourceTiers.ts');
 
 class Food {
 	name: string | undefined;
@@ -25,7 +25,11 @@ class Food {
 	type: string | undefined;
 	hpPerSecond: number | undefined;
 	durationInMinutes: number | undefined;
-	resources: Record<string, number> = {};
+	/**
+	 * The amount of each resource: "formula" is it as a string (a math formula such as "4*5/6" once edited by hand; the app
+	 * calculates the amount from it), "amount" the same as a number, for as long as the app still accepts that.
+	 */
+	resources: Record<string, { formula: string; amount: number }> = {};
 }
 
 class VHData {
@@ -149,48 +153,22 @@ class VHData {
 						if (val.toString().includes(',')) {
 							val = val.toString().replace(',', '.');
 						}
-						food.resources[header] = parseFloat(val);
+						const amount = parseFloat(val);
+						food.resources[header] = { formula: String(amount), amount };
 					}
 				}
 
 				console.log(food);
 			})
 			.on('end', () => {
-				// The tier of a food is the highest tier among its resources (the position of their group in
-				// `resourceTiers`) and its stations (the position of their biome in `tiers`): the biome you must have
-				// reached to gather and cook it. The "T" column of the CSV (typed in by hand) is overwritten by this;
-				// it is only kept for a food without any resource or station that has a tier.
-				const resourceTier = new Map<string, number>();
-				data.resourceTiers.forEach((resources, i) => resources.forEach((resource) => resourceTier.set(resource, i + 1)));
-				// 0 for a biome that isn't in `tiers`.
-				const biomeTier = (biome: string): number => data.tiers.indexOf(biome.toLowerCase()) + 1;
-				// A cauldron of level N also needs the upgrades for levels 2 to N; "gather" is no station (picked up as is).
-				const stationTier = (station: string): number => {
-					if (station === 'gather') return 0;
-					const { name, level } = parseStation(station);
-					const info = stationInfo[name];
-					if (!info) {
-						console.warn(`WARNING: unknown station "${station}"`);
-						return 0;
-					}
-					const tiers = [biomeTier(info.biome)];
-					for (let upgrade = 2; upgrade <= level; upgrade++) tiers.push(biomeTier(cauldronUpgrades[upgrade]?.biome ?? ''));
-					return Math.max(...tiers);
-				};
+				// The app works out the tier of a food itself (foodTier.ts: the highest tier among its resources and stations) and
+				// ignores this one. It is still written, instead of the "T" column of the CSV (typed in by hand), until the JSON no
+				// longer has it; "T" is only kept for a food without a resource or station that has a tier.
+				const resourceTiers = indexResourceTiers(data);
 				for (const food of Object.values(data.food)) {
-					const resourceTiers: number[] = [];
-					for (const resource of Object.keys(food.resources)) {
-						const tier = resourceTier.get(resource);
-						if (tier === undefined) console.warn(`WARNING: "${food.name}" uses "${resource}", which is not in resourceTiers`);
-						else resourceTiers.push(tier);
-					}
-					const stationTiers = splitStations(food.stations).map(stationTier);
-					const known = [...resourceTiers, ...stationTiers].filter((tier) => tier > 0);
-					if (known.length === 0) continue;
-					const tier = Math.max(...known);
-					if (tier !== food.tier) {
-						console.warn(`Tier of "${food.name}": ${food.tier} in the CSV, ${tier} calculated (resources ${Math.max(0, ...resourceTiers)}, stations ${Math.max(0, ...stationTiers)})`);
-					}
+					const tier = foodTier({ name: food.name, stations: food.stations, resources: Object.keys(food.resources) }, data.tiers, resourceTiers);
+					if (tier === undefined) continue;
+					if (tier !== food.tier) console.warn(`Tier of "${food.name}": ${food.tier} in the CSV, ${tier} calculated`);
 					food.tier = tier;
 				}
 
